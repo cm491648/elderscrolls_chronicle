@@ -64,7 +64,7 @@
   node scripts/export-public-repo.mjs --sync ../elderscrolls-public --email 17330019+cm491648@users.noreply.github.com --push
   ```
 
-  它把 HEAD 的公開檔案同步到公開 repo 的 clone（`C:/Users/user/Desktop/claude project/elderscrolls-public`），新增、修改、刪除都照 HEAD，內部筆記照樣不帶出去；在公開 repo 做**一個 commit**，訊息列出上次發布以來動到公開檔案的私人 commit 標題（拿掉 `[skip ci]` 等標記），最後一行 `Private-Source: <私人 commit>` 標出下一次從哪裡開始算；沒有任何公開檔案改變時不 commit。
+  它把 HEAD 的公開檔案同步到公開 repo 的 clone（`C:/Users/user/Desktop/ai project/elderscrolls-public`），新增、修改、刪除都照 HEAD，內部筆記照樣不帶出去；在公開 repo 做**一個 commit**，訊息列出上次發布以來動到公開檔案的私人 commit 標題（拿掉 `[skip ci]` 等標記），最後一行 `Private-Source: <私人 commit>` 標出下一次從哪裡開始算；沒有任何公開檔案改變時不 commit。
 - **公開 repo 的 master 一有推送就自動部署**（`deploy.yml` 的推送觸發只在公開 repo 生效），所以 `--push` 就等於發布。部署大約 2 分鐘，完成後開正式網址確認一次。
 - 上線後的第一次發布，公開 repo 的起始 commit 沒有 `Private-Source`，要加 `--since 75dbdd0`（上線那份匯出來自的私人 commit）。
 
