@@ -4,6 +4,7 @@ import PersonPortrait from '../../../components/PersonPortrait.astro';
 import { LANGS, type Lang } from '../../../lib/types';
 import { loadSections } from '../../../lib/sections-data';
 import { biographyUrl, glossaryUrl } from '../../../lib/paths';
+import { portraitFor } from '../../../lib/people-art';
 import { t } from '../../../i18n';
 import '../../../styles/cover-list.css';
 import '../../../styles/portrait.css';
@@ -24,7 +25,7 @@ const sep = lang === 'en' ? ', ' : '，';
   <ol class="cover-list" id="people-list">
     {people.map((p) => (
       <li class="cover-row" data-person={p.id}>
-        <PersonPortrait binding={p.binding} />
+        <PersonPortrait binding={p.binding} image={portraitFor(p.id)} sizes="(max-width: 899px) 84px, 120px" />
         <div class="cover-text">
           <h2><a href={biographyUrl(lang, p.id)}>{p.name[lang]}</a></h2>
           {lang !== 'en' && <p class="section-en" lang="en">{p.name.en}</p>}

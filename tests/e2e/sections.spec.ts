@@ -264,3 +264,53 @@ test('every topic and everyone with a biography has a page, and the glossary has
   expect(people.length).toBeGreaterThan(100);
   expect(people.filter((id) => !anchors.has(id))).toEqual([]);
 });
+
+test.describe('wide screens', () => {
+  test.skip(({ isMobile }) => isMobile, 'sets its own window sizes');
+  const tops = (page: Page, sel: string) => page.locator(sel).evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+
+  test('the lists and the glossary go from one column to three as the window grows', async ({ page }) => {
+    for (const [width, columns] of [[600, 1], [1280, 2], [2000, 3]]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const [path, item] of [['topics', '.cover-row'], ['biographies', '.cover-row'], ['glossary', '.term-entry']]) {
+        await page.goto(`/zh-tw/${path}/`);
+        const y = await tops(page, item);
+        expect(y.filter((v) => v === y[0]).length, `${path} at ${width}px`).toBe(columns);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+      }
+    }
+  });
+
+  test('a biography sets its notes and related events beside the text, and after it on narrow screens', async ({ page }) => {
+    const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+    await page.setViewportSize({ width: 2000, height: 900 });
+    await page.goto('/zh-tw/biographies/vivec/');
+    let [prose, notes, side] = [await box('.article > .prose'), await box('.article-apparatus'), await box('.detail-side')];
+    expect(notes.x).toBeGreaterThan(prose.x + prose.width);
+    expect(side.x).toBeGreaterThan(notes.x + notes.width);
+    await page.setViewportSize({ width: 600, height: 900 });
+    [prose, notes, side] = [await box('.article > .prose'), await box('.article-apparatus'), await box('.detail-side')];
+    expect(notes.y).toBeGreaterThanOrEqual(prose.y + prose.height);
+    expect(side.y).toBeGreaterThanOrEqual(notes.y + notes.height);
+  });
+});
+
+test('a biography opens with the person’s portrait; a few have a plate of their own, and every related event shows its picture', async ({ page }) => {
+  await openApp(page, '/zh-tw/biographies/almalexia/');
+  const portrait = page.locator('.bio-head .portrait');
+  await expect(portrait).toHaveAttribute('aria-hidden', 'true');
+  const img = portrait.locator('img.portrait-image');
+  await expect(img).toHaveAttribute('src', /\/portraits\/almalexia-320\.webp$/);
+  await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+  // Her own plate follows the paragraph about her mercy, captioned in the page language.
+  const plate = page.locator('.prose-plate');
+  await expect(plate).toHaveCount(1);
+  await expect(plate.locator('figcaption')).toContainText('哀傷之城');
+  await expect(plate.locator('xpath=preceding-sibling::p[1]')).toContainText('醫治病人');
+  const events = page.locator('.event-thumbs li');
+  await expect(events.locator('img')).toHaveCount(await events.count());
+  // Most biographies have no plate of their own.
+  await openApp(page, '/zh-tw/biographies/dumac/');
+  await expect(page.locator('.prose-plate')).toHaveCount(0);
+  await expect(page.locator('.bio-head img.portrait-image')).toHaveAttribute('src', /dumac-320\.webp$/);
+});

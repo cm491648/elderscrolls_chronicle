@@ -1,0 +1,67 @@
+[
+  {
+    "id": "almalexia",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "dagoth-ur",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "dumac",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "last-dragonborn",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "mannimarco",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "nerevar",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "nerevarine",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "tiber-septim",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "titus-mede-ii",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "ulfric-stormcloak",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "uriel-septim-vii",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "vivec",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "ysgramor",
+    "width": 640,
+    "height": 960
+  }
+]

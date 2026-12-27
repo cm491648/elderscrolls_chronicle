@@ -4,7 +4,7 @@
 
 {{dwemer}}與{{chimer}}之間的長久和平在{{red-mountain}}終結時，他也在場。{{nerevar|尼瑞瓦}}身受重傷，被抬出山外；他親眼看見{{kagrenac}}以工具作用在{{heart-of-lorkhan}}上，接著消失。三位謀士主張留下{{kagrenacs-tools}}。{{nerevar|尼瑞瓦}}要他們先向{{azura}}立誓，絕不像{{dwemer}}那樣使用工具，才點頭答應。眾人回去取工具時，{{dagoth-ur}}不肯交出；雙方動手，{{dagoth-ur}}就此消失。不久，{{nerevar|尼瑞瓦}}也去世了。
 
-幾年後，三人背棄誓言，用工具汲取{{heart-of-lorkhan|心臟}}的力量，成為在世的神。{{azura}}降下詛咒，{{chimer}}從此變成{{dunmer}}。{{vivec}}的身體一半是{{chimer}}的金色，一半是{{dunmer}}的灰色。在{{tribunal}}之中，他是戰士詩人，也是三神裡最常出現在世人面前的一位。他守護{{vvardenfell}}與{{red-mountain}}，又把巨石{{baar-dau}}撐在半空，懸在以他為名的{{vivec-city}}上方。
+幾年後，三人背棄誓言，用工具汲取{{heart-of-lorkhan|心臟}}的力量，成為在世的神。{{azura}}降下詛咒，{{chimer}}從此變成{{dunmer}}。{{vivec}}的身體一半是{{chimer}}的金色，一半是{{dunmer}}的灰色。在{{tribunal}}之中，他是戰士詩人，也是三神裡最常出現在世人面前的一位。他守護{{vvardenfell}}與{{red-mountain}}，又把巨石{{baar-dau}}撐在半空，懸在以他為名的{{vivec-city}}上方。每天都有數以百計的朝聖者來到他的聖城；他寫下的《講道》，也成了{{tribunal-temple|神殿}}引導{{dunmer}}的經文。
 
 {{era-first}} 2703 年，一支{{akavir}}大軍在北岸登陸。{{vivec}}從背後出擊，切斷他們的補給和退回海上的路，缺糧的{{akaviri}}只好停在{{pale-pass}}，在那裡遇上了{{reman}}。後來在與{{reman}}後代皇帝的{{four-score-war}}中，率領{{dunmer}}的也是他。2920 年，他與皇太子{{juilek}}談定和約，皇帝{{reman-iii}}卻毀約；直到一名{{morag-tong}}刺客殺了皇帝，兩天後他才與{{potentate}}{{versidue-shaie}}議和。{{era-second}} 572 年，{{kamal}}的入侵者被困在{{ebonheart}}西邊的海灘上，他從海中掀起巨浪，擊潰了敵軍。那片海灘後來就叫{{vivecs-antlers}}。
 

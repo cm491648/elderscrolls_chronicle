@@ -1,0 +1,35 @@
+[
+  {
+    "id": "almalexia-mercy",
+    "person": "almalexia",
+    "after": 6,
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "In a street of Mournhold, Almalexia lays a hand on a sick man's brow and gives a cloak to an old woman.",
+      "zh-tw": "在哀傷之城的街上，阿瑪萊西亞把手放在病人額上，又把一件斗篷遞給老婦人。"
+    }
+  },
+  {
+    "id": "vivec-pilgrims",
+    "person": "vivec",
+    "after": 3,
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "On a temple terrace of Vivec City, Vivec speaks to pilgrims beneath the hanging rock of Baar Dau.",
+      "zh-tw": "在維威克城的神殿平台上，維威克向朝聖者說話，頭頂懸著巨石巴爾道。"
+    }
+  },
+  {
+    "id": "ysgramor-sets-sail",
+    "person": "ysgramor",
+    "after": 3,
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The fleet of the Five Hundred leaves Atmora, Ysgramor at the prow of the leading longship.",
+      "zh-tw": "五百勇士團的船隊離開阿特摩拉，伊斯格拉謨站在領頭長船的船首。"
+    }
+  }
+]

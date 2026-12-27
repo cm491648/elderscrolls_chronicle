@@ -1,31 +1,35 @@
 ---
-// A person's portrait on the biographies index (decisions/sections-round3): an upright picture frame in their leather
-// (sections.ts bindingOf) with a gilt line and an oval of parchment holding a plain head-and-shoulders figure for now
-// (no name on it: decisions/sections-round4; the name is beside it). `image` takes the illustrated portrait when one is drawn (a later batch) and
-// fills the frame's inner area instead of the oval. Styles in portrait.css.
+// A person's portrait (decisions/sections-round3): an upright picture frame in their leather (sections.ts bindingOf)
+// with a gilt line. Inside, their drawn portrait (decisions/portraits-1, people-art.ts) fills the frame; someone not
+// drawn yet keeps the oval of parchment with a plain head-and-shoulders figure (no name on it: decisions/sections-round4;
+// the name is beside it). Used on the biographies index and, larger, at the head of a biography. Styles in portrait.css.
+import { withBase } from '../lib/paths';
+import type { Portrait } from '../lib/people-art';
+
 interface Props {
   /** sections.ts bindingOf. */
   binding: string;
-  /**
-   * The illustrated portrait; it is decorative beside the name, so it needs no alt text. Its width and height reserve
-   * its box before it loads (no layout shift); `srcset` offers its sizes for the frame's small width.
-   */
-  image?: { src: string; width: number; height: number; srcset?: string };
+  /** people-art.ts portraitFor; the portrait is decorative beside the name, so it needs no alt text. */
+  image?: Portrait | null;
+  /** The frame's rendered width, for picking a file: `sizes`. */
+  sizes?: string;
+  /** Larger frame at the head of a biography. */
+  large?: boolean;
 }
-const { binding, image } = Astro.props;
+const { binding, image, sizes = '160px', large = false } = Astro.props;
 ---
-<div class="portrait" style={`--binding: ${binding}`} aria-hidden="true">
+<div class:list={['portrait', { 'portrait-large': large }]} style={`--binding: ${binding}`} aria-hidden="true">
   <div class="portrait-frame">
     {image ? (
       <img
         class="portrait-image"
-        src={image.src}
-        srcset={image.srcset}
-        sizes={image.srcset ? '10rem' : undefined}
+        src={withBase(image.src)}
+        srcset={image.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
+        sizes={sizes}
         width={image.width}
         height={image.height}
         alt=""
-        loading="lazy"
+        loading={large ? 'eager' : 'lazy'}
         decoding="async"
       />
     ) : (

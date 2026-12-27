@@ -1,6 +1,9 @@
 ---
 import { t } from '../i18n';
 import type { ArticleBody } from '../lib/data';
+import type { Illustration } from '../lib/illustrations';
+import { splitAfter } from '../lib/people-art';
+import { withBase } from '../lib/paths';
 import type { Lang } from '../lib/types';
 
 interface Props {
@@ -8,11 +11,38 @@ interface Props {
   lang: Lang;
   /** The level of its "Notes" and "Sources" headings. */
   level?: 2 | 3;
+  /** A plate set after the body's `after`th paragraph (a biography's own scene: people-art.ts bioPlateFor). */
+  plate?: (Illustration & { after: number }) | null;
 }
-const { body, lang, level = 2 } = Astro.props;
+const { body, lang, level = 2, plate = null } = Astro.props;
 const H = `h${level}` as 'h2' | 'h3';
+const parts = plate ? splitAfter(body.html, plate.after) : null;
 ---
-<div class="prose" set:html={body.html} />
+<div class="article">
+{parts && plate ? (
+  <div class="prose">
+    <Fragment set:html={parts.before} />
+    <figure class="prose-plate">
+      {/* As the story plates: the caption names the figure, so the picture itself is alt="". */}
+      <img
+        src={withBase(plate.src)}
+        srcset={plate.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
+        sizes="(max-width: 46rem) calc(100vw - 48px), 35em"
+        width={plate.width}
+        height={plate.height}
+        loading="lazy"
+        decoding="async"
+        alt=""
+      />
+      <figcaption><b>{t(lang, 'plateLabel')}</b>{plate.caption}</figcaption>
+    </figure>
+    <Fragment set:html={parts.after} />
+  </div>
+) : (
+  <div class="prose" set:html={body.html} />
+)}
+{/* Beside the text on the widest screens, after it otherwise (sections.css). */}
+<div class="article-apparatus">
 {body.notesHtml && (
   <section class="prose-notes">
     <H>{t(lang, 'notes')}</H>
@@ -27,3 +57,5 @@ const H = `h${level}` as 'h2' | 'h3';
     ))}
   </ul>
 </section>
+</div>
+</div>

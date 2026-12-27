@@ -1,0 +1,134 @@
+{
+  "ysgramor": {
+    "entries": [
+      "ysgramor",
+      "wuuthrad",
+      "nordic-longship"
+    ],
+    "looks": {
+      "ysgramor": "tes5",
+      "wuuthrad": "tes5",
+      "nordic-longship": "eso"
+    }
+  },
+  "almalexia": {
+    "entries": [
+      "almalexia",
+      "velothi-architecture"
+    ],
+    "looks": {
+      "almalexia": "tes3",
+      "velothi-architecture": "tes3"
+    }
+  },
+  "mannimarco": {
+    "entries": [
+      "mannimarco",
+      "white-gold-tower"
+    ],
+    "looks": {
+      "mannimarco": "eso",
+      "white-gold-tower": "tes4"
+    }
+  },
+  "dumac": {
+    "entries": [
+      "dumac",
+      "dwemer-ruins"
+    ],
+    "looks": {
+      "dumac": "tes3",
+      "dwemer-ruins": "tes3"
+    }
+  },
+  "nerevar": {
+    "entries": [
+      "nerevar",
+      "velothi-architecture"
+    ],
+    "looks": {
+      "nerevar": "eso",
+      "velothi-architecture": "eso"
+    }
+  },
+  "dagoth-ur": {
+    "entries": [
+      "dagoth-ur",
+      "red-mountain"
+    ],
+    "looks": {
+      "dagoth-ur": "tes5",
+      "red-mountain": "tes3"
+    }
+  },
+  "vivec": {
+    "entries": [
+      "vivec",
+      "vivec-city"
+    ],
+    "looks": {
+      "vivec": "tes3",
+      "vivec-city": "tes3"
+    }
+  },
+  "tiber-septim": {
+    "entries": [
+      "tiber-septim",
+      "white-gold-tower"
+    ],
+    "looks": {
+      "tiber-septim": "tes5",
+      "white-gold-tower": "tes4"
+    }
+  },
+  "uriel-septim-vii": {
+    "entries": [
+      "uriel-septim-vii",
+      "white-gold-tower"
+    ],
+    "looks": {
+      "uriel-septim-vii": "tes4",
+      "white-gold-tower": "tes4"
+    }
+  },
+  "nerevarine": {
+    "entries": [
+      "nerevarine",
+      "red-mountain"
+    ],
+    "looks": {
+      "nerevarine": "tes3",
+      "red-mountain": "tes3"
+    }
+  },
+  "titus-mede-ii": {
+    "entries": [
+      "titus-mede-ii",
+      "white-gold-tower"
+    ],
+    "looks": {
+      "titus-mede-ii": "tes5",
+      "white-gold-tower": "tes4"
+    }
+  },
+  "ulfric-stormcloak": {
+    "entries": [
+      "ulfric-stormcloak",
+      "windhelm"
+    ],
+    "looks": {
+      "ulfric-stormcloak": "tes5",
+      "windhelm": "tes5"
+    }
+  },
+  "last-dragonborn": {
+    "entries": [
+      "last-dragonborn",
+      "throat-of-the-world"
+    ],
+    "looks": {
+      "last-dragonborn": "lore",
+      "throat-of-the-world": "tes5"
+    }
+  }
+}

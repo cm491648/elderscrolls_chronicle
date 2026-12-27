@@ -53,7 +53,12 @@
   /* Sepia, a few shades off the parchment: a placeholder to look past, not a picture. */
   fill: color-mix(in srgb, var(--paper) 72%, #7a5530);
 }
-.portrait-image { display: block; object-fit: cover; }
+/* A drawn portrait (decisions/portraits-1) is a pencil-and-wash study on white paper, a little taller than the frame's
+   opening: the crop keeps the head, so it takes from the bottom first. */
+.portrait-image { display: block; object-fit: cover; object-position: 50% 12%; background: var(--paper); }
+/* At the head of a biography (biographies/[id].astro): the same frame, larger. */
+.portrait-large { width: 13.75rem; }
+@media (max-width: 37.4375em) { .portrait-large { width: 10rem; } }
 /* Forced colours: the leather and the vellum are pictures and would stay under the system colours. */
 @media (forced-colors: active) {
   .portrait, .portrait-canvas { background-image: none; }

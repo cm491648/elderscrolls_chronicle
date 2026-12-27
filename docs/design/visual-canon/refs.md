@@ -26,6 +26,8 @@
 | harald-eso-1 | harald | https://images.uesp.net/4/42/ON-prerelease-Ancestral_Nord_Style.png | ESO 古代諾德風格裝備：早期諾德王族與戰士的樣式參考（不是哈拉爾德本人） |
 | jagar-tharn-lore-1 | jagar-tharn | https://images.uesp.net/e/e6/AR-npc-Jagar_Tharn.png | 上古卷軸：競技場的賈格·薩恩肖像 |
 | kagrenac-tes3-1 | kagrenac | https://images.uesp.net/6/62/MW-concept-Dwemer.jpg | 晨風官方概念圖：鍛莫人的外貌（遊戲沒有卡格納克的肖像） |
+| dagoth-ur-tes5-1 | dagoth-ur | https://images.uesp.net/f/f2/SR-item-Mask_of_Dagoth_Ur.jpg | 天際的達格斯·烏爾的面具（使用者 2026-12-27 指定為肖像的面具參考） |
+| last-dragonborn-lore-1 | last-dragonborn | https://images.uesp.net/3/39/SR-wallpaper-Dovahkiin-1920x1200.jpg | 天際官方宣傳桌布：正面、角盔、單肩甲、背弓持劍的龍裔 |
 | last-dragonborn-tes5-1 | last-dragonborn | https://images.uesp.net/4/4f/SR-npc-Dragonborn.jpg | 天際預告片中的龍裔：鐵製角盔、毛皮與鐵甲；角盔下露出眼、鼻與下巴 |
 | last-dragonborn-tes5-2 | last-dragonborn | https://images.uesp.net/3/34/SR-item-Iron_Armor_Male.jpg | 天際鐵製鎧甲全套（男性模特兒，露出有鬍子的臉）：角盔、鐵片胸甲、毛皮襯裡；只參考裝備 |
 | magnus-eso-1 | magnus | https://images.uesp.net/6/6c/ON-item-Shrine_to_Magnus.jpg | ESO 的瑪格努斯神龕：星盤造型（遊戲沒有瑪格努斯的固定形象） |

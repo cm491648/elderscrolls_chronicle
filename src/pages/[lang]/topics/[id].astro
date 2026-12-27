@@ -22,6 +22,8 @@ const { topics } = await loadSections(lang);
 const tp = topics.find((x) => x.id === Astro.params.id)!;
 ---
 <Section lang={lang} section="topics" title={`${tp.title} | ${t(lang, 'siteTitle')}`} description={tp.summary}>
+  <div class="detail">
+  <div class="detail-main">
   <p class="section-kicker">{t(lang, 'navTopics')}{tp.span && ` · ${tp.span}`}</p>
   <h1>{tp.title}</h1>
   {tp.titleEn && <p class="section-en" lang="en">{tp.titleEn}</p>}
@@ -31,6 +33,8 @@ const tp = topics.find((x) => x.id === Astro.params.id)!;
   ) : (
     <div class="wip"><strong>{t(lang, 'wip')}</strong><p>{t(lang, 'wipTopic')}</p></div>
   )}
+  </div>
+  <div class="detail-side">
   {tp.events.length > 0 && (
     <section>
       <h2>{t(lang, 'topicEvents')}</h2>
@@ -49,4 +53,6 @@ const tp = topics.find((x) => x.id === Astro.params.id)!;
       </ul>
     </section>
   )}
+  </div>
+  </div>
 </Section>

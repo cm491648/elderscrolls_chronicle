@@ -20,11 +20,11 @@
 | ysgramor | 伊斯格拉謨 | Ysgramor | 2（2／0／0） | 是 | 3 |
 | almalexia | 阿瑪萊西亞 | Almalexia | 2（0／1／1） | 否 | 3 |
 | auriel | 奧瑞爾 | Auri-El | 1（1／0／0） | 是 | 3 |
-| dagoth-ur | 達格斯·烏爾 | Dagoth Ur | 1（1／0／0） | 是 | 2 |
+| dagoth-ur | 達格斯·烏爾 | Dagoth Ur | 1（1／0／0） | 是 | 3 |
 | dumac | 杜馬克 | Dumac Dwarfking | 1（1／0／0） | 是 | 1 |
 | harald | 哈拉爾德 | Harald | 1（1／0／0） | 是 | 2 |
 | jagar-tharn | 賈格·薩恩 | Jagar Tharn | 1（0／1／0） | 否 | 1 |
-| last-dragonborn | 最後的龍裔 | Last Dragonborn | 3（0／3／0） | 是（使用者指定） | 2 |
+| last-dragonborn | 最後的龍裔 | Last Dragonborn | 3（0／3／0） | 是（使用者指定） | 3 |
 | magnus | 瑪格努斯 | Magnus | 2（1／1／0） | 是 | 1 |
 | martin-septim | 馬丁·賽普汀 | Martin Septim | 1（1／0／0） | 是 | 3 |
 | nerevar | 尼瑞瓦 | Indoril Nerevar | 1（1／0／0） | 是 | 3 |
@@ -214,7 +214,7 @@
 | objects | 15 | 7 |
 | 合計 | 158 | 62 |
 
-參考圖共 385 張（refs.md 的列數）；其中 16 張說明標「不適用」、1 張（oblivion-gate-tes4-1）暫時拿掉、2 張（bosmer-eso-1 木精靈重甲、bosmer-tes5-2 未穿衣的概念圖）改為僅作對照，這 19 張不列在條目的 refs，表格的「參考圖」欄只算條目實際使用的 366 張。
+參考圖共 387 張（refs.md 的列數）；其中 16 張說明標「不適用」、1 張（oblivion-gate-tes4-1）暫時拿掉、2 張（bosmer-eso-1 木精靈重甲、bosmer-tes5-2 未穿衣的概念圖）改為僅作對照，這 19 張不列在條目的 refs，表格的「參考圖」欄只算條目實際使用的 368 張。
 
 ## 備註
 
