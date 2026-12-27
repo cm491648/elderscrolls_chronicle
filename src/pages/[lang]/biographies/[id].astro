@@ -1,11 +1,11 @@
 ---
 import Section from '../../../layouts/Section.astro';
-import Article from '../../../components/Article.astro';
+import Biography from '../../../components/Biography.astro';
 import PersonPortrait from '../../../components/PersonPortrait.astro';
 import { LANGS, type Lang } from '../../../lib/types';
 import { loadSections } from '../../../lib/sections-data';
 import { eventUrl, glossaryUrl, topicUrl, withBase } from '../../../lib/paths';
-import { bioPlateFor, portraitFor } from '../../../lib/people-art';
+import { portraitFor } from '../../../lib/people-art';
 import { illustrationFor, type IllustrationEntry } from '../../../lib/illustrations';
 import illustrationData from '../../../content/illustrations.json';
 import '../../../styles/portrait.css';
@@ -25,7 +25,7 @@ const lang = Astro.params.lang as Lang;
 const { people } = await loadSections(lang);
 const p = people.find((x) => x.id === Astro.params.id)!;
 const portrait = portraitFor(p.id);
-const plate = bioPlateFor(p.id, lang);
+const bio = p.biography;
 // Each related event shows its own plate small (decisions/portraits-1: the biography reuses the events' pictures).
 const eventPlates = new Map((illustrationData as IllustrationEntry[]).map((e) => [e.id, e]));
 const thumb = (id: string) => {
@@ -33,7 +33,8 @@ const thumb = (id: string) => {
   return e ? illustrationFor(e, lang).src : null;
 };
 ---
-<Section lang={lang} section="biographies" title={`${p.name[lang]} | ${t(lang, 'siteTitle')}`} description={p.summary}>
+<Section lang={lang} section="biographies" title={`${p.name[lang]} | ${t(lang, 'siteTitle')}`} description={p.summary} bleed={bio !== null}>
+  {bio ? <Biography lang={lang} person={p} bio={bio} /> : (
   <div class="detail">
   <div class="detail-main">
   <header class="bio-head">
@@ -47,11 +48,7 @@ const thumb = (id: string) => {
   </header>
   <section>
     <h2>{t(lang, 'biography')}</h2>
-    {p.biography.body ? (
-      <Article body={p.biography.body} lang={lang} level={3} plate={plate} />
-    ) : (
-      <div class="wip"><strong>{t(lang, 'wip')}</strong><p>{t(lang, 'wipBiography')}</p></div>
-    )}
+    <div class="wip"><strong>{t(lang, 'wip')}</strong><p>{t(lang, 'wipBiography')}</p></div>
   </section>
   </div>
   <div class="detail-side">
@@ -84,4 +81,5 @@ const thumb = (id: string) => {
   <p><a href={glossaryUrl(lang, p.id)}>{t(lang, 'seeGlossary')}</a></p>
   </div>
   </div>
+  )}
 </Section>

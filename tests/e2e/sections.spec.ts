@@ -281,36 +281,56 @@ test.describe('wide screens', () => {
     }
   });
 
-  test('a biography sets its notes and related events beside the text, and after it on narrow screens', async ({ page }) => {
-    const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
-    await page.setViewportSize({ width: 2000, height: 900 });
+  test('a biography sets text and picture side by side, changing sides, and in one column on narrow screens', async ({ page }) => {
+    const x = async (sel: string) => (await page.locator(sel).boundingBox())!;
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/zh-tw/biographies/vivec/');
-    let [prose, notes, side] = [await box('.article > .prose'), await box('.article-apparatus'), await box('.detail-side')];
-    expect(notes.x).toBeGreaterThan(prose.x + prose.width);
-    expect(side.x).toBeGreaterThan(notes.x + notes.width);
+    expect((await x('#oath .ch-plate')).x).toBeGreaterThan((await x('#oath .ch-body')).x + 300);
+    expect((await x('#god .ch-body')).x).toBeGreaterThan((await x('#god .ch-plate')).x + 300);
     await page.setViewportSize({ width: 600, height: 900 });
-    [prose, notes, side] = [await box('.article > .prose'), await box('.article-apparatus'), await box('.detail-side')];
-    expect(notes.y).toBeGreaterThanOrEqual(prose.y + prose.height);
-    expect(side.y).toBeGreaterThanOrEqual(notes.y + notes.height);
+    const [title, plate, body, notes] = [await x('#god h2'), await x('#god .ch-plate'), await x('#god .ch-body'), await x('#god .ch-notes')];
+    expect(plate.y).toBeGreaterThanOrEqual(title.y + title.height);
+    expect(body.y).toBeGreaterThanOrEqual(plate.y + plate.height);
+    expect(notes.y).toBeGreaterThanOrEqual(body.y + body.height);
+    for (const lang of ['zh-tw', 'en']) {
+      for (const id of ['almalexia', 'mannimarco', 'ysgramor']) {
+        for (const width of [360, 800, 1280]) {
+          await page.setViewportSize({ width, height: 900 });
+          await page.goto(`/${lang}/biographies/${id}/`);
+          expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), `${lang} ${id} at ${width}px`).toBeLessThanOrEqual(0);
+        }
+      }
+    }
   });
 });
 
-test('a biography opens with the person’s portrait; a few have a plate of their own, and every related event shows its picture', async ({ page }) => {
+test('a biography: portrait and facts, an opening, then chapters with their dates, pictures, notes and events', async ({ page }) => {
   await openApp(page, '/zh-tw/biographies/almalexia/');
-  const portrait = page.locator('.bio-head .portrait');
+  const portrait = page.locator('.bio-top .portrait');
   await expect(portrait).toHaveAttribute('aria-hidden', 'true');
   const img = portrait.locator('img.portrait-image');
   await expect(img).toHaveAttribute('src', /\/portraits\/almalexia-320\.webp$/);
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
-  // Her own plate follows the paragraph about her mercy, captioned in the page language.
-  const plate = page.locator('.prose-plate');
-  await expect(plate).toHaveCount(1);
-  await expect(plate.locator('figcaption')).toContainText('哀傷之城');
-  await expect(plate.locator('xpath=preceding-sibling::p[1]')).toContainText('醫治病人');
-  const events = page.locator('.event-thumbs li');
-  await expect(events.locator('img')).toHaveCount(await events.count());
-  // Most biographies have no plate of their own.
-  await openApp(page, '/zh-tw/biographies/dumac/');
-  await expect(page.locator('.prose-plate')).toHaveCount(0);
-  await expect(page.locator('.bio-head img.portrait-image')).toHaveAttribute('src', /dumac-320\.webp$/);
+  await expect(page.locator('.bio-facts')).toContainText('希望之火');
+  await expect(page.locator('.bio-opening')).toContainText('慈悲夫人');
+  // The line of chapters leads to each of them, in order.
+  const links = page.locator('.bio-line a');
+  const chapters = page.locator('.ch');
+  await expect(chapters).toHaveCount(await links.count());
+  expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(await chapters.evaluateAll((cs) => cs.map((c) => `#${c.id}`)));
+  await links.filter({ hasText: '背誓成神' }).click();
+  await expect(page.locator('#goddess h2')).toBeInViewport();
+  // A chapter shows its event's picture and links to it; her own plate stands in the chapter about her mercy.
+  await expect(page.locator('#goddess .ch-event a')).toHaveAttribute('href', /tribunal-apotheosis/);
+  await expect(page.locator('#mercy figcaption')).toContainText('哀傷之城');
+  await expect(page.locator('#mercy .ch-body')).toContainText('醫治病人');
+  // One without a picture lies on leather, its heading in a light colour.
+  await expect(page.locator('#waning')).toHaveClass(/ch-leather/);
+  await expect(page.locator('#waning img')).toHaveCount(0);
+  // A term is linked where a chapter first names it, once.
+  await expect(page.locator('#goddess .ch-body a.term', { hasText: '阿祖拉' })).toHaveCount(1);
+  const sources = page.locator('.bio-sources');
+  await expect(sources.locator('li').first()).toBeHidden();
+  await sources.locator('summary').click();
+  await expect(sources.locator('li').first()).toBeVisible();
 });

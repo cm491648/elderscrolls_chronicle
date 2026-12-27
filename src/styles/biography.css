@@ -1,0 +1,101 @@
+/* A written biography (Biography.astro; approved as decisions/bio-layout-1 to 3): the head with a large portrait, a line
+   of chapter links between gilt rules, a larger opening, and chapters whose text and picture change sides. A chapter with
+   no picture lies on leather across the page. Tokens from tokens.css. */
+.bio { font-size: 1.0625rem; }
+.bio-in { max-width: 88rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.bio h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+.bio p { margin: 0; text-wrap: pretty; }
+
+.bio-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px clamp(24px, 5vw, 72px); align-items: center; padding-block: 36px 28px; }
+.bio-top .section-lede { max-width: 30em; margin-top: 12px; font-size: 1.12rem; }
+.bio-top .portrait-large { width: clamp(13.125rem, 25vw, 18.75rem); }
+.bio-facts { display: flex; flex-wrap: wrap; gap: 10px 34px; margin: 20px 0 0; }
+.bio-facts div { padding-top: 6px; border-top: 1px solid var(--gilt); }
+.bio-facts dt { font-size: 0.875rem; line-height: 1.6; color: var(--ink-soft); }
+.bio-facts dd { margin: 0; font-weight: 700; line-height: 1.5; }
+.bio-facts small { display: block; font-size: 0.875rem; font-weight: 400; color: var(--ink-soft); }
+
+.bio-line { border-block: 1px solid var(--gilt); }
+.bio-line ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin-block: 0; padding-block: 6px; list-style: none; }
+.bio-line a { display: block; height: 100%; padding: 8px 12px 10px 0; font-family: var(--font-title); font-weight: 700; line-height: 1.4; text-decoration: none; }
+.bio-line a:hover { text-decoration: underline; }
+.bio-line span { display: block; font: 400 0.875rem/1.5 var(--font-body); color: var(--ink-soft); }
+
+.bio-opening { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7em clamp(28px, 5vw, 64px); padding-block: 52px 4px; font: 1.35rem/1.6 var(--font-title); }
+html[lang='zh-Hant-TW'] .bio-opening { font-size: 1.32rem; line-height: 1.9; }
+
+.ch { scroll-margin-top: 8px; }
+.ch > .bio-in { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); gap: 20px clamp(28px, 5vw, 64px); align-items: start; padding-block: 48px; }
+.ch-text-right > .bio-in { grid-template-columns: minmax(0, 10fr) minmax(0, 11fr); }
+.ch-text-right .ch-side { order: -1; }
+.ch-when { font-size: 0.95rem; font-weight: 700; color: var(--accent-2); }
+.ch .ch-text > h2 { margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2rem); }
+.ch-body, .ch-text > .ch-notes { max-width: var(--measure); }
+.ch-body p + p { margin-top: 0.95em; }
+.bio .term { font-weight: 700; color: inherit; text-decoration: underline dotted var(--accent) 1.5px; text-underline-offset: 5px; }
+.bio b.term { text-decoration: none; }
+.bio a.term:hover { background: var(--wash); }
+.ch-side { padding-top: 6px; }
+.ch-plate figure { margin: 0; }
+.ch-plate img { display: block; width: 100%; height: auto; background: var(--surface-2); border: 1px solid var(--ink); outline: 1px solid var(--gilt); outline-offset: 3px; }
+.ch-plate figcaption { margin-top: 12px; font-size: 0.9rem; line-height: 1.6; color: var(--ink-soft); }
+.ch-event a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.ch-more { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.92rem; color: var(--ink-soft); }
+.ch-notes { margin-top: 20px; padding-top: 10px; border-top: 1px solid var(--gilt); font-size: 0.93rem; line-height: 1.7; color: var(--ink-soft); }
+.bio .ch-notes h3 { margin: 0; font-size: 0.95rem; color: var(--ink); }
+.ch-notes ul { margin: 4px 0 0; padding: 0; list-style: none; }
+.ch-notes li + li { margin-top: 8px; }
+.ch-notes li > strong:first-child { margin-right: 0.5em; color: var(--ink); }
+
+/* Notes across the page, below text and picture; a single one keeps a readable line. */
+.ch .bio-in > .ch-notes { grid-column: 1 / -1; margin-top: 0; }
+.bio-in > .ch-notes ul:has(li + li) { columns: 2; column-gap: clamp(28px, 5vw, 64px); }
+.bio-in > .ch-notes li { max-width: 48em; break-inside: avoid; }
+.bio-in > .ch-notes li + li { margin-top: 0; }
+.bio-in > .ch-notes li { padding-bottom: 8px; }
+
+/* No picture: the text takes two columns. */
+.ch-plain > .bio-in { grid-template-columns: minmax(0, 1fr); }
+.ch-plain .ch-body { max-width: none; columns: 2; column-gap: clamp(28px, 5vw, 64px); }
+.ch-plain .ch-body p { orphans: 2; widows: 2; }
+.ch-leather { margin-block: 12px; color: var(--on-leather); background: var(--leather) var(--tex-leather) 0 0 / 512px; border-block: 3px solid var(--gilt); }
+.ch-leather { --focus-ring: var(--on-leather); }
+.ch-leather .ch-when { color: var(--gilt-on-leather); }
+.bio .ch-leather h2 { color: var(--on-leather); }
+.bio .ch-leather a { color: var(--on-leather); }
+.bio .ch-leather .term { text-decoration-color: var(--gilt-on-leather); }
+.bio .ch-leather a.term:hover { background: var(--leather-wash); }
+.ch-leather .ch-more { color: var(--on-leather-soft); }
+.ch-leather .ch-notes { color: var(--on-leather-soft); border-color: var(--gilt-on-leather); }
+.bio .ch-leather .ch-notes :is(h3, li > strong:first-child) { color: var(--on-leather); }
+
+.bio-end { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px 56px; margin-top: 24px; padding-block: 24px 56px; }
+.bio-end::before { content: ''; grid-column: 1 / -1; border-top: 1px solid var(--gilt); }
+.bio .bio-end h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.bio-end section { margin-bottom: 16px; }
+.bio-end section ul { margin: 0; padding: 0; list-style: none; }
+.bio-end section a { display: inline-block; padding-block: 3px; }
+.bio-sources summary { min-height: 44px; padding-block: 6px; font-weight: 700; cursor: pointer; }
+.bio-sources ul { columns: 18em 3; column-gap: 32px; margin: 4px 0 0; padding-left: 1.2em; font-size: 0.92rem; line-height: 1.6; }
+.bio-sources li { break-inside: avoid; margin-bottom: 6px; }
+
+@media (max-width: 75em) { .bio-line ol { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); } }
+@media (max-width: 53.75em) {
+  .bio-opening { grid-template-columns: minmax(0, 1fr); padding-block: 32px 0; font-size: 1.18rem; }
+  html[lang='zh-Hant-TW'] .bio-opening { font-size: 1.18rem; }
+  .ch > .bio-in, .ch-text-right > .bio-in, .ch-plain > .bio-in, .bio-end { grid-template-columns: minmax(0, 1fr); }
+  .ch > .bio-in { row-gap: 0; padding-block: 34px; }
+  .ch-plain .ch-body { max-width: var(--measure); columns: auto; }
+  .bio-in > .ch-notes ul:has(li + li) { columns: auto; }
+  /* One column: the chapter's title, its picture, then the text and the notes. */
+  .ch:not(.ch-plain) :is(.ch-text, .ch-side) { display: contents; }
+  .ch:not(.ch-plain) :is(.ch-when, .ch-text > h2) { order: -2; }
+  .ch-plate { order: -1; margin-bottom: 14px; }
+  .ch .ch-notes, .ch .bio-in > .ch-notes { max-width: var(--measure); margin-top: 20px; }
+}
+@media (max-width: 37.4375em) {
+  .bio-top { grid-template-columns: minmax(0, 1fr); padding-block: 24px 20px; }
+  .bio-line ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Forced colours: the leather is a picture and would stay under the system colours. */
+@media (forced-colors: active) { .ch-leather { background-image: none; } }

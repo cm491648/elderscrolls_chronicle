@@ -18,8 +18,6 @@ export interface PortraitEntry {
 export interface BioPlateEntry extends IllustrationEntry {
   /** The biography it belongs to. */
   person: string;
-  /** It follows this top-level paragraph of the biography (1-based; the same in both languages). */
-  after: number;
 }
 
 export interface Portrait {
@@ -41,33 +39,12 @@ export function portraitFor(id: string): Portrait | null {
   return { src: srcset[0].href, srcset, width: p.width, height: p.height };
 }
 
-/** The biography's own plate, in the page language, and the paragraph it follows; null for most people. */
-export function bioPlateFor(person: string, lang: Lang): (Illustration & { after: number }) | null {
+/** The biography's own plate, in the page language, for the chapter marked `plate`; null for most people. */
+export function bioPlateFor(person: string, lang: Lang): Illustration | null {
   const p = plates.get(person);
   if (!p) return null;
   const plate = illustrationFor(p, lang);
   // illustrationFor builds /illustrations/<id>…; a biography plate lives in its own folder.
   const move = (href: string) => href.replace(/^\/illustrations\//, '/bio-plates/');
-  return { ...plate, src: move(plate.src), srcset: plate.srcset.map((s) => ({ ...s, href: move(s.href) })), after: p.after };
-}
-
-/**
- * Splits rendered HTML after its nth top-level paragraph (1-based), counting as splitStory does. Fewer paragraphs:
- * the cut falls after the last one; none: everything stays before.
- */
-export function splitAfter(html: string, n: number): { before: string; after: string } {
-  const ends: number[] = [];
-  let depth = 0;
-  const tag = /<(\/?)(p|blockquote|ul|ol|li|div|table)\b[^>]*>/gi;
-  for (let m = tag.exec(html); m; m = tag.exec(html)) {
-    const closing = m[1] === '/';
-    if (!closing) depth++;
-    else {
-      depth--;
-      if (depth === 0 && m[2].toLowerCase() === 'p') ends.push(m.index + m[0].length);
-    }
-  }
-  if (ends.length === 0) return { before: html, after: '' };
-  const cut = ends[Math.min(Math.max(n, 1), ends.length) - 1];
-  return { before: html.slice(0, cut), after: html.slice(cut) };
+  return { ...plate, src: move(plate.src), srcset: plate.srcset.map((s) => ({ ...s, href: move(s.href) })) };
 }

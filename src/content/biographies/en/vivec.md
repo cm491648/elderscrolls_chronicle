@@ -48,29 +48,79 @@ sources:
     url: https://en.uesp.net/wiki/Lore:Jorunn_the_Skald-King_(book)
 certainty: disputed
 review: agreed
+facts:
+  - { label: "People", value: "Chimer" }
+  - { label: "Calling", value: "Warrior-poet, living god" }
+  - { label: "Holy city", value: "Vivec City" }
+  - { label: "Writings", value: "His sermons" }
+chapters:
+  - { id: oath, event: battle-of-red-mountain }
+  - { id: god, event: tribunal-apotheosis }
+  - { id: city, plate: true }
+  - { id: wars, event: second-akaviri-invasion, more: [reman-repels-akaviri, assassination-of-reman-iii] }
+  - { id: barrier }
+  - { id: last, event: nerevarine-defeats-dagoth-ur, more: [almalexia-murders-sotha-sil] }
+  - { id: fall, event: red-year }
 ---
-{{vivec}} was a {{chimer}} of {{resdayn}}, both a warrior and a poet. With {{almalexia}} and {{sotha-sil}} he became one of the three counselors of {{nerevar}}.
+{{morrowind}} was once called {{resdayn}}, the home of an elven people, the {{chimer}}. They were divided into many Houses and chose a single leader, the Hortator, only in time of war. In the {{era-first}} that was {{nerevar}}. He made an alliance with another elven people, the {{dwemer}} of the underground cities, and together they drove out the {{nords}} who had taken the land. For centuries afterward the two lived in peace.
 
-He was there when the long peace with the {{dwemer}} ended at {{red-mountain}}. {{nerevar}} was carried out of the mountain gravely wounded, having seen {{kagrenac}} turn his tools on the {{heart-of-lorkhan}} and vanish. The three counselors advised keeping {{kagrenacs-tools}}. {{nerevar}} agreed once they had sworn by {{azura}} never to use them as the {{dwemer}} had meant to. When they went back for the tools, {{dagoth-ur}} would not give them up; they fought him, and he vanished. {{nerevar}} died soon after.
+In every weighty matter Nerevar turned to his three closest counselors: his queen {{almalexia}}, the sorcerer and inventor {{sotha-sil}}, and {{vivec}}. Vivec was a Chimer, both a warrior and a poet, and the junior of the three. After Nerevar's death the three counselors became gods, and their people worshipped them for more than three thousand years. In the end only Vivec was left.
 
-Some years later the three broke their oath, used the tools on the {{heart-of-lorkhan|Heart}} and became living gods. {{azura}} cursed them, and the {{chimer}} became the {{dunmer}}. {{vivec}} took a body half gold like the {{chimer}} and half grey like the {{dunmer}}. Within the {{tribunal}} he was the warrior-poet, the most public of the three. He watched over {{vvardenfell}} and {{red-mountain}}, and he held the great rock {{baar-dau}} in the air above the city that bore his name, {{vivec-city}}. Every day hundreds of pilgrims came to his holy city, and the sermons he wrote became holy texts by which the {{tribunal-temple|Temple}} guided the {{dunmer}}.
+## An oath to Azura | Around 1E 700
 
-When an army from {{akavir}} landed on the northern coast in {{era-first|1E}} 2703, he struck it from behind and cut it off from its supplies and the sea, and the hungry {{akaviri}} halted at {{pale-pass}}, where {{reman}} met them. Through the {{four-score-war}} against {{reman}}'s heirs he led the {{dunmer}}. In {{era-first|1E}} 2920 he agreed a treaty with Crown Prince {{juilek}}, saw the emperor {{reman-iii}} break it, and finally made peace with the {{potentate}} {{versidue-shaie}} two days after a {{morag-tong}} assassin killed the emperor. In {{era-second|2E}} 572, when invaders from {{kamal}} were pinned on a beach west of {{ebonheart}}, he raised a great wave from the sea and routed them. The beach was afterward called {{vivecs-antlers}}.
+The peace ended at the volcano {{red-mountain}}. A Chimer lord, {{dagoth-ur}}, told {{nerevar}} that the {{dwemer}}'s chief craftsman, {{kagrenac}}, had found the {{heart-of-lorkhan}} beneath the mountain, the heart of a god whom the other gods had slain, and was building a new god with it. War followed.
 
-In {{era-second|2E}} 882 {{dagoth-ur}} returned. He ambushed the three at {{red-mountain}} and drove them from the {{heart-of-lorkhan|Heart}}. Cut off from their power, they chose not to fight {{tiber-septim}}. Under the {{armistice}} they kept their rule in {{morrowind}}, and the Empire received {{numidium}}. The three could only hold {{dagoth-ur}} inside a magical barrier around the mountain. In {{era-third|3E}} 417, when {{almalexia}} and {{sotha-sil}} were overrun there, {{vivec}} brought them out alive.
+{{vivec}} was at Red Mountain for the last battle. Nerevar broke into the chamber inside it, saw Kagrenac use his tools on the Heart and vanish, and was carried out gravely wounded. The three counselors wanted to keep {{kagrenacs-tools}}. Nerevar agreed only after they had sworn by {{azura}}, patron of the Chimer, never to use them as the Dwemer had.
 
-In 427 a stranger arrived on {{vvardenfell}} and was hailed as the {{nerevarine}}, {{nerevar}} reborn. {{vivec}} knew that once the {{heart-of-lorkhan|Heart}} was freed, the {{tribunal}} would lose its divinity. He gave the hero one of {{kagrenacs-tools}}, a gauntlet that made the other two safe to handle, and explained how to strike. The hero destroyed {{dagoth-ur}} and broke the enchantments on the {{heart-of-lorkhan|Heart}}. Before the year was out {{almalexia}} and {{sotha-sil}} were dead, and {{vivec}} was the last of the three. At the end of the {{era-third}}, he vanished.
+The tools had been left in Dagoth Ur's care. When they went back for them, he would not hand them over. There was a fight, and Dagoth Ur vanished. Soon afterward Nerevar died as well.
 
-{{baar-dau}} still hung over his city. In {{era-fourth|4E}} 5 it fell, {{vivec-city}} was destroyed, and {{red-mountain}} erupted. The {{tribunal-temple|Temple}} that had worshipped him turned back to {{azura}}, {{boethiah}} and {{mephala}}, and kept {{vivec}} and his companions only as saints.
+### Notes
 
-## Notes
+- **The birth.** His sermons tell that he was born to a netchiman's wife before his people's war with the northern men. She carried him as an egg, first beneath the sea and then on the shore, while spirits and Daedra taught it.
+- **Whose account.** The story of Red Mountain follows Vivec's own record, which says nothing about how Nerevar died.
+- **The murder.** Ashlander tradition holds that Vivec, Almalexia and Sotha Sil poisoned Nerevar. The Temple rejected the charge.
 
-- **The birth.** His sermons tell that he was born to a netchiman's wife before his people's war with the northern men. She carried him as an egg, first beneath the sea and then on the shore, while spirits and {{daedra}} taught it.
-- **Whose account.** The story of {{red-mountain}} follows {{vivec}}'s own record, which says nothing about how {{nerevar}} died.
-- **The murder.** {{ashlanders|Ashlander}} tradition holds that {{vivec}}, {{almalexia}} and {{sotha-sil}} poisoned {{nerevar}}. The {{tribunal-temple|Temple}} rejected the charge.
-- **Before the mountain.** His sermons speak of the three as divine long before {{red-mountain}}, and say the change of color was {{boethiah}}'s wish, brought about by his grief.
-- **His forerunner.** The {{dunmer}} saw {{vivec}} as the higher form of {{mephala}}, the {{daedra|Daedra}} who anticipated him.
-- **Allies.** Against the {{akaviri}} in 2703 he allied with the kings of the sea creatures off the coast of {{morrowind}}.
+## Half gold, half grey | Some years later
+
+Some years later the three counselors broke their oath, drew on the {{heart-of-lorkhan|Heart}} with the tools and became living gods, together called the {{tribunal}}. {{azura}} cursed them, and the golden-skinned {{chimer}} became the {{dunmer}}, grey of skin and red of eye. {{vivec}} kept the look of both peoples in his own body, half Chimer gold and half Dunmer grey.
+
+### Notes
+
+- **Before the mountain.** His sermons speak of the three as divine long before Red Mountain, and say the change of color was Boethiah's wish, brought about by his grief.
+- **His forerunner.** The Dunmer saw Vivec as the higher form of Mephala, the Daedra who anticipated him.
+
+## The poet's city | As a living god
+
+Each of the three gods had a way of their own. {{almalexia}} cared for the poor and the sick, {{sotha-sil}} withdrew to his studies, and {{vivec}} was the warrior-poet, the one the world saw most of. He watched over the great island of {{vvardenfell}} and {{red-mountain}} at its center, and he held the great rock {{baar-dau}} in the air above {{vivec-city}}, the city that bore his name. Pilgrims came to it as a holy place, hundreds every day. The Dunmer faith that worshipped the three was called the {{tribunal-temple|Temple}}, and the sermons Vivec wrote were the texts by which it guided the faithful.
+
+## Against invaders | 1E 2703–2E 572
+
+The poet also led armies, more than once. In {{era-first|1E}} 2703 an army from {{akavir}}, the continent to the east, landed on the northern coast. He struck it from behind and cut it off from its supplies and from the sea; the hungry {{akaviri}} came to a halt at {{pale-pass}}, and there {{reman}} met them. Reman broke them and founded the Second Empire. When that empire and Morrowind fought the {{four-score-war}}, it was again {{vivec}} who led the {{dunmer}}. In 2920 he agreed a treaty with Crown Prince {{juilek}}, and the emperor {{reman-iii}} broke it. An assassin of the {{morag-tong}}, the Dunmer assassins' guild, killed the emperor, and two days later Vivec made peace with {{versidue-shaie}}, the {{potentate}} who took over the empire.
+
+In {{era-second|2E}} 572 another army came from Akavir, this time the snow demons of {{kamal}}. They were pinned on a beach west of {{ebonheart}}, and Vivec raised a great wave out of the sea and broke them. The beach has been called {{vivecs-antlers}} ever since.
+
+### Notes
+
+- **Allies.** Against the Akaviri in 2703 he allied with the kings of the sea creatures off the coast of Morrowind.
 - **The novel.** Much of the detail of 2920 comes from *2920, The Last Year of the First Era*, a historical novel.
-- **Another path.** In another telling the {{nerevarine}} kills {{vivec}} and takes the gauntlet, which then has to be remade.
-- **His fate.** What became of {{vivec}} is disputed: some say he died, others that he simply disappeared.
+
+## Losing the Heart | 2E 882–3E 417
+
+Foreign armies had been held off. It was an old acquaintance who took the gods' power from them. In {{era-second|2E}} 882 {{dagoth-ur}}, who had vanished at Red Mountain long before, returned. He ambushed the three at {{red-mountain}} and drove them from the {{heart-of-lorkhan|Heart}}. The emperor {{tiber-septim}} was then uniting {{tamriel}}, and the gods, cut off from the source of their strength, chose not to fight him. Under the {{armistice}} they kept their rule in {{morrowind}}, and the Empire received {{numidium}}, the giant brass god the {{dwemer}} had built.
+
+Against Dagoth Ur they could do no more than raise a magical barrier around the mountain and shut him in. In {{era-third|3E}} 417, when {{almalexia}} and {{sotha-sil}} were overrun there, {{vivec}} got them out alive.
+
+## The last of the three | 3E 427
+
+Ten years later a stranger arrived on {{vvardenfell}}. The Dunmer had a prophecy that {{nerevar}} would be born again, and the stranger was hailed as the {{nerevarine}} it foretold. {{vivec}} asked the hero to deal with {{dagoth-ur}}. He knew that once the {{heart-of-lorkhan|Heart}} was freed, the {{tribunal}} would be gods no longer, and still he gave the hero one of {{kagrenacs-tools}}, the gauntlet that made the other two safe to handle, and explained how to strike. The hero destroyed Dagoth Ur and broke the enchantments that bound the Heart.
+
+Within the year {{almalexia}} and {{sotha-sil}} were both dead, and {{vivec}} was the last of the three. By the end of the {{era-third}} he too had vanished.
+
+### Notes
+
+- **Another path.** In another telling the Nerevarine kills Vivec and takes the gauntlet, which then has to be remade.
+- **His fate.** What became of Vivec is disputed: some say he died, others that he simply disappeared.
+
+## The rock falls | 4E 5
+
+The god was gone, and {{baar-dau}} still hung over his city. In {{era-fourth|4E}} 5 it fell. {{vivec-city}} was destroyed, and {{red-mountain}} erupted. The {{tribunal-temple|Temple}} that had worshipped him went back to three old Daedric patrons of the Chimer, {{azura}}, {{boethiah}} and {{mephala}}, and kept {{vivec}} and the other two only as saints.

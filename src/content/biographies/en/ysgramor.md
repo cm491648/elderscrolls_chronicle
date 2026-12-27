@@ -57,38 +57,103 @@ sources:
     url: https://en.uesp.net/wiki/Skyrim:Ysgramor
 certainty: legend
 review: agreed
+facts:
+  - { label: "People", value: "Atmoran" }
+  - { label: "Title", value: "First king of the Nords" }
+  - { label: "Sons", value: "Yngol and Ylgar" }
+  - { label: "Weapon", value: "Wuuthrad" }
+chapters:
+  - { id: saarthal, event: atmoran-migration }
+  - { id: tears, event: night-of-tears }
+  - { id: five-hundred, plate: true }
+  - { id: return, event: ysgramor-return }
+  - { id: jorrvaskr }
+  - { id: windhelm }
+  - { id: line, event: harald-crowned-high-king, more: [first-council-expels-nords, olaf-one-eye-becomes-high-king] }
+  - { id: companions, event: last-dragonborn-defeats-alduin }
 ---
-{{ysgramor}} was an {{atmorans|Atmoran}} who lived late in the {{era-merethic}}. Nothing is recorded of his parents or of his early years. He had two sons: {{yngol}}, the elder, a careful planner and the finest smith among their people, and {{ylgar}}, the fiercer fighter.
+{{skyrim}}, in the north of {{tamriel}}, is the home of a people of men called the {{nords}}. Every year, in the old city of {{windhelm}}, they hold a feast for the dead and read aloud the names of five hundred warriors. The man who led them across the sea was {{ysgramor}}. He became the first king of the Nords, and he wrote the first history ever set down by men.
 
-When civil war broke out in {{atmora}}, {{ysgramor}} took his family south across the sea with a fleet of settlers. They came ashore at the northern tip of {{skyrim}}, a land held by the {{falmer}}, and for a time the two peoples lived side by side. More ships arrived, and the settlers built {{saarthal}}, the first city of men in that land. While digging its foundations, they found something deep underground, buried it again and kept it secret. Word reached the elves all the same, and quarrels between the two peoples grew. On the {{night-of-tears}} the elves burned the city, and of all its people only {{ysgramor}} and his two sons reached a ship and escaped. Watching the fire from the sea, he wept. From his tears, which had turned to ebony, {{yngol}} forged a great axe, and {{ysgramor}} named it {{wuuthrad}}, the Storm's Tears.
+He was an {{atmorans|Atmoran}} of the late {{era-merethic}}, from the continent of {{atmora}} still farther north. Nothing is recorded of his parents or his early years. He had two sons: {{yngol}}, the elder, a careful planner and the finest smith of their people, and {{ylgar}}, the fiercer fighter.
 
-Back in {{atmora}}, he did not sail for revenge at once. He first worked out a way to write his people's speech in runes, borrowing the principles of elven script, and used it to set down the story of his own life. It was the first history written by men. Only then did he send his sons through the land to gather its best warriors. Five hundred answered, the {{five-hundred-companions}}, and they set out in many ships, each with its own captain and crew. One of the captains was a friend from his youth, to whom {{ysgramor}} himself had given the name Jeek of the River. Jeek's ship, the Jorrvaskr, carried {{ysgramor}}'s closest friends.
+## A city in a new land | Late Merethic Era
 
-The crossing cost him his elder son. A storm scattered the fleet, and {{yngol}}'s ship was lost. {{ysgramor}} went out into the storm to find it, and when it was found, {{yngol}} was dead. His father laid him in a barrow on the coast, later known as {{yngol-barrow}}.
+When civil war broke out in {{atmora}}, {{ysgramor}} took his family south with a fleet of settlers and landed at the northern tip of {{skyrim}}. The land belonged to the {{falmer}}, the Snow Elves, and at first the two peoples lived in peace. As more ships came in, the settlers built {{saarthal}}, the first city of men in that land.
 
-The fleet landed near the ruins of {{saarthal}}, which the {{falmer}} now held, and the warriors attacked and took the city back. Over the field {{ysgramor}} let out a great war cry, and the survivors joined in, cheering the victory and mourning their dead. Then he gave his order: the companies were to go deep into the land and fight the elves without mercy, as the elves would show none to them. The captains, his Circle of Captains, agreed that each crew would go its own way. After a night of feasting, the warriors swore the Oath of the Companions anew: each would stand as shield-brother or shield-sister to any of the {{atmorans|Atmoran}} line whenever their paths crossed again. They kept the name of the {{five-hundred-companions|Five Hundred}}, though many had fallen at {{saarthal}}, in honor of the dead. At dawn the crews left the beached fleet behind.
+Digging its foundations, they came on something deep underground, buried it again and told no one. The elves heard of it all the same, and quarrels between the two peoples grew.
 
-The first to go was the crew of the Jorrvaskr, twenty-two of the five hundred, under Jeek of the River. They went south, fighting elves on the way, and lost none of their number. Their scout came back from a hill with news of a great stone bird standing alone on a wide plain, its eyes and beak lit with fire. No elf lived anywhere on that plain. The crew's elven captives looked at the statue with fear and told them it was older than the elves themselves. The crew reasoned that whatever the elves feared was worth keeping. They took apart their ship and built a hall from its {{atmorans|Atmoran}} timbers at the foot of the statue, and that valley became their home for the rest of their lives. The statue became known as the Skyforge, and the hall kept the ship's name, Jorrvaskr. For a long time it stood alone. People came to settle around it, and a city grew up on the banks of the White River: {{whiterun}}. Jeek was remembered as its founder. While other crews went on seeking glory in conquest, his was the first to settle down and guard the less warlike people who came after them. The warriors of Jorrvaskr were the beginning of the Companions.
+### Notes
 
-{{ysgramor}} rebuilt {{saarthal}}, and his own crew fought on. After a last battle in a barren mountain pass, they parted from the two crews that had marched with them, never to fight beside them again. Heading east toward the sea, they came upon {{yngol}}'s barrow, and his grief returned. Where a river met the sea, within sight of the hill where his son lay, he ordered a city built so that he could always look upon it from his palace. Elven captives quarried and raised it, and many died at the work. A long bridge was thrown across the river so that no one could pass into the land without his leave, and his palace rose in high spires. This was {{windhelm}}. Beneath the city, a great tomb was made ready for the day he would go to {{sovngarde}}. He ruled as the first king of the {{nords}}.
+- **Dates.** No year survives for his birth, his reign or his death; all of it falls late in the Merethic Era.
 
-The war with the elves did not end with him. His crews kept fighting for years, spreading far from the old ruins and pushing the {{falmer}} back one region at a time. One crew was camped near {{red-mountain}}, in the eastern lands, when a young runner from a sister ship reached it with the news that {{ysgramor}} had died. The runner went on to tell the other crews. The captains mourned him, and with his death the time of the Return came to an end. He was not laid in the tomb beneath {{windhelm}}. He had chosen instead to be buried on the northern shore, facing {{atmora}}, the land he still longed for.
+## An axe made of tears | Late Merethic Era
 
-His descendants held the throne after him and carried on the fighting for generations. Even {{harald}}, the thirteenth of his line, was still fighting the last of the {{falmer}} in {{skyrim}} before he was crowned High King in 143 of the {{era-first}}. The line ended in 369, when a High King was killed without an heir.
+It came to blood on the {{night-of-tears}}. The elves burned the whole city, and of all its people only {{ysgramor}} and his two sons reached a ship and got away. From the sea he watched the fire and wept, and his tears turned to ebony. {{yngol}} forged them into a great axe. {{ysgramor}} gave it a name in the tongue of {{atmora}} that means Storm's Tears: {{wuuthrad}}.
 
-The Companions of {{whiterun}} kept his memory as their own. Several hundred years after his death they had become warriors for hire. They called {{ysgramor}} the first Harbinger and held that no one since had been their true leader; the head of the order took the title of Harbinger only to advise and to settle disputes. Late in the {{era-second}}, when a Harbinger chose a council of trusted warriors, he named it the Circle after {{ysgramor}}'s Circle of Captains. The Companions kept the broken pieces of {{wuuthrad}} at Jorrvaskr. In 201 of the {{era-fourth}}, after the Harbinger Kodlak Whitemane was killed, his funeral fire was lit on the Skyforge, and with that fire the smith of the Skyforge forged the axe whole again. The Companions carried it to {{ysgramor}}'s tomb on the coast northwest of {{winterhold}}. Only when {{wuuthrad}} was set in the hands of the statue of {{ysgramor}} at the door did the wall open. Inside, the Companions freed Kodlak's soul so that it could go to {{sovngarde}}.
+### Notes
 
-By the faith of the {{nords}}, {{ysgramor}} had gone to {{sovngarde}}, to {{shor}}'s great hall, where the honored dead feast. The Harbingers of the Companions hoped to join him there. That same year, when the {{last-dragonborn}} entered {{sovngarde}} to face {{alduin}}, {{ysgramor}} stood at the door of the great hall. He welcomed the newcomer and named the three heroes of old who were waiting to fight.
+- **Why the elves struck.** This telling follows the inquiry *Night of Tears*, which ties the attack to what lay under Saarthal, found in the Fourth Era to be the Eye of Magnus. Elven writers instead blame Ysgramor for unspecified "provocations and blasphemies".
 
-## Notes
+## The Five Hundred set sail | Late Merethic Era
 
-- **One king or many.** The *Pocket Guide to the Empire* suggests that the deeds of {{ysgramor}} may gather together the reigns of several early {{nords|Nord}} kings.
-- **Why the elves struck.** This telling follows the inquiry *Night of Tears*, which ties the attack to what lay under {{saarthal}}, found in the {{era-fourth}} to be the {{eye-of-magnus}}. Elven writers instead blame {{ysgramor}} for unspecified "provocations and blasphemies".
-- **The storm.** {{nords|Nord}} songs say a goddess of the sky sent the storm that killed {{yngol}}.
-- **The elves.** The *Pocket Guide to the Empire* and *Night of Tears* both credit {{ysgramor}} with driving the elves from {{skyrim}}. The *Pocket Guide* itself adds that the elves were not driven from all of present-day {{skyrim}} until {{harald}}'s reign, and gives no year for it.
-- **His death.** *Songs of the Return* reports the death only through the runner. It does not say how or where {{ysgramor}} died, although the runner came from a battlefield.
-- **Jeek of the River.** *Great Harbingers*, a list of notable Harbingers of the Companions, names Jeek after {{ysgramor}} and calls him the discoverer of the Skyforge, the founder of {{whiterun}} and the keeper of the original oath of the Companions, which has since been lost.
-- **The axe.** One of the Companions said in 201 of the {{era-fourth}} that {{wuuthrad}} had been in pieces for a thousand years. No record tells how it was broken.
-- **In the great hall.** If the {{last-dragonborn}} had led the Companions, {{ysgramor}} also spoke of Kodlak Whitemane, who had earned his place in {{sovngarde}}.
-- **Memory.** Each year in {{windhelm}} the {{nords}} hold a feast for the dead that recalls the attack on {{saarthal}}, and the names of all five hundred are read aloud.
-- **Dates.** No year survives for his birth, his reign or his death; all of it falls late in the {{era-merethic}}.
+Back in {{atmora}} he did not sail for revenge at once. First he took the principles of elven writing, made runes for his own people's speech, and used them to write the story of his life. Only when it was finished did he send his sons through the land to call up its best warriors. Five hundred answered, the {{five-hundred-companions}}. They set out in many ships, each with its own captain and crew. One captain was a friend from his youth, whom {{ysgramor}} himself had named Jeek of the River; Jeek's ship was the Jorrvaskr, and it carried {{ysgramor}}'s closest friends.
+
+The crossing cost him his elder son. A storm scattered the fleet, and {{yngol}}'s ship was missing. {{ysgramor}} went out into the storm to look for it, and when he found it Yngol was dead. He buried his son in a barrow by the shore, known ever after as {{yngol-barrow}}.
+
+### Notes
+
+- **The storm.** Nord songs say a goddess of the sky sent the storm that killed Yngol.
+
+## Taking back the ruins | Late Merethic Era
+
+The fleet landed near the ruins of {{saarthal}}, which the {{falmer}} now held. The {{five-hundred-companions|Companions}} stormed the city and took it back. On the field {{ysgramor}} raised a thunderous war cry, and the survivors took it up, for the victory and for their dead. Then he gave his order. The companies were to push deep into the new land and show the elves no mercy, since the elves would show them none.
+
+The captains, his Circle of Captains, agreed that each crew would go its own way. That night they feasted and swore the Oath of the Companions anew: whenever they met anyone of the {{atmorans|Atmoran}} line again, they would stand as shield-brothers and shield-sisters. Many had already fallen, but in honor of the dead they still called themselves the Five Hundred. At dawn the crews left the beached fleet behind and set off.
+
+### Notes
+
+- **The elves.** The *Pocket Guide to the Empire* and *Night of Tears* both credit Ysgramor with driving the elves from Skyrim. The *Pocket Guide* itself adds that the elves were not driven from all of present-day Skyrim until Harald's reign, and gives no year for it.
+- **Memory.** Each year in Windhelm the Nords hold a feast for the dead that recalls the attack on Saarthal, and the names of all five hundred are read aloud.
+
+## An old friend's hall | After the Return
+
+The first to leave was the crew of the Jorrvaskr, twenty-two of the five hundred, under Jeek of the River. They went south, fighting elves along the way, and did not lose a man. One day a scout came back over a hill and told of a great stone bird standing alone on a wide plain, its eyes and beak burning. There was no elven settlement anywhere on that plain. Their elven captives looked at the statue in dread and said it was older than the elves. Whatever the elves feared, the crew decided, was worth staying for.
+
+They broke up their ship, built a hall from its {{atmorans|Atmoran}} timbers at the statue's feet, and lived in that valley for the rest of their lives. The statue came to be called the Skyforge. The hall kept the name of the ship, Jorrvaskr. For a long time it stood by itself; then people settled around it, and a great city grew up on the banks of the White River, {{whiterun}}. Jeek is remembered as its founder. While other crews were still fighting for glory, his was the first to settle and to guard the less warlike people who followed. These warriors of Jorrvaskr were the beginning of the Companions.
+
+### Notes
+
+- **Jeek of the River.** *Great Harbingers*, a list of notable Harbingers of the Companions, names Jeek after Ysgramor and calls him the discoverer of the Skyforge, the founder of Whiterun and the keeper of the original oath of the Companions, which has since been lost.
+
+## A palace in sight of the barrow | After the Return
+
+{{ysgramor}} rebuilt {{saarthal}}, and his own crew fought on. After a last battle in a barren mountain pass they parted from the two crews that had marched with them, and never fought beside them again. They headed east toward the sea, and on the way they came to {{yngol}}'s barrow. {{ysgramor}}'s grief came back. He chose a place where a river met the sea and ordered a city built there, so that he could always see from his palace the hill where his son lay.
+
+Captive elves were made to quarry the stone and build it, and many died at the work. A long bridge was thrown over the river, so that no one could pass inland without his leave, and the palace rose high into the clouds. This was {{windhelm}}. He became the first king of the {{nords}}. Beneath the city a great tomb was made ready for the day he would leave for {{sovngarde}}, where worthy Nords go after death.
+
+### Notes
+
+- **One king or many.** The *Pocket Guide to the Empire* suggests that the deeds of Ysgramor may gather together the reigns of several early Nord kings.
+
+## A grave facing home | Late Merethic Era–1E 369
+
+The war with the elves did not end with him. For many years his crews fought on, farther and farther from the old ruins, and pushed the {{falmer}} back one region at a time. One crew was camped near the volcano {{red-mountain}} in the east when a young runner came from a sister ship with the news that {{ysgramor}} was dead, and then ran on to tell the other camps. The captains mourned him, and the time of the Return was over. He was not laid in the tomb beneath {{windhelm}}. At his own wish he was buried on the northern shore, facing {{atmora}}, which he had never stopped longing for.
+
+His descendants inherited the throne and fought on for generations. Even {{harald}}, the thirteenth of his line, was still fighting the last of the Falmer in {{skyrim}} before he was crowned High King in 143 of the {{era-first}}. In 369 a High King was killed and left no heir, and the line ended.
+
+### Notes
+
+- **His death.** *Songs of the Return* reports the death only through the runner. It does not say how or where Ysgramor died, although the runner came from a battlefield.
+
+## The first Harbinger | Centuries later–4E 201
+
+The line had ended, but the Companions of {{whiterun}} still traced themselves to him. Several hundred years after his death they had become warriors for hire. They called him the first Harbinger and held that no one since had truly led them; later heads of the order used the title too, but only gave advice and settled disputes. Late in the {{era-second}} a Harbinger formed a council of warriors he trusted and named it the Circle, after {{ysgramor}}'s Circle of Captains.
+
+The Companions kept the pieces of {{wuuthrad}} at Jorrvaskr. In {{era-fourth|4E}} 201 the Harbinger Kodlak Whitemane was killed. His pyre was lit on the Skyforge, and with that fire its smith made the axe whole again. The Companions carried it to {{ysgramor}}'s tomb, on the coast northwest of {{winterhold}}. The stone wall opened only when the axe was back in the hands of his statue at the door. Inside they freed Kodlak's soul, so that it could go to {{sovngarde}}.
+
+By the faith of the {{nords}}, {{ysgramor}} had gone there too, to the great hall where {{shor}}, chief of the Nord gods, feasts the honored dead, and every Harbinger hoped to join him. That same year the {{last-dragonborn}}, a hero of prophecy, entered Sovngarde to face {{alduin}}, the dragon called the World-Eater, and {{ysgramor}} was standing at the door of the hall. He welcomed the newcomer and pointed out three heroes of old who were waiting to fight.
+
+### Notes
+
+- **The axe.** One of the Companions said in 201 of the Fourth Era that Wuuthrad had been in pieces for a thousand years. No record tells how it was broken.
+- **In the great hall.** If the Last Dragonborn had led the Companions, Ysgramor also spoke of Kodlak Whitemane, who had earned his place in Sovngarde.

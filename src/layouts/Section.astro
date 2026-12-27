@@ -11,14 +11,16 @@ interface Props {
   section: SectionName;
   title: string;
   description?: string;
+  /** The content runs to the window's edges and sets its own width (a biography's leather chapters). */
+  bleed?: boolean;
 }
-const { lang, section, title, description } = Astro.props;
+const { lang, section, title, description, bleed = false } = Astro.props;
 const other: Lang = lang === 'en' ? 'zh-tw' : 'en';
 ---
 <Base lang={lang} title={title} description={description}>
   <div class="section-page">
     <SiteHeader client:load lang={lang} current={section} langHref={otherLangUrl(Astro.url.pathname, other)} />
-    <main class="section-main" id="main">
+    <main class:list={['section-main', { 'section-bleed': bleed }]} id="main">
       <slot />
     </main>
     <SiteFooter lang={lang} />

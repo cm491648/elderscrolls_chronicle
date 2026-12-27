@@ -95,14 +95,24 @@ const topicsZhTw = defineCollection({
   schema: z.object({ title: z.string(), summary: z.string() }),
 });
 
+// A biography's few facts beside the portrait, in its own language.
+const facts = z.array(z.object({ label: z.string(), value: z.string(), basis: z.string().optional() }).strict());
+
 const biographies = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/biographies/en' }),
-  schema: z.object(articleMeta),
+  schema: z.object({
+    ...articleMeta,
+    facts: facts.optional(),
+    // In the order of the text's `##` headings (src/lib/chapters.ts).
+    chapters: z
+      .array(z.object({ id: z.string(), event: z.string().optional(), plate: z.boolean().optional(), more: z.array(z.string()).optional() }).strict())
+      .optional(),
+  }),
 });
 
 const biographiesZhTw = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/biographies/zh-tw' }),
-  schema: z.object({}),
+  schema: z.object({ facts: facts.optional() }),
 });
 
 const about = defineCollection({

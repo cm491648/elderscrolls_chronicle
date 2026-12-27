@@ -1,15 +1,21 @@
 // The section pages' data (topics, biographies, glossary) for one language, built once per build from the content
 // collections and the chronicle data. Server only: pages embed what they show, never this whole object.
 import { getCollection } from 'astro:content';
-import { loadChronicle, renderArticle, type ArticleBody } from './data';
+import { marked } from 'marked';
+import { loadChronicle, renderArticle, renderChapter, type ArticleBody } from './data';
+import { chapterLooks, notesPlace, splitChapters, type ChapterLook, type ChapterMeta, type NotesPlace } from './chapters';
+import { illustrationFor, type Illustration, type IllustrationEntry } from './illustrations';
+import { bioPlateFor } from './people-art';
+import { biographyUrl, glossaryUrl } from './paths';
+import illustrationData from '../content/illustrations.json';
 import { createTimescale } from './timescale';
 import { eraSpan, formatSpan, originalTitle } from './format';
-import { termIds } from './terms';
+import { nameTerms, plainText, termIds } from './terms';
 import {
   bindingOf, byFirstMainEvent, byLastEvent, glossaryEntries, glossaryTopics, personEvents, personTopics, sortByTimeline,
   termEventIndex,
 } from './sections';
-import type { EntryStatus, EventSummary, GlossaryCategory, Lang, PersonName } from './types';
+import type { EntryStatus, EventSummary, GlossaryCategory, Lang, PersonName, Source } from './types';
 
 export interface TopicView {
   id: string;
@@ -37,6 +43,29 @@ export interface SectionTopicLink {
   status: EntryStatus;
 }
 
+export interface ChapterView {
+  id: string;
+  title: string;
+  when: string;
+  html: string;
+  notesHtml: string | null;
+  look: ChapterLook;
+  plate: Illustration | null;
+  notesAt: NotesPlace;
+  /** The event it tells of, and others of the same time. */
+  event: EventSummary | null;
+  more: EventSummary[];
+}
+
+export interface BiographyView {
+  facts: { label: string; value: string; basis?: string }[];
+  opening: string;
+  chapters: ChapterView[];
+  /** The person's events that no chapter links to. */
+  otherEvents: EventSummary[];
+  sources: Source[];
+}
+
 export interface PersonView {
   id: string;
   name: Record<Lang, string>;
@@ -46,8 +75,8 @@ export interface PersonView {
   /** Their portrait's leather on the biographies index (sections.ts bindingOf, as the topics' books). */
   binding: string;
   topics: SectionTopicLink[];
-  /** `body` is null while it is planned. */
-  biography: { status: EntryStatus; body: ArticleBody | null };
+  /** Null while it is planned. */
+  biography: BiographyView | null;
 }
 
 export interface GlossaryView {
@@ -137,11 +166,53 @@ async function build(lang: Lang): Promise<SectionsData> {
     biosEn.map(({ id, data }) => [
       id,
       {
-        status: data.status,
-        body: data.status === 'published' ? renderArticle(bioText.get(id)?.body ?? '', lang, chronicle.terms, data.sources ?? []) : null,
+        meta: data,
+        text: bioText.get(id)!,
       },
     ]),
   );
+  const plates = new Map((illustrationData as IllustrationEntry[]).map((e) => [e.id, e]));
+  const glossaryIds = new Set(gloss.map((g) => g.id));
+  /** A published biography in chapters (chapters.ts); `life` is what personEvents found. */
+  const biographyOf = (id: string, life: EventSummary[]): BiographyView | null => {
+    const { meta, text } = bios.get(id)!;
+    if (meta.status !== 'published') return null;
+    const { opening, chapters } = splitChapters(text.body ?? '');
+    const list: ChapterMeta[] = meta.chapters ?? [];
+    if (list.length !== chapters.length) throw new Error(`biography ${id}: ${chapters.length} chapters in ${lang}, ${list.length} in its frontmatter`);
+    const event = (eid: string) => {
+      const found = byId.get(eid);
+      if (!found) throw new Error(`biography ${id}: unknown event "${eid}"`);
+      return found;
+    };
+    const href = (term: string) =>
+      term === id ? null : bios.has(term) ? biographyUrl(lang, term) : glossaryIds.has(term) || personName.has(term) ? glossaryUrl(lang, term) : null;
+    const pictures = list.map((c) => {
+      if (c.plate) return bioPlateFor(id, lang);
+      const entry = c.event ? plates.get(c.event) : undefined;
+      return entry ? illustrationFor(entry, lang) : null;
+    });
+    const looks = chapterLooks(pictures.map((p) => p !== null));
+    const linked = new Set(list.flatMap((c) => [c.event, ...(c.more ?? [])]));
+    return {
+      facts: text.data.facts ?? [],
+      opening: renderChapter(opening, lang, chronicle.terms, href),
+      chapters: chapters.map(({ title, when, body, notes }, i) => ({
+        id: list[i].id,
+        title,
+        when,
+        html: renderChapter(body, lang, chronicle.terms, href),
+        notesHtml: notes === null ? null : (marked.parse(nameTerms(notes, lang, chronicle.terms), { async: false }) as string),
+        look: looks[i],
+        plate: pictures[i],
+        notesAt: notesPlace(pictures[i] !== null, plainText(body, lang, chronicle.terms), plainText(notes ?? '', lang, chronicle.terms)),
+        event: list[i].event ? event(list[i].event!) : null,
+        more: (list[i].more ?? []).map(event),
+      })),
+      otherEvents: life.filter((e) => !linked.has(e.id)),
+      sources: meta.sources ?? [],
+    };
+  };
   /** A person's events (main or only mentioned), in timeline order. */
   const lifeOf = (id: string) => {
     const found = personEvents(id, events, termIndex);
@@ -162,7 +233,7 @@ async function build(lang: Lang): Promise<SectionsData> {
           events: sorted,
           binding: bindingOf(p.id),
           topics: personTopics(topicRefs, p.id, main).map(link),
-          biography: bios.get(p.id)!,
+          biography: biographyOf(p.id, sorted.map((e) => e.event)),
         };
       }),
     order,

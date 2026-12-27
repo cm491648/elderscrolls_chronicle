@@ -4,6 +4,7 @@
    Tokens from tokens.css. */
 .section-page { --gutter: 24px; display: flex; flex-direction: column; min-height: 100dvh; padding: 0 var(--gutter); }
 .section-main { flex: 1; width: 100%; max-width: 100rem; margin: 0 auto; padding: 32px 0 56px; }
+.section-bleed { width: auto; max-width: none; margin: 0 calc(-1 * var(--gutter)); padding: 0; }
 .section-main h1 { margin: 0; font-family: var(--font-title); font-size: 2rem; line-height: 1.3; color: var(--ink); text-wrap: balance; }
 .section-main h2 { margin: 32px 0 10px; font-family: var(--font-title); font-size: 1.3rem; color: var(--ink); }
 .section-main h3 { margin: 20px 0 6px; font-family: var(--font-title); font-size: 1.1rem; }
@@ -96,23 +97,18 @@ html:has(#glossary-list) { overflow-anchor: auto; }
 [data-search][hidden], [data-filter-group][hidden] { display: none; }
 @media (max-width: 56.1875em) {
   .section-page { --gutter: 12px; }
-  .section-main { padding: 22px 0 40px; }
+  .section-main:not(.section-bleed) { padding: 22px 0 40px; }
   .section-main h1 { font-size: 1.6rem; }
 }
 
-/* A biography's head (biographies/[id].astro, decisions/portraits-1): the title beside the person's portrait, the
+/* The head of a biography not written yet (biographies/[id].astro, decisions/portraits-1; a written one is in
+   biography.css): the title beside the person's portrait, the
    portrait under the title on a phone. */
 /* No wider than the text under it, so the portrait stays near the name in the wide layout. */
 .bio-head { max-width: 38rem; display: grid; grid-template-columns: 1fr auto; gap: 16px 28px; align-items: end; margin-bottom: 8px; }
 .bio-head .section-lede { margin-bottom: 0; }
 @media (max-width: 37.4375em) { .bio-head { grid-template-columns: 1fr; } }
-/* A biography's own plate, as the story panel's plates. */
-.prose-plate { margin: 1.5em 0 1.6em; }
-.prose-plate img { display: block; width: 100%; height: auto; background: var(--surface-2); border: 1px solid var(--ink); outline: 1px solid var(--gilt); outline-offset: 3px; }
-.prose-plate figcaption { margin-top: 12px; font-size: 0.8125rem; line-height: 1.65; color: var(--ink-soft); }
-html[lang='en'] .prose-plate figcaption { font-size: 0.875rem; line-height: 1.5; }
-.prose-plate figcaption b { margin-right: 0.8em; font-family: var(--font-title); font-weight: 700; color: var(--accent-2); }
-/* Related events on a biography, each with its plate small. */
+/* Related events on a biography not written yet, each with its plate small. */
 .event-thumbs { gap: 10px; }
 .event-thumbs li { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; }
 .event-thumbs img, .event-thumbs .thumb-empty { display: block; width: 120px; height: 80px; object-fit: cover; background: var(--surface-2); border: 1px solid var(--line); }

@@ -2,7 +2,6 @@
   {
     "id": "almalexia-mercy",
     "person": "almalexia",
-    "after": 6,
     "width": 1200,
     "height": 800,
     "caption": {
@@ -13,7 +12,6 @@
   {
     "id": "vivec-pilgrims",
     "person": "vivec",
-    "after": 3,
     "width": 1200,
     "height": 800,
     "caption": {
@@ -24,7 +22,6 @@
   {
     "id": "ysgramor-sets-sail",
     "person": "ysgramor",
-    "after": 3,
     "width": 1200,
     "height": 800,
     "caption": {

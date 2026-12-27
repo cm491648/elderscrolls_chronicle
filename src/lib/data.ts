@@ -5,7 +5,7 @@ import { createTimescale } from './timescale';
 import { originalTitle } from './format';
 import { illustrationFor, type IllustrationEntry } from './illustrations';
 import illustrationData from '../content/illustrations.json';
-import { plainText, renderTerms, splitNotes, termIds } from './terms';
+import { plainText, renderTerms, splitNotes, termIds, type TermHref } from './terms';
 import { primaryTermHref } from './term-links';
 import { byLastEvent, eventTopics } from './sections';
 import type { EventMeta, EventStory, EventSummary, Lang, Location, Person, PersonName, Source, TermInfo, TopicLink } from './types';
@@ -48,6 +48,11 @@ export function renderArticle(md: string, lang: Lang, terms: Map<string, TermInf
   const html = marked.parse(renderTerms(story, lang, terms), { async: false }) as string;
   const notesHtml = notes === null ? null : (marked.parse(renderTerms(notes, lang, terms), { async: false }) as string);
   return { html, notesHtml, sources };
+}
+
+/** A biography's chapter or opening: each term is marked once, linked to its page. */
+export function renderChapter(md: string, lang: Lang, terms: Map<string, TermInfo>, href: TermHref): string {
+  return marked.parse(renderTerms(md, lang, terms, href, true), { async: false }) as string;
 }
 
 const cache = new Map<Lang, Promise<ChronicleData>>();

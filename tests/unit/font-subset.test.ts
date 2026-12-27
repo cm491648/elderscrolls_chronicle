@@ -10,6 +10,7 @@ import {
   parseUnicodeRange,
   titleCodepoints,
   boldCodepoints,
+  biographyTitles,
   subsetFace,
   toUnicodeRange,
 } from '../../scripts/font-subset.mjs';
@@ -111,13 +112,13 @@ describe('font-subset', () => {
       }
     }
     // The title face takes every UI string (zh-tw.json), so it grows with the footer too: 826 of 2,062 after the
-    // analytics note (decisions/analytics). The bound only catches a title face that has become the body's.
-    expect(title.size).toBeLessThan(body.length * 0.45);
+    // analytics note (decisions/analytics), 1,051 of 2,167 with the openings of 7 biographies. The bound only catches a title face that has become the body's.
+    expect(title.size).toBeLessThan(body.length * 0.55);
   });
 
   test('bold sans holds every term and note heading the stories set in bold, and far fewer characters than the body', () => {
     const bold = new Set(chineseFaceText(boldCodepoints('src')));
-    const title = new Set(chineseFaceText(titleCodepoints('src')));
+    const title = new Set(chineseFaceText(titleCodepoints('src', { openings: false })));
     expect([...title].every((cp) => bold.has(cp))).toBe(true);
     let checked = 0;
     for (const f of readdirSync('src/content/events/zh-tw')) {
@@ -132,6 +133,21 @@ describe('font-subset', () => {
     }
     expect(checked).toBeGreaterThan(300);
     expect(bold.size).toBeLessThan(chineseFaceText(collectCodepoints('src')).length * 0.5);
+  });
+
+  test("a biography's opening and headings are in the title face, its facts in bold sans", () => {
+    const title = new Set(titleCodepoints('src'));
+    const bold = new Set(boldCodepoints('src'));
+    const text = readFileSync('src/content/biographies/zh-tw/mannimarco.md', 'utf-8');
+    const { facts, opening, headings } = biographyTitles(text);
+    expect(opening).toContain('月光灑落的夜裡');
+    expect(opening).not.toContain('## ');
+    expect(headings).toContain('逐出阿塔尤姆 | 第二紀元 230 年前後');
+    expect(facts).toContain('高精靈');
+    for (const ch of opening + headings) if (ch.codePointAt(0)! >= 0xa0) expect(title.has(ch.codePointAt(0)!), ch).toBe(true);
+    for (const ch of facts) if (ch.codePointAt(0)! >= 0xa0) expect(bold.has(ch.codePointAt(0)!), ch).toBe(true);
+    // One that is still planned has no text at all.
+    expect(biographyTitles('')).toEqual({ facts: '', opening: '', headings: '' });
   });
 
   test('the faces are the three Chinese weights the site uses, from installed full fonts', () => {

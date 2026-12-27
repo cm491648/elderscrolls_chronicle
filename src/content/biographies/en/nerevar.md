@@ -62,33 +62,81 @@ sources:
     url: https://en.uesp.net/wiki/Lore:Gorieus
 certainty: disputed
 review: agreed
+facts:
+  - { label: "People", value: "Chimer" }
+  - { label: "House", value: "Indoril" }
+  - { label: "Titles", value: "Hortator, Moon-and-Star" }
+  - { label: "Queen", value: "Almalexia" }
+chapters:
+  - { id: hortator, event: first-council-expels-nords }
+  - { id: peace }
+  - { id: red-mountain, event: battle-of-red-mountain }
+  - { id: curse, event: tribunal-apotheosis }
+  - { id: death }
+  - { id: return, event: nerevarine-defeats-dagoth-ur, more: [almalexia-murders-sotha-sil] }
 ---
-{{nerevar|Indoril Nerevar}} was a {{chimer}} of House {{indoril}}, one of the Great Houses of the people who had followed the prophet {{veloth}} into the northeast of {{tamriel}}. The {{chimer}} worshipped the {{daedra}}, and {{nerevar}}'s own patron was {{azura}}, whom he consulted on matters of weight. Their kin and neighbors, the {{dwemer}}, scorned the {{daedra}} and the rituals of the {{chimer}}, and trusted in reason and logic instead. The two peoples had long been at war. They also differed in how they were ruled. The {{dwemer}} had a king. The {{chimer}} had no single ruler, only Houses and clans; in time of danger they could name a Hortator, a war leader set over all of them. That was the office {{nerevar}} came to hold.
+The {{ashlanders}}, the nomad tribes of {{morrowind}}, waited a long time for one man to come back: {{nerevar|Indoril Nerevar}}, Hortator, or war leader, of an elven people called the {{chimer}}. He united his quarrelling people, drove out the invading {{nords}}, and shared the rule of the land with an old enemy. After his death no two peoples agreed even on whether he had fallen in battle or been murdered.
 
-In the {{era-first}} the {{chimer}} lived under {{nords|Nordic}} rule, their Houses and clans divided and quarrelling among themselves. After 369, while the {{nords}} fought one another over the succession, {{nerevar}} drew the factions together, and the Houses accepted him as their Hortator. A ring helped him hold them. Called Moon-and-Star, it had been forged for him by a {{dwemer|Dwemer}} smith in the service of {{kagrenac}} and blessed by {{azura}}. It made its wearer greatly persuasive and proved who he was, because anyone else who put it on died at once. With it he brought the warring clans under one banner.
+The Chimer had followed the prophet {{veloth}} into the northeast of {{tamriel}} and split into Great Houses. They worshipped the {{daedra}}, and {{nerevar}} took every weighty matter to his own patron, {{azura}}, Prince of dusk and dawn. Their kin and neighbors, the {{dwemer}}, scorned the Daedra and the rituals of the Chimer and trusted only in reason and logic, and the two peoples had long been at war.
 
-The united Houses still could not free the land alone. Only the {{dwemer}}, safe in their underground cities, had never been conquered, and {{nerevar}} sought an alliance with their king, {{dumac}}. In 416 the armies of the two peoples beat the {{nords}} at {{red-mountain}} and drove them out. The land was named {{resdayn}}, and the {{first-council}} gave both peoples a share in its rule, with {{nerevar}} at its head beside the {{dwemer|Dwemer}} king.
+## A leader for every House | 1E 369–416
 
-Among his own people the pact had doubters. The {{chimer}} and the {{dwemer}} still despised each other, and his closest counselors, his queen {{almalexia}} and his advisers {{sotha-sil}} and {{vivec}}, did not believe the peace could last. {{nerevar}} held the Houses to it for centuries by negotiation and compromise, and by his friendship with {{dumac}}, which had grown into a bond of blood brothers. When he married {{almalexia}}, his friend's wedding gift was a pair of fire-edged {{dwemer|Dwemer}} swords; the one meant for {{nerevar}} was {{trueflame}}. In 461 the two leaders also stood together for {{resdayn}} at the coronation of the emperor Gorieus in {{cyrodiil}}.
+The {{dwemer}} had a king. The {{chimer}} had only Houses and clans, and in time of danger they chose a war leader set over them all, the Hortator. In the {{era-first}} they lived under the {{nords}} and quarrelled among themselves. After 369, while the Nords killed one another over their throne, {{nerevar}} of House {{indoril}} drew the factions together, and the Houses accepted him as Hortator.
 
-The peace broke when {{dagoth-ur}}, a lord trusted by both peoples, reported that {{kagrenac}}, the chief craftsman of the {{dwemer}}, had found the {{heart-of-lorkhan}} beneath {{red-mountain}} and was building a new god with it. To the {{chimer}} this was a mockery of their faith as well as a weapon. {{nerevar}} was troubled. He asked {{dumac}} whether it was true, and {{kagrenac}} angrily asked what right he had to judge the {{dwemer}}. He made a pilgrimage to {{azura}}, who confirmed the report. His counselors chided him for trusting too much in friendship and urged war. He went to {{dumac}} once more, hoping to save the peace, but the two friends quarreled bitterly, and war followed.
+A ring helped him hold them. A smith in the service of {{kagrenac}}, chief craftsman of the Dwemer, had forged it for him, {{azura}} had blessed it, and it was called Moon-and-Star. Whoever wore it spoke with great persuasion. It also proved who he was, for anyone else who put it on died at once. With it he brought the warring clans under one banner.
 
-{{nerevar}} drew most of the {{dwemer|Dwemer}} armies out of their mountain fortress and pinned them in the field, while he, {{dagoth-ur}} and a few companions entered the chamber of the {{heart-of-lorkhan|Heart}} by a secret way. There the {{chimer}} King met the Dwarf King, and both fell, gravely wounded and drained by magic. {{nerevar}} saw {{kagrenac}} turn his tools on the {{heart-of-lorkhan|Heart}} and vanish with the {{dwemer}} around him. {{dagoth-ur}} wanted the tools destroyed at once. {{nerevar}} had ignored his counselors before and would not decide without them this time. He left the tools in {{dagoth-ur}}'s keeping and had himself carried out to the three. They advised keeping the tools for study. He gave way on one condition: that they all swear by {{azura}} never to use the tools as the {{dwemer}} had intended. Back in the chamber, {{dagoth-ur}} refused to give them up. {{nerevar}} and his guard took them by force, and {{dagoth-ur}} vanished. {{nerevar}} died not long afterward.
+The Chimer could not free the land alone. Only the Dwemer, in their underground cities, had never been conquered, so {{nerevar}} sought an alliance with their king, {{dumac}}. In 416 the two peoples beat the Nords at {{red-mountain}} and drove them out. The land was renamed {{resdayn}}, both peoples shared its rule through the {{first-council}}, and {{nerevar}} stood at its head beside the Dwemer king.
 
-For some years the three kept the oath. Then they used {{kagrenacs-tools}} on the {{heart-of-lorkhan|Heart}} and became the living gods of the {{tribunal}}. {{azura}} appeared, cursed them as oathbreakers, and foretold that {{nerevar}}, who had kept his oath, would return to punish them. When {{sotha-sil}} defied her, their skin turned the grey of ash and their eyes turned red. {{azura}} told them that this was their own doing, not hers, and that their people would share their fate to the end of time. At first the three knew only that it had happened to them. Then they saw that it had fallen on every {{chimer}}: the people {{nerevar}} had led were now the {{dunmer}}. The {{dunmer}} afterward called it the Curse, and remembered that they had been {{chimer}} before it.
+### Notes
 
-How {{nerevar}} died depends on who tells it, and the tellings differ widely. {{vivec}}'s own record, given to a dissident priest, does not say; it passes from the oath straight to the years that followed. The {{tribunal-temple|Temple}} pamphlet *Saint Nerevar* says {{dagoth-ur}}, whom it calls a traitor, gave him a mortal wound, and that he lived just long enough to see the Temple born and bless it. The Temple's *Lives of the Saints* calls his death a martyrdom in the moment of victory over the {{dwemer}}. The {{ashlanders}} trace their account to his shield-companion Alandro Sul, and the Temple keeps it among its hidden writings as *Nerevar at Red Mountain*. In that telling the three pretended to call {{azura}} with him and killed him instead, {{almalexia}} with poisoned candles, {{sotha-sil}} with poisoned robes and {{vivec}} with poisoned invocations; {{azura}} then changed the {{chimer}} into {{dunmer}} as a mark of the crime. A collection of {{ashlanders|Ashlander}} legends gathered by Imperial scholars, *Nerevar Moon-and-Star*, says the khans of the Great Houses killed him in secret after the victory. Another Imperial scholar writes in *The War of the First Council* that he was mortally wounded when treason opened the {{dwemer|Dwemer}} fortress, and died of his wounds shortly after. A {{house-telvanni}} retainer's history, *The Real Nerevar*, says simply that he was killed in the battle. The {{nords}} have their own version in the secret song kept with the *Five Songs of King Wulfharth*: {{lorkhan}} himself dealt him a mortal wound, and he feigned death long enough to cut out the {{heart-of-lorkhan|Heart}}. {{vivec}} later told the {{nerevarine}} that the three had not murdered him, and that the {{ashlanders|Ashlander}} story was persuasive in places but false.
+- **Titles.** Vivec's record calls him General Nerevar and, in the chamber, the Chimer King. Ashlander worshippers call him Great Ashkhan and Hortator, and the Temple calls him First Councilor.
+- **The ring.** The House Telvanni history calls Nerevar a warlord who meant to rule all the clans, and says he had the ring made in secret for that purpose.
 
-The {{tribunal-temple|Temple}} honored him as Saint {{nerevar}} the Captain, patron of warriors and statesmen. The {{ashlanders}} remembered him as {{nerevar|Nerevar Moon-and-Star}}, the Great Ashkhan and Hortator who had sworn on his ring to honor their spirits and their rights to the land, and they waited for him to come back and keep that promise. The ring itself had been lost at {{red-mountain}}. In 427 of the {{era-third}}, a stranger who wore it was accepted as the {{nerevarine}} by four {{ashlanders|Ashlander}} tribes and named Hortator by three of the Great Houses, and went on to destroy {{dagoth-ur}}. That same year {{almalexia}} greeted the hero as her husband returned and had the hero forge {{trueflame}} anew.
+## Blood brothers | After 1E 416
 
-## Notes
+The war was won, but the two peoples still despised each other. {{nerevar}}'s closest counselors, his queen {{almalexia}}, the sorcerer {{sotha-sil}} and the warrior-poet {{vivec}}, did not believe the peace could last. He held the Houses to it for centuries by negotiation and compromise, and through his friendship with {{dumac}}, which grew into a bond of blood brothers. When he married Almalexia, Dumac sent two {{dwemer}} swords with burning blades; {{nerevar}}'s was {{trueflame}}. In 461 the two leaders went together to {{cyrodiil}} to represent {{resdayn}} at the coronation of the emperor Gorieus.
 
-- **Whose account.** The main story above follows {{vivec}}'s record, *The Battle of Red Mountain*, which is also the main version of the {{battle-of-red-mountain}} event.
-- **The vanishing.** Only later was it known that in that same moment the {{dwemer}} had vanished not only from the chamber but from every one of their cities.
-- **Titles.** {{vivec}}'s record calls him General {{nerevar}} and, in the chamber, the {{chimer}} King. {{ashlanders|Ashlander}} worshippers call him Great Ashkhan and Hortator, and the Temple calls him First Councilor.
-- **The curse.** In {{vivec}}'s record {{azura}} denies that the change was her act; in the {{ashlanders|Ashlander}} account she makes it on purpose. {{vivec}}'s sermons say the change of color was {{boethiah}}'s wish, brought about by {{vivec}}'s grief.
-- **The ring.** The {{house-telvanni}} history calls {{nerevar}} a warlord who meant to rule all the clans, and says he had the ring made in secret for that purpose.
-- **An Imperial history.** *The War of the First Council* makes the war a split inside the {{first-council}}: the {{dwemer}} and {{dagoth-ur}}'s house, with {{nords|Nord}} and {{orcs|Orc}} allies, against the other Houses. After early defeats {{nerevar}} was made general of all the Houses' troops and won {{ashlanders|Ashlander}} help.
-- **The sermons.** {{vivec}}'s sermons make {{nerevar}} the champion of a {{tribunal}} already divine, and say he killed {{dumac}} at {{red-mountain}}.
-- **The other side.** {{dagoth-ur}} later sent word that {{nerevar}} had struck him down beneath {{red-mountain}} while he guarded what he had sworn to protect, and told the {{nerevarine}} that he had served faithfully and been repaid with death.
-- **Dates.** The alliance won its victory in {{era-first|1E}} 416. Most accounts place the final battle around 700, perhaps earlier; the chronicle of the {{era-first}} puts the disappearance of the {{dwemer}} in 668.
+The peace was broken by news from {{dagoth-ur}}, a lord both peoples trusted. {{kagrenac}} had found the {{heart-of-lorkhan}} beneath {{red-mountain}}, the heart of a god whom the other gods had slain, and was building a new god with it. To the {{chimer}} this was a mockery of their faith and a terrible weapon besides. Troubled, {{nerevar}} asked Dumac whether it was true, and Kagrenac angrily demanded what right he had to judge the Dwemer. He made a pilgrimage to {{azura}}, and she confirmed it.
+
+His counselors chided him for trusting too much in friendship and urged war. He went to Dumac once more, still hoping to save the peace. The two old friends quarreled bitterly, and the war began.
+
+## The chamber under the mountain | Around 1E 700
+
+{{nerevar}} drew most of the {{dwemer}} armies out of their mountain fortress and pinned them in the field. Then he took {{dagoth-ur}} and a few companions by a secret way into the chamber of the {{heart-of-lorkhan|Heart}}. {{dumac}} met him there, and both fell, gravely wounded and drained by magic. {{nerevar}} saw {{kagrenac}} turn his tools on the Heart and vanish with the Dwemer around him.
+
+Dagoth Ur wanted the tools destroyed at once. {{nerevar}} had ignored his counselors before and would not decide alone again. He left the tools in Dagoth Ur's keeping and had himself carried out of the mountain. The three counselors advised keeping the tools for study. He gave way, but only when all of them had sworn by {{azura}} never to use them as the Dwemer had.
+
+Back in the chamber, Dagoth Ur refused to hand them over. {{nerevar}} and his guard took them by force, and Dagoth Ur vanished. Not long afterward {{nerevar}} died too.
+
+### Notes
+
+- **Whose account.** The main story above follows Vivec's record, *The Battle of Red Mountain*, which is also the main version of the Battle of Red Mountain event.
+- **The vanishing.** Only later was it known that in that same moment the Dwemer had vanished not only from the chamber but from every one of their cities.
+- **An Imperial history.** *The War of the First Council* makes the war a split inside the First Council: the Dwemer and Dagoth Ur's house, with Nord and Orc allies, against the other Houses. After early defeats Nerevar was made general of all the Houses' troops and won Ashlander help.
+- **The sermons.** Vivec's sermons make Nerevar the champion of a Tribunal already divine, and say he killed Dumac at Red Mountain.
+- **The other side.** Dagoth Ur later sent word that Nerevar had struck him down beneath Red Mountain while he guarded what he had sworn to protect, and told the Nerevarine that he had served faithfully and been repaid with death.
+- **Dates.** The alliance won its victory in 1E 416. Most accounts place the final battle around 700, perhaps earlier; the chronicle of the First Era puts the disappearance of the Dwemer in 668.
+
+## His people's curse | Some years later
+
+The three counselors kept their oath for some years. Then they turned {{kagrenacs-tools}} on the {{heart-of-lorkhan|Heart}} and became living gods, the {{tribunal}}. {{azura}} appeared and cursed them as oathbreakers. {{nerevar}}, who had kept his word, would return, she foretold, and punish them.
+
+{{sotha-sil}} defied her, and in that moment the three turned the grey of ash and their eyes turned red. Azura said that this was not her doing but their own, and that their people would share it to the end of time. Only later did they see that it had fallen on every {{chimer}}. The people {{nerevar}} had led were now the {{dunmer}}. They called it the Curse, and remembered that they had once been Chimer.
+
+### Notes
+
+- **The curse.** In Vivec's record Azura denies that the change was her act; in the Ashlander account she makes it on purpose. Vivec's sermons say the change of color was Boethiah's wish, brought about by Vivec's grief.
+
+## How he died | Accounts differ
+
+The prophecy promised his return, but how {{nerevar}} died depends on who tells it. {{vivec}}'s own record, spoken to a dissident priest, leaves it out and passes from the oath straight to the years that followed. The {{tribunal-temple|Temple}}, the Dunmer faith that worshipped the three, says in its pamphlet *Saint Nerevar* that the "traitor" {{dagoth-ur}} gave him a mortal wound, and that he lived just long enough to see the Temple born and bless it. The Temple's *Lives of the Saints* has him martyred in the moment of victory over the {{dwemer}}.
+
+The {{ashlanders}} trace their account to his shield-companion Alandro Sul, and the Temple keeps it among its hidden writings as *Nerevar at Red Mountain*. In it the three counselors pretended to summon {{azura}} with him and killed him: {{almalexia}} with poisoned candles, {{sotha-sil}} with poisoned robes, Vivec with poisoned invocations. Azura then changed the {{chimer}} into {{dunmer}} as the mark of the crime. Vivec later told the {{nerevarine}}, the hero of the prophecy, that they had not murdered him, and that the story was persuasive in places but false.
+
+Other accounts agree no better. *Nerevar Moon-and-Star*, a collection of Ashlander legends made by Imperial scholars, says the khans of the Great Houses killed him in secret after the victory. In *The War of the First Council* another Imperial scholar has treason open the Dwemer fortress to him; he took a mortal wound as he entered and died of it soon after. *The Real Nerevar*, by a retainer of {{house-telvanni}}, says only that he was killed in the battle. And in the secret song the {{nords}} keep with the *Five Songs of King Wulfharth*, {{lorkhan}}, whose heart it was, struck him the mortal blow, and he feigned death long enough to cut out the {{heart-of-lorkhan|Heart}}.
+
+## Moon-and-Star returns | 3E 427
+
+However he died, two groups kept his memory. The {{tribunal-temple|Temple}} honored him as Saint {{nerevar}} the Captain, patron of warriors and statesmen. The {{ashlanders}} remembered Nerevar Moon-and-Star, the Great Ashkhan and Hortator who had sworn on his ring to honor their spirits and their rights to the land. The ring had been lost at {{red-mountain}}, and still they waited for him to come back and keep his promise.
+
+In 427 of the {{era-third}} a stranger came wearing it. Four Ashlander tribes accepted the newcomer as the {{nerevarine}}, three of the Great Houses named the newcomer Hortator, and in the end the hero destroyed {{dagoth-ur}}. That same year {{almalexia}} greeted the hero as her husband returned, and had the hero forge {{trueflame}} anew.

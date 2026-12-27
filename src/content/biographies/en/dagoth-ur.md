@@ -68,30 +68,65 @@ sources:
     url: https://en.uesp.net/wiki/Lore:36_Lessons_of_Vivec,_Sermon_17
 certainty: disputed
 review: agreed
+facts:
+  - { label: "People", value: "Chimer" }
+  - { label: "House", value: "Dagoth, the Sixth House" }
+  - { label: "Given name", value: "Voryn Dagoth", basis: "As he signed his letter to the hero" }
+  - { label: "Among the Ashlanders", value: "The Sharmat" }
+chapters:
+  - { id: tools, event: battle-of-red-mountain, more: [tribunal-apotheosis] }
+  - { id: waking }
+  - { id: sixth-house }
+  - { id: end, event: nerevarine-defeats-dagoth-ur }
 ---
-{{dagoth-ur}} was a {{chimer}} lord of the {{era-first}}, head of House Dagoth, one of the Great Houses of {{resdayn}}. He was a powerful sorcerer and enchanter of {{nerevar}}'s generation. Both {{nerevar}} and the {{dwemer}} counted him a friend.
+In the {{era-first}}, {{morrowind}} was called {{resdayn}}, and two elven peoples ruled it together. The {{chimer}} honored the {{daedra}}, were divided into Great Houses, and followed one Hortator, {{nerevar}}. The {{dwemer}} lived in underground cities, were masters of machinery, and had a king, {{dumac}}. The two had fought for generations, until they joined to drive out the {{nords}} who ruled the land. Then they laid down their arms and kept the peace for centuries.
 
-That trust gave weight to the news he brought: proof that the {{dwemer|Dwemer}} high engineer {{kagrenac}} had found the {{heart-of-lorkhan}} beneath {{red-mountain}} and was making a new god from it. In the {{battle-of-red-mountain}} that followed, {{dagoth-ur}} went with {{nerevar}} into the chamber of the {{heart-of-lorkhan|Heart}} and saw {{kagrenac}} turn his tools on it and vanish. {{dagoth-ur}} took up {{kagrenacs-tools}} and urged that they be destroyed at once. {{nerevar}}, badly wounded, wanted his counselors' advice first, and left the tools in his keeping.
+{{dagoth-ur}} was a lord of the Chimer, head of House Dagoth, one of the Great Houses. He was of Nerevar's generation, a powerful sorcerer and enchanter. Nerevar trusted him, and the Dwemer counted him a friend. Yet it was news he brought that ended the peace. After the war he and Nerevar turned on each other, and more than three thousand years later he was still inside the volcano {{red-mountain}}, at war with the gods who ruled the land.
 
-When {{nerevar}} came back with {{almalexia}}, {{sotha-sil}} and {{vivec}}, {{dagoth-ur}} would not give the tools up. They were too dangerous, he said, and only he could be trusted with them. To the others he no longer seemed in his right mind. They took the tools by force; {{dagoth-ur}} and his retainers vanished, and he was taken for dead. Some years later the three counselors used the tools to become the living gods of the {{tribunal}}.
+## The man who kept the tools | Around 1E 700
 
-Nothing more was heard of him until 882 of the {{era-second}}. That year the {{tribunal}} went into {{red-mountain}} to renew their power at the {{heart-of-lorkhan|Heart}} and found {{dagoth-ur}} and his kin waiting. The ambush drove them off, and from then on the three gods could no longer draw power from the {{heart-of-lorkhan|Heart}}. {{tiber-septim}}, whose armies were closing in, was wary of the power in the mountain too, and {{morrowind}} joined his Empire under the {{armistice}}.
+Because both sides trusted him, the news carried weight. He had proof that the {{dwemer}} high engineer {{kagrenac}} had found the {{heart-of-lorkhan}} beneath {{red-mountain}}. Lorkhan, the tale goes, was the god who persuaded the others to make the mortal world; they killed him for it and tore out his heart, and it came to rest under the mountain. Kagrenac meant to make a new god of it.
 
-For centuries the {{tribunal}} led campaigns into the mountain. They killed {{dagoth-ur}} and his kin many times, but the {{heart-of-lorkhan|Heart}} always brought them back. At last the three raised a magical barrier around {{red-mountain}}, kept standing by their worshippers' faith, to hold him in. Ash storms still blew out of the crater and carried sickness with them. In 417 of the {{era-third}} he ambushed the {{tribunal}} again, and his kin took two of {{kagrenacs-tools}}. From then on the three gods grew weaker.
+The two peoples went to war over it. In the deciding {{battle-of-red-mountain}}, {{dagoth-ur}} went with {{nerevar}} into the chamber of the Heart and watched Kagrenac turn his tools on it and vanish. He picked up {{kagrenacs-tools}}, the three instruments made to draw on the Heart's power, and urged that they be destroyed at once. Nerevar, badly wounded, wanted to hear his counselors first, and left the tools with him.
 
-A cult spread through {{vvardenfell}}. Townsfolk dreamed strange dreams, and some of the dreamers attacked their neighbors. Few linked any of this to the enemy in the mountain until an Imperial patrol found one of the cult's hidden shrines. Its lone survivor came back swollen and raving with a disease that twisted the flesh, carrying the words of the shrine's priest: the Sixth House had risen, and {{dagoth-ur}} was its lord. House Dagoth, its followers said, had only slept, and had woken to drive out foreign rulers and false gods.
+Nerevar had three counselors: his queen {{almalexia}}, the sorcerer {{sotha-sil}} and the warrior-poet {{vivec}}. When he returned with them, {{dagoth-ur}} would not give the tools up. They were too dangerous, he said, and only he could be trusted. The others thought he had lost his mind. They took the tools by force. He and his retainers vanished, and everyone believed him dead.
 
-In 427 of the {{era-third}}, as the {{ashlanders}} began to hail a stranger as the {{nerevarine}}, {{dagoth-ur}} called to that stranger as {{nerevar}}, through his priests, a letter and dreams of a figure in a golden mask. They had been friends and brothers, he wrote, until {{nerevar}} struck him down while he kept his oath; still, he would forgive his old lord if the hero came to {{red-mountain}}. Only when {{vivec}} took the hero as his champion did he tell what the {{tribunal-temple|Temple}} knew: {{dagoth-ur}} had never left the chamber of the {{heart-of-lorkhan|Heart}}, and there he was building a giant mechanical god, a second {{numidium}}. The hero went down into the mountain and met him in its halls. He offered no bargain, and said he meant to share the power of the {{heart-of-lorkhan|Heart}} with his followers, drive the Empire from {{morrowind}} and cast down the {{tribunal-temple|Temple}}'s gods. In the chamber beyond, beside the giant, the hero broke the enchantments on the {{heart-of-lorkhan|Heart}}. {{dagoth-ur}} died, and the giant was destroyed.
+Not long afterward Nerevar died too. Some years later the three counselors used the tools to draw on the Heart and make themselves living gods, together called the {{tribunal}}. The {{chimer}} were changed then into the grey-skinned, red-eyed {{dunmer}}, and from that time they worshipped the three.
 
-{{vivec}} described him as a mad god, by turns lucid and deranged, wise and bestial. The {{ashlanders}} called him the {{sharmat}}. In {{vivec}}'s sermons the {{sharmat}} is the false dreamer, who waits within {{red-mountain}}. By 432 of the {{era-third}}, Imperial accounts listed him among those destroyed in the fury of the {{nerevarine}}.
+### Notes
 
-## Notes
+- **Whose account.** The years up to his disappearance follow Vivec's private record, as on the battle's page. The Dissident Priests' summary *Kagrenac's Tools* agrees that he was mortally wounded and driven off.
+- **The murder.** In the tradition of Nerevar's shield-companion Alandro Sul, Dagoth Ur killed Kagrenac himself. The three counselors poisoned Nerevar, and when Dagoth Ur tried to avenge him he was driven off and thought dead.
+- **Temple doctrine.** The Temple books *Saint Nerevar* and *Lives of the Saints* call House Dagoth traitors who stood with the Dwemer; *Saint Nerevar* says Nerevar was mortally wounded fighting Dagoth Ur.
+- **An anonymous history.** *The Real Nerevar* says House Dagoth sided with the Dwemer in a religious quarrel, and that both houses were wiped out at Red Mountain.
 
-- **Whose account.** The years up to his disappearance follow {{vivec}}'s private record, as on the battle's page. The Dissident Priests' summary *Kagrenac's Tools* agrees that he was mortally wounded and driven off.
-- **His own words.** He said that {{nerevar}} struck him down as he guarded the treasure he had sworn to defend, and that he had served his lord faithfully and been repaid with death.
-- **The murder.** In the tradition of {{nerevar}}'s shield-companion Alandro Sul, {{dagoth-ur}} killed {{kagrenac}} himself. The three counselors poisoned {{nerevar}}, and when {{dagoth-ur}} tried to avenge him he was driven off and thought dead.
-- **Temple doctrine.** The {{tribunal-temple|Temple}} books *Saint Nerevar* and *Lives of the Saints* call House Dagoth traitors who stood with the {{dwemer}}; *Saint Nerevar* says {{nerevar}} was mortally wounded fighting {{dagoth-ur}}.
-- **An anonymous history.** *The Real Nerevar* says House Dagoth sided with the {{dwemer}} in a religious quarrel, and that both houses were wiped out at {{red-mountain}}.
-- **His name.** He signed his letter to the hero "Lord Voryn Dagoth, {{dagoth-ur}}".
-- **The waking.** A {{tribunal-temple|Temple}} report written for {{vivec}} holds that he woke with his kin in {{era-second|2E}} 882, bound them to the {{heart-of-lorkhan|Heart}} and began the giant in secret that same year. The report admits that much of its timeline rests on inference.
-- **An open question.** Facing the hero, he said he did not know what had become of the {{dwemer}}, though he had long studied {{kagrenac}}'s work.
+## The enemy in the mountain | 2E 882–3E 417
+
+Nothing more was heard of {{dagoth-ur}}. The three gods ruled the {{dunmer}} and went back to the Heart each year to renew their power. In 882 of the {{era-second}} they entered {{red-mountain}} as usual and found him and his kin waiting. They were ambushed and driven off, and never again could they draw on the {{heart-of-lorkhan}}. The emperor {{tiber-septim}} was then uniting {{tamriel}}, and his armies stood near the border. He too was wary of the power in the mountain; in the end {{morrowind}} joined his Empire under the {{armistice}}.
+
+For centuries the three led campaigns into the mountain. They killed {{dagoth-ur}} and his kin many times, and each time the Heart brought them back. At last they raised a magical barrier around Red Mountain, sustained by their worshippers' faith, and shut him in. Even so, ash storms kept blowing out of the crater and carried sickness across the land. In 417 of the {{era-third}} he ambushed the three again, and his kin carried off two of {{kagrenacs-tools}}. From then on the gods grew weaker year by year.
+
+### Notes
+
+- **The waking.** A Temple report written for Vivec holds that he woke with his kin in 2E 882, bound them to the Heart and began the giant in secret that same year. The report admits that much of its timeline rests on inference.
+
+## The Sixth House wakes | 3E 417–427
+
+As the gods weakened, {{dagoth-ur}}'s cult spread through {{vvardenfell}}, the great island where Red Mountain stands. Townsfolk began to have strange dreams, and some of the dreamers attacked their neighbors. Few connected any of it with the enemy in the mountain until an Imperial patrol found one of the cult's hidden shrines. One soldier came back alive, swollen and raving with a disease that twists the flesh, repeating the message the shrine's priest had given him: the Sixth House had risen, and Dagoth Ur was its lord. The Sixth House was House Dagoth. It had never died, its followers said. It had slept, and now it was awake, to drive out the foreign rulers and the false gods.
+
+The {{ashlanders}}, nomad tribes of the Dunmer, kept a prophecy that {{nerevar}} would be born again. In 427 they began to hail a stranger as the {{nerevarine}} it foretold. Dagoth Ur began to call to that stranger too, and to him the stranger was Nerevar himself: through his priests, in a letter, and in dreams of a figure in a golden mask. They had been friends and brothers, he wrote, and Nerevar had struck him down while he kept his oath; but if the hero would come to {{red-mountain}}, he would forgive his old lord.
+
+### Notes
+
+- **His own words.** He said that Nerevar struck him down as he guarded the treasure he had sworn to defend, and that he had served his lord faithfully and been repaid with death.
+- **His name.** He signed his letter to the hero "Lord Voryn Dagoth, Dagoth Ur".
+
+## A second mechanical god | 3E 427
+
+The {{tribunal-temple|Temple}}, which worshipped the three gods, knew more and had not said so. Only when {{vivec}}, one of the three, chose the hero as his champion did the hero learn it from him: {{dagoth-ur}} had never left the chamber of the {{heart-of-lorkhan|Heart}}, and he was building a giant mechanical god there. The one the {{dwemer}} had built was called {{numidium}}; this would be the second. The hero went deep into the mountain and met him in its halls. He offered no bargain. He said only that he would share the Heart's power with his followers, drive the Empire out of {{morrowind}} and cast down the Temple's gods. The hero then entered the chamber where the giant stood and broke the enchantments that bound the Heart. {{dagoth-ur}} died with them, and the giant was destroyed.
+
+As Vivec described him, Dagoth Ur was a mad god, by turns lucid and deranged, wise and bestial. The {{ashlanders}} called him the {{sharmat}}; in Vivec's sermons the Sharmat is the false dreamer, waiting inside {{red-mountain}}. By 432 of the {{era-third}}, Imperial accounts listed him among those destroyed in the fury of the {{nerevarine}}.
+
+### Notes
+
+- **An open question.** Facing the hero, he said he did not know what had become of the Dwemer, though he had long studied Kagrenac's work.

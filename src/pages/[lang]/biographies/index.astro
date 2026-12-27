@@ -30,8 +30,8 @@ const sep = lang === 'en' ? ', ' : '，';
           <h2><a href={biographyUrl(lang, p.id)}>{p.name[lang]}</a></h2>
           {lang !== 'en' && <p class="section-en" lang="en">{p.name.en}</p>}
           <p class="meta-line">
-            <span>{t(lang, 'eventCount', { n: p.events.length })}{p.biography.status === 'planned' && <span class="sr-only">{sep}</span>}</span>
-            {p.biography.status === 'planned' && <span class="tag">{t(lang, 'wip')}</span>}
+            <span>{t(lang, 'eventCount', { n: p.events.length })}{p.biography === null && <span class="sr-only">{sep}</span>}</span>
+            {p.biography === null && <span class="tag">{t(lang, 'wip')}</span>}
           </p>
           <p>{p.summary}</p>
         </div>
