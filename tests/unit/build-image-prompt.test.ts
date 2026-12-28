@@ -59,6 +59,27 @@ describe('assemblePrompt', () => {
   });
 });
 
+describe('style plates', () => {
+  const available = ['style-plate-2.png', 'style-plate-1.png', 'nerevarine-tes3-1.jpg', 'dagoth-ur-tes3-1.png'];
+  const build = (style: string) => assemblePrompt({ subject, entries, parts, scene: 'SCENE TEXT', style, file: 'x.png', size: '1536x1024', available });
+
+  test('style B passes two finished plates last, so the tool keeps the line and the darks of the series', () => {
+    const out = build('B');
+    expect(out.refFiles).toEqual(['nerevarine-tes3-1.jpg', 'dagoth-ur-tes3-1.png', 'style-plate-1.png', 'style-plate-2.png']);
+    expect(out.prompt).toMatch(/STYLE PLATES in this folder[^\n]*style-plate-1\.png, style-plate-2\.png/);
+    expect(out.prompt).toMatch(/REFERENCE IMAGES in this folder: nerevarine-tes3-1\.jpg, dagoth-ur-tes3-1\.png\./);
+  });
+
+  test('other styles do not use them, and they count towards the five images the tool accepts', () => {
+    expect(build('A').refFiles).toEqual(['nerevarine-tes3-1.jpg', 'dagoth-ur-tes3-1.png']);
+    const refs = [1, 2, 3, 4, 5].map((n) => `big-tes5-${n}`);
+    const big = new Map([['big', { ...entry('big', 'BIG', null, 'x', 'y'), refs }]]);
+    const out = assemblePrompt({ subject: { ...subject, era: '4E', year: 201, region: 'skyrim', entries: ['big'] }, entries: big, parts, scene: 'S', style: 'B', file: 'x.png', size: '1536x1024', available: [...refs.map((r) => `${r}.jpg`), ...available] });
+    expect(out.refFiles).toHaveLength(5);
+    expect(out.warnings).toHaveLength(2);
+  });
+});
+
 describe('selectRefs', () => {
   const names = (ids: string[], ext = 'jpg') => ids.map((i) => `${i}.${ext}`);
 

@@ -10,6 +10,66 @@
     }
   },
   {
+    "id": "last-dragonborn-first-soul",
+    "person": "last-dragonborn",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "By the watchtower outside Whiterun, the soul of a dead dragon streams into the Last Dragonborn.",
+      "zh-tw": "白漫城外的瞭望塔旁，死去巨龍的靈魂流進最後的龍裔體內。"
+    }
+  },
+  {
+    "id": "nerevarine-moon-and-star",
+    "person": "nerevarine",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "In the Cavern of the Incarnate, the Nerevarine takes the ring Moon-and-Star from the hand of Azura's statue.",
+      "zh-tw": "在化身洞窟中，尼瑞瓦因從阿祖拉石像的手中取下戒指「月與星」。"
+    }
+  },
+  {
+    "id": "tiber-septim-greybeards",
+    "person": "tiber-septim",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Before High Hrothgar the Greybeards speak the name of the young Talos together, and the clouds break apart.",
+      "zh-tw": "高吼修道院前，灰鬍子齊聲喊出年輕的塔洛斯的名字，雲層為之裂開。"
+    }
+  },
+  {
+    "id": "titus-mede-ii-breakout",
+    "person": "titus-mede-ii",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "While the Eighth Legion holds the walls of the burning Imperial City, Titus Mede II breaks through the siege with his main army.",
+      "zh-tw": "第八軍團在燃燒的帝都城牆上斷後，提圖斯·邁德二世率主力衝破包圍。"
+    }
+  },
+  {
+    "id": "ulfric-stormcloak-throne",
+    "person": "ulfric-stormcloak",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "In the Palace of the Kings at Windhelm, a mourning people set Ulfric Stormcloak on the throne of Ysgramor.",
+      "zh-tw": "風舵城的諸王宮殿裡，服喪的人民把烏弗瑞克·風暴斗篷推上伊斯格拉謨的王座。"
+    }
+  },
+  {
+    "id": "uriel-septim-vii-fallen",
+    "person": "uriel-septim-vii",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Beneath the Imperial City Uriel Septim VII lies dead, and the prisoner holds the Amulet of Kings he entrusted to them moments before.",
+      "zh-tw": "帝都地底，尤利爾·賽普汀七世剛剛死去，囚犯手中握著他臨終前託付的帝王護符。"
+    }
+  },
+  {
     "id": "vivec-pilgrims",
     "person": "vivec",
     "width": 1200,

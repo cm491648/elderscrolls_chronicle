@@ -132,7 +132,8 @@ describe('font-subset', () => {
       }
     }
     expect(checked).toBeGreaterThan(300);
-    expect(bold.size).toBeLessThan(chineseFaceText(collectCodepoints('src')).length * 0.5);
+    // 1,121 of 2,221 with the facts and note labels of 13 biographies. The bound only catches a bold face that has become the body's.
+    expect(bold.size).toBeLessThan(chineseFaceText(collectCodepoints('src')).length * 0.55);
   });
 
   test("a biography's opening and headings are in the title face, its facts in bold sans", () => {

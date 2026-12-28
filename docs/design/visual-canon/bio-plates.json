@@ -1,5 +1,11 @@
 {
   "ysgramor-sets-sail": { "entries": ["ysgramor", "wuuthrad", "ancient-nord-heroes", "nordic-longship"], "looks": { "ysgramor": "tes5", "wuuthrad": "tes5", "nordic-longship": "eso" } },
   "almalexia-mercy": { "entries": ["almalexia", "dunmer", "velothi-architecture"], "looks": { "almalexia": "eso", "dunmer": "eso", "velothi-architecture": "eso" } },
-  "vivec-pilgrims": { "entries": ["vivec", "dunmer", "vivec-city"], "looks": { "vivec": "tes3", "dunmer": "tes3", "vivec-city": "tes3" } }
+  "vivec-pilgrims": { "entries": ["vivec", "dunmer", "vivec-city"], "looks": { "vivec": "tes3", "dunmer": "tes3", "vivec-city": "tes3" } },
+  "tiber-septim-greybeards": { "entries": ["high-hrothgar", "greybeards"], "looks": { "high-hrothgar": "tes5", "greybeards": "tes5" } },
+  "nerevarine-moon-and-star": { "entries": ["cavern-of-the-incarnate", "nerevarine"], "looks": { "nerevarine": "tes3", "cavern-of-the-incarnate": "tes3" } },
+  "last-dragonborn-first-soul": { "entries": ["last-dragonborn", "dragons", "skyrim-landscape"], "looks": { "last-dragonborn": "tes5", "dragons": "tes5", "skyrim-landscape": "tes5" } },
+  "titus-mede-ii-breakout": { "entries": ["titus-mede-ii", "imperial-legion", "thalmor", "imperial-city"], "looks": { "titus-mede-ii": "lore", "imperial-legion": "tes5", "thalmor": "tes5", "imperial-city": "tes4" } },
+  "ulfric-stormcloak-throne": { "entries": ["ulfric-stormcloak", "palace-of-the-kings"], "looks": { "ulfric-stormcloak": "tes5", "palace-of-the-kings": "tes5" } },
+  "uriel-septim-vii-fallen": { "entries": ["uriel-septim-vii", "amulet-of-kings", "blades"], "looks": { "uriel-septim-vii": "tes4", "amulet-of-kings": "tes4", "blades": "tes4" } }
 }

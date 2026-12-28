@@ -396,3 +396,8 @@
 | red-eagle-lore-2 | red-eagle | https://images.uesp.net/c/cd/SR-npc-Forsworn.jpg | 天際背誓者：獸骨、羽毛與毛皮的邊峪人裝束（與 forsworn-tes5-1 同一張圖，本地已有） |
 | imperial-legion-lore-1 | imperial-legion | https://images.uesp.net/f/fb/ON-item-armor-Alessian_Rebel.jpg | ESO 艾萊西亞叛軍鎧甲（正、側、背）：金銅色鱗甲外衣、暗紅布衣與長褲、有稜頂盔與長護頰；給第一紀元帝國軍團的 lore 版（與 alessian-order-eso-3 同一張圖，本地已有） |
 | throat-of-the-world-lore-1 | throat-of-the-world | https://images.uesp.net/5/55/SR-place-Throat_of_the_World.jpg | 天際的世界之喉：從山腳仰望雲中的雪峰，給半山雪坡的 lore 版（與 throat-of-the-world-tes5-1 同一張圖，本地已有） |
+| high-hrothgar-tes5-1 | high-hrothgar | https://images.uesp.net/4/47/SR-quest-The_Way_of_the_Voice2.jpg | 天際的高吼修道院外觀：雪坡上長長的石階通往灰石堡壘般的修道院、中央高塔 |
+| greybeards-tes5-1 | greybeards | https://images.uesp.net/a/a5/SR-npc-Greybeards.jpg | 天際的四名灰鬍子：深灰褐色連帽長袍、寬腰帶與垂到腳邊的滾邊前襟 |
+| palace-of-the-kings-tes5-1 | palace-of-the-kings | https://images.uesp.net/5/51/SR-interior-Palace_of_the_Kings.jpg | 天際風舵城諸王宮殿大廳：灰藍石牆、藍色三角旗、長桌、藍地毯、盡頭的石王座（與 nordic-hall-tes5-2 同一張圖，本地已有） |
+| palace-of-the-kings-tes5-2 | palace-of-the-kings | https://images.uesp.net/6/6e/SR-npc-Ulfric_Stormcloak.jpg | 天際的烏弗瑞克坐在石王座上：整塊石頭雕成、扶手有結繩紋方板、椅背與座面鋪藍綠色長毯（與 ulfric-stormcloak-tes5-1 同一張圖，本地已有） |
+| cavern-of-the-incarnate-tes3-1 | cavern-of-the-incarnate | https://images.uesp.net/1/18/MW-interior-Cavern_of_the_Incarnate.jpg | 晨風化身洞窟裡的阿祖拉巨像：盤坐、斜披長巾、雙手垂放在膝前；鐘乳石與發光蘑菇 |

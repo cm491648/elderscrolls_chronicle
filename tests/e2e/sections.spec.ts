@@ -58,14 +58,17 @@ test('switching language stays on the same page', async ({ page }) => {
 test('a person page lists their events and opens them', async ({ page }) => {
   await openApp(page, '/zh-tw/biographies/tiber-septim/');
   const crowned = eventTitle('zh-tw', 'tiber-septim-crowned');
-  await page.getByRole('link', { name: crowned, exact: true }).click();
+  await page.getByRole('link', { name: `看事件：${crowned}`, exact: true }).click();
   await expect(page).toHaveURL(/\/zh-tw\/events\/tiber-septim-crowned\/$/);
   await expect(storyTitle(page)).toHaveText(crowned);
 });
 
-test('a planned biography says it is being written', async ({ page }) => {
+test('every biography is written: none says it is being written', async ({ page }) => {
   await openApp(page, '/zh-tw/biographies/tiber-septim/');
-  await expect(page.locator('.wip')).toContainText('施工中');
+  await expect(page.locator('.ch').first()).toBeVisible();
+  await expect(page.locator('.wip')).toHaveCount(0);
+  await openApp(page, '/zh-tw/biographies/');
+  await expect(page.locator('#people-list')).not.toContainText('施工中');
 });
 
 test('only people with a biography have a page; the index sends everyone else to the glossary', async ({ page, request }) => {
@@ -87,10 +90,10 @@ test('the biographies index: a row a person, in the order they take the stage, e
   for (const id of order) {
     await expect(page.locator(`[data-person="${id}"] h2 a`)).toHaveAttribute('href', `/zh-tw/biographies/${id}/`);
   }
-  // Name, English name, events, state and summary beside a decorative portrait; no era headings, no search.
+  // Name, English name, events and summary beside a decorative portrait; no era headings, no search.
   const row = page.locator('[data-person="tiber-septim"]');
   await expect(row.locator('.section-en')).toHaveText('Tiber Septim');
-  await expect(row.locator('.meta-line')).toContainText(/則事件.*施工中/);
+  await expect(row.locator('.meta-line')).toHaveText(/^\s*\d+ 則事件\s*$/);
   await expect(row.locator('.meta-line')).not.toContainText('紀元'); // no years (decisions/sections-round4)
   await expect(row.locator('.portrait')).toHaveAttribute('aria-hidden', 'true');
   await expect(page.locator('.section-main h2')).toHaveCount(order.length);

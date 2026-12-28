@@ -12,6 +12,10 @@ const REFS_DIR = path.join(superpowersDir(), 'refs');
 
 const MAX_REFS = 5; // the Codex image tool accepts at most 5 reference images
 
+/** Finished plates that show the image tool our technique (`style-plate-<n>.png` in the refs folder); without them
+ *  the tool, since November 2026, draws style B pale and soft. Only style B uses them. */
+export const stylePlates = (available, style = 'B') => (style === 'B' ? available.filter((n) => /^style-plate-\d+\.png$/.test(n)).sort().slice(0, 2) : []);
+
 /** Ref ids are `<entry-id>-<version>-<n>`; entry ids may contain hyphens, so the version is the second-to-last segment. */
 const refVersion = (refId) => refId.split('-').slice(-2, -1)[0];
 
@@ -84,12 +88,17 @@ export function assemblePrompt({ subject, entries, parts, scene, style, file, si
     return { e, version: resolveVersion(e, want), snippet: resolveSnippet(e, want) };
   });
   const usedRefs = used.map(({ e, version }) => ({ id: e.id, version, refs: e.refs }));
-  const refIds = selectRefs({ entries: usedRefs, available, urls: refUrls });
-  const warnings = refWarnings({ entries: usedRefs, available, urls: refUrls });
+  const plates = stylePlates(available, style);
+  const max = MAX_REFS - plates.length;
+  const refIds = selectRefs({ entries: usedRefs, available, max, urls: refUrls });
+  const warnings = refWarnings({ entries: usedRefs, available, max, urls: refUrls });
   const refFiles = refIds.map((id) => refFile(available, id));
   const design = ['DESIGN REFERENCE (follow these designs closely; they are how the games depict these subjects):', ...used.map(({ e, snippet }) => `- ${e.name.en}: ${snippet}`)].join('\n');
   const refs = refFiles.length
     ? `REFERENCE IMAGES in this folder: ${refFiles.join(', ')}. Use them only for the design of costumes, armour, architecture and creatures. Do not copy their composition, and draw no text, interface or logos.`
+    : '';
+  const technique = plates.length
+    ? `STYLE PLATES in this folder, passed after the reference images: ${plates.join(', ')}. They are finished plates of the same book: match exactly their drawing technique, line sharpness, darkness of the shadows, contrast and finish, as if by the same hand on the same day. Take nothing of their content.`
     : '';
   const avoid = [parts.forbidden, ...used.flatMap(({ e, version }) => itemsFor(e.mistakes, version).map((m) => `- ${e.name.en}: ${m}`))].join('\n');
   const prompt = [
@@ -99,6 +108,7 @@ export function assemblePrompt({ subject, entries, parts, scene, style, file, si
     styleText,
     design,
     refs,
+    technique,
     `SCENE:\n${scene}`,
     `AVOID:\n${avoid}`,
   ].filter(Boolean).join('\n\n');
@@ -109,7 +119,7 @@ export function assemblePrompt({ subject, entries, parts, scene, style, file, si
     ...used.flatMap(({ e, version }) => ['', `## ${e.name['zh-tw']}`, ...itemsFor(e.mustHave, version).map((m) => `- [ ] ${m}`)]),
     '',
   ].join('\n');
-  return { prompt, checklist, refIds, refFiles, warnings };
+  return { prompt, checklist, refIds, refFiles: [...refFiles, ...plates], warnings };
 }
 
 function loadParts() {
