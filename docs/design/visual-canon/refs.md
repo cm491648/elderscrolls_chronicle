@@ -214,6 +214,10 @@
 | red-mountain-tes3-1 | red-mountain | https://images.uesp.net/9/9b/MW-place-Dagoth_Ur.jpg | 晨風紅山上的達格斯·烏爾要塞（鍛莫建築） |
 | red-mountain-eso-1 | red-mountain | https://images.uesp.net/d/d5/ON-place-Red_Mountain.jpg | ESO 的紅山 |
 | red-mountain-tes5-1 | red-mountain | https://images.uesp.net/9/9c/SR-place-Vvardenfell.jpg | 天際《龍裔》從索瑟海姆遠望紅山 |
+| ghostfence-tes3-1 | ghostfence | https://images.uesp.net/f/f4/MW-place-Ghostfence.jpg | 晨風的鬼牆：石柱、骨色粗纜與光幕 |
+| ghostfence-tes3-2 | ghostfence | https://images.uesp.net/2/27/MW-concept-Ghostfence.jpg | 晨風概念圖（彎刃形立柱，未進遊戲，只作對照） |
+| ghostfence-tes3-3 | ghostfence | https://images.uesp.net/0/07/MW-place-Ghostgate.jpg | 晨風的鬼門正面 |
+| ghostfence-tes3-4 | ghostfence | https://images.uesp.net/e/e7/MW-place-Ghostgate_02.jpg | 晨風的鬼門與山脊上的石柱 |
 | sancre-tor-tes4-1 | sancre-tor | https://images.uesp.net/f/f2/OB-place-Sancre_Tor.jpg | 遺忘之都的桑卡托廢墟 |
 | sancre-tor-eso-1 | sancre-tor | https://images.uesp.net/3/3f/ON-place-Sancre_Tor.jpg | ESO 的桑卡托 |
 | shivering-isles-tes4-1 | shivering-isles | https://images.uesp.net/6/6c/SI-place-New_Sheoth.jpg | 遺忘之都《戰慄群島》的新謝歐斯城 |

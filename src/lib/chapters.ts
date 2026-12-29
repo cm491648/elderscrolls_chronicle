@@ -1,4 +1,4 @@
-// A biography's text in chapters (docs/superpowers/specs/2026-12-28-biography-chapters-design.md): an opening, then
+// A biography's or topic's text in chapters (docs/superpowers/specs/2026-12-28-biography-chapters-design.md): an opening, then
 // `## Title | when` sections, each with its own `### 註` / `### Notes`. Pictures and event links come from the English
 // file's `chapters` list, in the same order.
 
@@ -27,11 +27,20 @@ export function splitChapters(md: string): { opening: string; chapters: ChapterT
     chapters: parts.map((part) => {
       const line = part.split('\n', 1)[0];
       const [title, when, extra] = line.split('|').map((s) => s.trim());
-      if (!title || !when || extra !== undefined) throw new Error(`A biography chapter's heading is "Title | when", not "${line}"`);
+      if (!title || !when || extra !== undefined) throw new Error(`A chapter's heading is "Title | when", not "${line}"`);
       const [body, notes = null] = part.slice(line.length).split(NOTES);
       return { title, when, body: body.trim(), notes: notes?.trim() ?? null };
     }),
   };
+}
+
+/** Marks each paragraph that has a step on the topic's map (`data-step`); `key` gives a paragraph's, counted from 0. */
+export function markSteps(html: string, key: (paragraph: number) => string | null): string {
+  let n = 0;
+  return html.replace(/<p>/g, () => {
+    const step = key(n++);
+    return step ? `<p data-step="${step}">` : '<p>';
+  });
 }
 
 /** How long a text reads: Chinese characters, a word of a spaced script counting as 1.6 of them. */

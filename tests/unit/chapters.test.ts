@@ -84,7 +84,7 @@ describe('the written biographies', () => {
   });
 
   test('a person’s plate stands in exactly one of their chapters', () => {
-    const plates = (plateData as { person: string }[]).map((p) => p.person).sort();
+    const plates = (plateData as { person?: string }[]).flatMap((p) => p.person ?? []).sort();
     const used = written.flatMap((id) => read('en', id).data.chapters!.filter((c) => c.plate).map(() => id)).sort();
     expect(used).toEqual(plates);
   });

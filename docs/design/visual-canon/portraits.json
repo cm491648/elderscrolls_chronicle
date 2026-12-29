@@ -130,5 +130,15 @@
       "last-dragonborn": "lore",
       "throat-of-the-world": "tes5"
     }
+  },
+  "sotha-sil": {
+    "entries": [
+      "sotha-sil",
+      "clockwork-city"
+    ],
+    "looks": {
+      "sotha-sil": "eso",
+      "clockwork-city": "tes3"
+    }
   }
 }

@@ -7,5 +7,6 @@
   "last-dragonborn-first-soul": { "entries": ["last-dragonborn", "dragons", "skyrim-landscape"], "looks": { "last-dragonborn": "tes5", "dragons": "tes5", "skyrim-landscape": "tes5" } },
   "titus-mede-ii-breakout": { "entries": ["titus-mede-ii", "imperial-legion", "thalmor", "imperial-city"], "looks": { "titus-mede-ii": "lore", "imperial-legion": "tes5", "thalmor": "tes5", "imperial-city": "tes4" } },
   "ulfric-stormcloak-throne": { "entries": ["ulfric-stormcloak", "palace-of-the-kings"], "looks": { "ulfric-stormcloak": "tes5", "palace-of-the-kings": "tes5" } },
-  "uriel-septim-vii-fallen": { "entries": ["uriel-septim-vii", "amulet-of-kings", "blades"], "looks": { "uriel-septim-vii": "tes4", "amulet-of-kings": "tes4", "blades": "tes4" } }
+  "uriel-septim-vii-fallen": { "entries": ["uriel-septim-vii", "amulet-of-kings", "blades"], "looks": { "uriel-septim-vii": "tes4", "amulet-of-kings": "tes4", "blades": "tes4" } },
+  "ghostfence-procession": { "entries": ["ghostfence", "dunmer", "red-mountain"], "looks": { "ghostfence": "tes3", "dunmer": "tes3", "red-mountain": "tes3" } }
 }

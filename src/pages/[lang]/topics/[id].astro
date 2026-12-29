@@ -1,6 +1,6 @@
 ---
 import Section from '../../../layouts/Section.astro';
-import Article from '../../../components/Article.astro';
+import Topic from '../../../components/Topic.astro';
 import { LANGS, type Lang } from '../../../lib/types';
 import { loadSections } from '../../../lib/sections-data';
 import { eventUrl } from '../../../lib/paths';
@@ -21,18 +21,15 @@ const lang = Astro.params.lang as Lang;
 const { topics } = await loadSections(lang);
 const tp = topics.find((x) => x.id === Astro.params.id)!;
 ---
-<Section lang={lang} section="topics" title={`${tp.title} | ${t(lang, 'siteTitle')}`} description={tp.summary}>
+<Section lang={lang} section="topics" title={`${tp.title} | ${t(lang, 'siteTitle')}`} description={tp.summary} bleed={tp.article !== null}>
+  {tp.article ? <Topic lang={lang} topic={tp} article={tp.article} /> : (
   <div class="detail">
   <div class="detail-main">
   <p class="section-kicker">{t(lang, 'navTopics')}{tp.span && ` · ${tp.span}`}</p>
   <h1>{tp.title}</h1>
   {tp.titleEn && <p class="section-en" lang="en">{tp.titleEn}</p>}
   <p class="section-lede">{tp.summary}</p>
-  {tp.body ? (
-    <Article body={tp.body} lang={lang} />
-  ) : (
-    <div class="wip"><strong>{t(lang, 'wip')}</strong><p>{t(lang, 'wipTopic')}</p></div>
-  )}
+  <div class="wip"><strong>{t(lang, 'wip')}</strong><p>{t(lang, 'wipTopic')}</p></div>
   </div>
   <div class="detail-side">
   {tp.events.length > 0 && (
@@ -55,4 +52,5 @@ const tp = topics.find((x) => x.id === Astro.params.id)!;
   )}
   </div>
   </div>
+  )}
 </Section>

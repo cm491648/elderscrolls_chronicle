@@ -8,7 +8,7 @@ import illustrationData from '../content/illustrations.json';
 import { plainText, renderTerms, splitNotes, termIds, type TermHref } from './terms';
 import { primaryTermHref } from './term-links';
 import { byLastEvent, eventTopics } from './sections';
-import type { EventMeta, EventStory, EventSummary, Lang, Location, Person, PersonName, Source, TermInfo, TopicLink } from './types';
+import type { EventMeta, EventStory, EventSummary, Lang, Location, Person, PersonName, TermInfo, TopicLink } from './types';
 
 export interface ChronicleData {
   /** Every event's metadata and title, in content order: embedded in every page. */
@@ -36,21 +36,7 @@ export function buildTermMap(
   return map;
 }
 
-export interface ArticleBody {
-  html: string;
-  notesHtml: string | null;
-  sources: Source[];
-}
-
-/** A published topic's or biography's text, laid out like a story but without tooltips (section pages). */
-export function renderArticle(md: string, lang: Lang, terms: Map<string, TermInfo>, sources: Source[]): ArticleBody {
-  const { story, notes } = splitNotes(md);
-  const html = marked.parse(renderTerms(story, lang, terms), { async: false }) as string;
-  const notesHtml = notes === null ? null : (marked.parse(renderTerms(notes, lang, terms), { async: false }) as string);
-  return { html, notesHtml, sources };
-}
-
-/** A biography's chapter or opening: each term is marked once, linked to its page. */
+/** A biography's or topic's chapter or opening: each term is marked once, linked to its page. */
 export function renderChapter(md: string, lang: Lang, terms: Map<string, TermInfo>, href: TermHref): string {
   return marked.parse(renderTerms(md, lang, terms, href, true), { async: false }) as string;
 }

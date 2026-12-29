@@ -148,7 +148,11 @@ describe('font-subset', () => {
     for (const ch of opening + headings) if (ch.codePointAt(0)! >= 0xa0) expect(title.has(ch.codePointAt(0)!), ch).toBe(true);
     for (const ch of facts) if (ch.codePointAt(0)! >= 0xa0) expect(bold.has(ch.codePointAt(0)!), ch).toBe(true);
     // One that is still planned has no text at all.
-    expect(biographyTitles('')).toEqual({ facts: '', opening: '', headings: '' });
+    expect(biographyTitles('')).toEqual({ facts: '', opening: '', headings: '', compared: '' });
+    // A topic is set the same way, and so are the names in its comparison.
+    const topic = biographyTitles(readFileSync('src/content/topics/zh-tw/tribunal.md', 'utf-8'));
+    expect(topic.compared).toContain('灰燼人的傳統');
+    for (const ch of topic.opening + topic.headings + topic.compared) if (ch.codePointAt(0)! >= 0xa0) expect(title.has(ch.codePointAt(0)!), ch).toBe(true);
   });
 
   test('the faces are the three Chinese weights the site uses, from installed full fonts', () => {

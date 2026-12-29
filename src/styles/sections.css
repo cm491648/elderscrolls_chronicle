@@ -66,23 +66,13 @@
    height above the screen does not shift what is being read. */
 html:has(#glossary-list) { overflow-anchor: auto; }
 .prose { max-width: var(--measure); }
-.article-apparatus { max-width: var(--measure); }
-/*
- * A topic or a biography: what relates to it (events, people, topics) stands beside the text, and on the widest screens
- * the notes and sources stand between them, as marginalia. Narrower, all of it follows the text in the same order.
- */
+/* A topic still being written: what relates to it (events, people) stands beside it, or below on narrow screens. */
 @media (min-width: 60em) {
   .detail { display: grid; grid-template-columns: minmax(0, 44rem) minmax(16rem, 24rem); column-gap: 56px; justify-content: center; align-items: start; }
   .detail-side > :first-child > h2 { margin-top: 0; }
   .detail-side .name-grid { grid-template-columns: repeat(auto-fill, minmax(9em, 1fr)); }
 }
-@media (min-width: 92em) {
-  .detail:has(.article) { grid-template-columns: minmax(0, 66rem) minmax(16rem, 24rem); }
-  .article { display: grid; grid-template-columns: minmax(0, 38rem) minmax(0, 24.5rem); column-gap: 56px; align-items: start; }
-  .article > .prose > :first-child, .article-apparatus > :first-child > :first-child { margin-top: 0; }
-}
 .prose :is(p, li) { text-wrap: pretty; }
-.prose-notes, .prose-sources { font-size: 0.9375rem; }
 /* About: a rule between sections; none above the first one. Side by side on wide screens, each section whole in its
    column, they all carry the rule, so the columns' tops line up. */
 .about section + section { margin-top: 28px; border-top: 1px solid var(--gilt-faint); }

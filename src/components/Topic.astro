@@ -1,0 +1,156 @@
+---
+// A written topic (docs/superpowers/specs/2026-12-29-topic-story-map-design.md, decisions/topic-layout-1 and 2): the
+// head, a line of chapter links, then the chapters with a map beside them that follows the text
+// (src/scripts/story-map.ts). Where the chapters break for a comparison, a second map goes on below it.
+import { biographyUrl, eventUrl, glossaryUrl, withBase } from '../lib/paths';
+import { STORY_LAYERS } from '../lib/story-marks';
+import type { TopicArticle, TopicView } from '../lib/sections-data';
+import type { Lang } from '../lib/types';
+import { t } from '../i18n';
+import '../styles/biography.css';
+import '../styles/story.css';
+
+interface Props {
+  lang: Lang;
+  topic: TopicView;
+  article: TopicArticle;
+}
+const { lang, topic, article: a } = Astro.props;
+const chapters = a.runs.flat();
+const perRow = chapters.length > 7 ? Math.ceil(chapters.length / 2) : chapters.length;
+// "<" would let a text close the script element.
+const data = JSON.stringify(a.map).replace(/</g, '\\u003c');
+---
+<article class="bio topic">
+  <header class="bio-in topic-top">
+    <div>
+      <p class="section-kicker">{t(lang, 'navTopics')}</p>
+      <h1>{topic.title}</h1>
+      {topic.titleEn && <p class="section-en" lang="en">{topic.titleEn}</p>}
+    </div>
+    <div>
+      <p class="section-lede">{topic.summary}</p>
+      {a.facts.length > 0 && (
+        <dl class="bio-facts">
+          {a.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}{f.basis && <small>{f.basis}</small>}</dd></div>)}
+        </dl>
+      )}
+    </div>
+  </header>
+  <nav class="bio-line" aria-label={t(lang, 'topicChapters')}>
+    <ol class="bio-in" style={`--n: ${perRow}`}>
+      {chapters.map((c) => <li><a href={`#${c.id}`}><span>{c.when}</span>{c.title}</a></li>)}
+    </ol>
+  </nav>
+  {a.runs.map((run, i) => (
+    <Fragment>
+      {i > 0 && a.compare && (
+        <section class="sides" id="sides">
+          <div class="bio-in">
+            <h2>{a.compare.title}</h2>
+            <p class="sides-lead">{a.compare.lead}</p>
+            <table>
+              <thead>
+                <tr>
+                  <td></td>
+                  {a.compare.sides.map((s) => <th scope="col">{s.name}<small>{s.source}</small></th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {a.compare.rows.map((r) => (
+                  <tr>
+                    <th scope="row">{r.label}</th>
+                    {r.cells.map((cell, n) => <td data-side={a.compare!.sides[n].name}>{cell}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+      <div class="story">
+        <div class="story-text">
+          {i === 0 && <section class="chap story-open" id="opening" set:html={a.opening} />}
+          {run.map((c) => (
+            <section class="chap" id={c.id}>
+              <p class="ch-when">{c.when}</p>
+              <h2>{c.title}</h2>
+              {c.plate && (
+                <div class="ch-plate">
+                  {/* As the story plates: the caption names what is shown, so the picture itself is alt="". */}
+                  <figure>
+                    <img
+                      src={withBase(c.plate.src)}
+                      srcset={c.plate.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
+                      sizes="(max-width: 53.75em) calc(100vw - 44px), 36vw"
+                      width={c.plate.width}
+                      height={c.plate.height}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                    />
+                    <figcaption>{c.plate.caption}</figcaption>
+                  </figure>
+                </div>
+              )}
+              <div class="chap-body" set:html={c.html} />
+              {(c.event || c.more.length > 0) && (
+                <div class="ch-links">
+                  {c.event && <p class="ch-event"><a href={eventUrl(lang, c.event.id)}>{t(lang, 'seeEvent', { title: c.event.title })}</a></p>}
+                  {c.more.length > 0 && (
+                    <p class="ch-more"><span>{t(lang, 'lifeEvents')}</span>{c.more.map((e) => <a href={eventUrl(lang, e.id)}>{e.title}</a>)}</p>
+                  )}
+                </div>
+              )}
+              {c.notesHtml && (
+                <aside class="ch-notes" aria-label={`${t(lang, 'notes')}: ${c.title}`}>
+                  <h3>{t(lang, 'notes')}</h3>
+                  <Fragment set:html={c.notesHtml} />
+                </aside>
+              )}
+            </section>
+          ))}
+        </div>
+        {/* The pictures and marks repeat what the text and the card say, so only the card is read out. Without the
+            script the whole continent stands still. */}
+        <aside class="sm" aria-label={t(lang, 'storyMap')}>
+          <div class="sm-world" aria-hidden="true">
+            {STORY_LAYERS.map((l, n) => <img src={withBase(`/story-maps/${l.id}.webp`)} width="1536" height="1024" alt="" decoding="async" loading={i + n === 0 ? 'eager' : 'lazy'} />)}
+          </div>
+          <svg aria-hidden="true"></svg>
+          <div class="sm-names" aria-hidden="true"></div>
+          <div class="sm-card"></div>
+        </aside>
+      </div>
+    </Fragment>
+  ))}
+  <footer class="bio-in bio-end">
+    <details class="bio-sources">
+      <summary>{t(lang, 'sourcesCount', { n: a.sources.length })}</summary>
+      <ul>
+        {a.sources.map((s) => (
+          <li>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}</a> : s.title}</li>
+        ))}
+      </ul>
+    </details>
+    <div>
+      <section>
+        <h2>{t(lang, 'topicPeople')}</h2>
+        <ul class="topic-people">
+          {topic.people.map((p) => <li><a href={p.biography ? biographyUrl(lang, p.id) : glossaryUrl(lang, p.id)}>{p.name}</a></li>)}
+        </ul>
+      </section>
+      {a.otherEvents.length > 0 && (
+        <section>
+          <h2>{t(lang, 'moreEvents')}</h2>
+          <ul>{a.otherEvents.map((e) => <li><a href={eventUrl(lang, e.id)}>{e.title}</a></li>)}</ul>
+        </section>
+      )}
+    </div>
+  </footer>
+</article>
+<script type="application/json" id="story-data" set:html={data} />
+<script>
+  import { startStories } from '../scripts/story-map';
+  startStories();
+</script>

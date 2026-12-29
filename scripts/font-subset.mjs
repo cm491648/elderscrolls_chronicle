@@ -74,19 +74,25 @@ export function collectCodepoints(dir) {
   return used;
 }
 
-/** The biographies' files, both languages. */
-function biographies(content) {
-  const dir = join(content, 'biographies');
-  return readdirSync(dir).flatMap((lang) => readdirSync(join(dir, lang)).map((f) => readFileSync(join(dir, lang, f), 'utf-8')));
+/** The biographies' and topics' files, both languages. */
+function chaptered(content) {
+  return ['biographies', 'topics'].flatMap((kind) => {
+    const dir = join(content, kind);
+    return readdirSync(dir).flatMap((lang) => readdirSync(join(dir, lang)).map((f) => readFileSync(join(dir, lang, f), 'utf-8')));
+  });
 }
 
-/** What a biography sets in the title face: its opening (terms may show `{{id|text}}`) and its chapters' headings. */
+/**
+ * What a biography or a topic sets in the title face: its opening (terms may show `{{id|text}}`), its chapters'
+ * headings and the names in a topic's comparison (`compared`, also in bold sans on narrow screens).
+ */
 export function biographyTitles(text) {
   const [, facts, body = ''] = /^---\r?\n([\s\S]*?)^---\r?\n([\s\S]*)$/m.exec(text) ?? [];
   return {
     facts: [...(facts ?? '').matchAll(/^ {2}- \{ label: .*$/gm)].map((m) => m[0]).join(''),
     opening: body.split(/^## /m)[0],
     headings: [...body.matchAll(/^## (.*)$/gm)].map((m) => m[1]).join(''),
+    compared: [...(facts ?? '').matchAll(/^ {2,}(?:title:|- \{ name:|- label:) .*$/gm)].map((m) => m[0]).join(''),
   };
 }
 
@@ -94,7 +100,7 @@ export function biographyTitles(text) {
  * Every code point the serif title face (Noto Serif TC 700) can be asked for: it sets names, never running text.
  * Event titles, glossary, people and place names (the term tooltip, map labels and the events-here popup), plus every
  * file outside src/content: interface strings, era and region names, date formats. Story bodies, summaries, notes and
- * captions are set in the sans faces; a biography's opening and its chapters' headings are in this one
+ * captions are set in the sans faces; a biography's or topic's opening and its chapters' headings are in this one
  * (`openings: false` leaves the openings out, running text that bold sans never sets).
  */
 export function titleCodepoints(srcDir, { openings = true } = {}) {
@@ -116,9 +122,9 @@ export function titleCodepoints(srcDir, { openings = true } = {}) {
     const text = readFileSync(join(content, 'about', f), 'utf-8');
     for (const m of text.matchAll(/^(?:title:|#{1,6})\s*(.*)$/gm)) add(m[1]);
   }
-  for (const text of biographies(content)) {
-    const { opening, headings } = biographyTitles(text);
-    add(openings ? opening + headings : headings);
+  for (const text of chaptered(content)) {
+    const { opening, headings, compared } = biographyTitles(text);
+    add(openings ? opening + headings + compared : headings + compared);
   }
   for (const g of json('glossary.json')) add(Object.values(g.name).join(''));
   for (const file of ['people.json', 'locations.json']) for (const x of json(file)) add(Object.values(x.name).join(''));
@@ -137,12 +143,12 @@ export function titleCodepoints(srcDir, { openings = true } = {}) {
 /**
  * Every code point bold sans (Noto Sans TC 700) can be asked for: the title set (names, interface strings) plus what
  * stories set in bold, i.e. the text a `{{id|shown}}` marker shows and markdown `**bold**` (note headings),
- * and a biography's facts.
+ * and a biography's or topic's facts.
  * A term without `|shown` shows its glossary or person name, already in the title set.
  */
 export function boldCodepoints(srcDir) {
   const used = titleCodepoints(srcDir, { openings: false });
-  for (const text of biographies(join(srcDir, 'content'))) for (const ch of biographyTitles(text).facts) used.add(ch.codePointAt(0));
+  for (const text of chaptered(join(srcDir, 'content'))) for (const ch of biographyTitles(text).facts) used.add(ch.codePointAt(0));
   for (const kind of ['events', 'topics', 'biographies']) {
     const dir = join(srcDir, 'content', kind);
     for (const lang of readdirSync(dir)) {

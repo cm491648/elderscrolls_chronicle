@@ -10,6 +10,16 @@
     }
   },
   {
+    "id": "ghostfence-procession",
+    "topic": "tribunal",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "A Temple funeral procession carries the bones of ancestors to the Ghostfence. Pale curtains of light hang between its pillars, with Red Mountain behind.",
+      "zh-tw": "神殿的送葬行列把祖先的遺骨送往鬼牆。石柱之間垂著灰白的光幕，後面是紅山。"
+    }
+  },
+  {
     "id": "last-dragonborn-first-soul",
     "person": "last-dragonborn",
     "width": 1200,

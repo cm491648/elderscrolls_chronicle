@@ -7,7 +7,8 @@ portraits: public/portraits/<id>-320.webp and <id>-640.webp, and src/content/por
 the 640 file's size). Only people with a biography.
 plates: public/bio-plates/<id>.webp (1200 wide), <id>-960.webp and <id>-640.webp, and src/content/bio-plates.json
 ([{id, person, width, height, caption: {en, zh-tw}}]); captions.json maps each plate id to {person, en, zh-tw}.
-The biography's chapter marked `plate: true` shows it.
+The biography's chapter marked `plate: true` shows it. A plate drawn for a topic has `topic` in place of `person`;
+topics name the plates they show (`plate: <plate-id>`).
 Both merge into the JSON already there (an id in the folder replaces its entry). The PNGs stay where they are (not in
 git). Quality steps down from 80 only when a file would exceed its size budget (tests/unit/people-art.test.ts).
 Requires Python 3 with Pillow. Run from the repo root.
@@ -20,6 +21,7 @@ from PIL import Image
 
 ROOT = Path.cwd()
 BIOS = {p.stem for p in (ROOT / 'src/content/biographies/en').glob('*.md')}
+TOPICS = {p.stem for p in (ROOT / 'src/content/topics/en').glob('*.md')}
 BUDGET_KB = {320: 40, 640: 120, 960: 200, 1200: 300}
 
 
@@ -68,14 +70,15 @@ def plates(src):
         cap = captions.get(pid)
         if not cap or not cap.get('en') or not cap.get('zh-tw'):
             sys.exit(f'{pid}: caption missing in captions.json')
-        if cap.get('person') not in BIOS:
-            sys.exit(f'{pid}: captions.json needs a person with a biography')
+        owner = 'topic' if 'topic' in cap else 'person'
+        if cap.get(owner) not in (TOPICS if owner == 'topic' else BIOS):
+            sys.exit(f'{pid}: captions.json needs a person with a biography, or a topic')
         im = Image.open(png).convert('RGB')
         for width, suffix in ((1200, ''), (960, '-960'), (640, '-640')):
             w, h = save(im, out_dir / f'{pid}{suffix}.webp', width)
             if width == 1200:
                 size = (w, h)
-        entries.append({'id': pid, 'person': cap['person'], 'width': size[0], 'height': size[1],
+        entries.append({'id': pid, owner: cap[owner], 'width': size[0], 'height': size[1],
                         'caption': {'en': cap['en'], 'zh-tw': cap['zh-tw']}})
     missing = sorted(set(captions) - {e['id'] for e in entries})
     if missing:

@@ -79,6 +79,26 @@ const articleMeta = {
   review: z.enum(REVIEW_STATES).optional(),
 };
 
+// The few facts at the head of a biography or a topic, in the file's own language.
+const facts = z.array(z.object({ label: z.string(), value: z.string(), basis: z.string().optional() }).strict());
+
+/** What a written topic's file has in each language, beside its text. */
+const topicText = {
+  facts: facts.optional(),
+  // The same matter as each side tells it, below the chapter marked `compare` in the English file.
+  compare: z
+    .object({
+      title: z.string(),
+      lead: z.string(),
+      sides: z.array(z.object({ name: z.string(), source: z.string() }).strict()),
+      rows: z.array(z.object({ label: z.string(), cells: z.array(z.string()) }).strict()),
+    })
+    .strict()
+    .optional(),
+  // Captions that differ from the plate's own (bio-plates.json), by plate id.
+  captions: z.record(z.string(), z.string()).optional(),
+};
+
 const topics = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/topics/en' }),
   schema: z.object({
@@ -87,16 +107,18 @@ const topics = defineCollection({
     events: z.array(z.string()).default([]),
     people: z.array(z.string()).optional(),
     ...articleMeta,
+    ...topicText,
+    // In the order of the text's `##` headings, as a biography's; `plate` names an entry of bio-plates.json.
+    chapters: z
+      .array(z.object({ id: z.string(), event: z.string().optional(), plate: z.string().optional(), more: z.array(z.string()).optional(), compare: z.literal(true).optional() }).strict())
+      .optional(),
   }),
 });
 
 const topicsZhTw = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/topics/zh-tw' }),
-  schema: z.object({ title: z.string(), summary: z.string() }),
+  schema: z.object({ title: z.string(), summary: z.string(), ...topicText }),
 });
-
-// A biography's few facts beside the portrait, in its own language.
-const facts = z.array(z.object({ label: z.string(), value: z.string(), basis: z.string().optional() }).strict());
 
 const biographies = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/biographies/en' }),

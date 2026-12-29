@@ -107,6 +107,8 @@
   "topicsIntro": "把幾則相關事件串成一個較長的故事。",
   "topicEvents": "涉及的事件",
   "topicPeople": "涉及的人物",
+  "topicChapters": "專題章節",
+  "storyMap": "隨文字移動的地圖",
   "eventCount": "{n} 則事件",
   "biographiesIntro": "生涯精彩、值得細說的人物，每位一篇傳記。",
   "otherPeopleInGlossary": "其他人物請見用語表。",

@@ -13,12 +13,14 @@ async function expectNoSeriousIssues(page: Page, what: string) {
 
 for (const path of [
   '/en/', '/zh-tw/', '/en/events/great-war/', '/zh-tw/events/great-war/',
-  '/zh-tw/topics/', '/en/topics/', '/en/topics/great-war/', '/zh-tw/biographies/', '/en/biographies/', '/en/biographies/tiber-septim/',
+  '/zh-tw/topics/', '/en/topics/', '/en/topics/great-war/', '/zh-tw/topics/tribunal/', '/en/topics/tribunal/', '/zh-tw/biographies/', '/en/biographies/', '/en/biographies/tiber-septim/',
   '/zh-tw/biographies/nerevar/', '/en/biographies/dagoth-ur/',
   '/zh-tw/glossary/', '/en/glossary/', '/zh-tw/about/',
 ]) {
   test(`${path} has no serious accessibility problem`, async ({ page }) => {
     await openApp(page, path);
+    // Measured at rest: a name on a topic's map that is still fading in has only part of its contrast.
+    await page.evaluate(() => Promise.all(document.getAnimations().filter((a) => a.effect?.getComputedTiming().endTime !== Infinity).map((a) => a.finished.catch(() => {}))));
     await expectNoSeriousIssues(page, path);
   });
 }

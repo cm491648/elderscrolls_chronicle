@@ -16,8 +16,9 @@ export interface PortraitEntry {
 
 /** One entry of src/content/bio-plates.json: files public/bio-plates/<id>.webp, <id>-960.webp and <id>-640.webp. */
 export interface BioPlateEntry extends IllustrationEntry {
-  /** The biography it belongs to. */
-  person: string;
+  /** The biography it belongs to, or the topic it was drawn for. */
+  person?: string;
+  topic?: string;
 }
 
 export interface Portrait {
@@ -30,7 +31,7 @@ export interface Portrait {
 export const PORTRAIT_WIDTHS = [320, 640] as const;
 
 const portraits = new Map((portraitData as PortraitEntry[]).map((p) => [p.id, p]));
-const plates = new Map((bioPlateData as BioPlateEntry[]).map((p) => [p.person, p]));
+const plates = bioPlateData as BioPlateEntry[];
 
 export function portraitFor(id: string): Portrait | null {
   const p = portraits.get(id);
@@ -41,8 +42,17 @@ export function portraitFor(id: string): Portrait | null {
 
 /** The biography's own plate, in the page language, for the chapter marked `plate`; null for most people. */
 export function bioPlateFor(person: string, lang: Lang): Illustration | null {
-  const p = plates.get(person);
-  if (!p) return null;
+  const p = plates.find((x) => x.person === person);
+  return p ? plateView(p, lang) : null;
+}
+
+/** A plate by its own id, for a topic's chapter. */
+export function plateById(id: string, lang: Lang): Illustration | null {
+  const p = plates.find((x) => x.id === id);
+  return p ? plateView(p, lang) : null;
+}
+
+function plateView(p: BioPlateEntry, lang: Lang): Illustration {
   const plate = illustrationFor(p, lang);
   // illustrationFor builds /illustrations/<id>…; a biography plate lives in its own folder.
   const move = (href: string) => href.replace(/^\/illustrations\//, '/bio-plates/');

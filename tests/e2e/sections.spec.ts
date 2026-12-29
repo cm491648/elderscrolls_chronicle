@@ -111,6 +111,45 @@ test('a planned topic lists its events in timeline order', async ({ page }) => {
   await expect(page.locator('.event-list li a').first()).toHaveText(eventTitle('zh-tw', 'great-war'));
 });
 
+test('a written topic: its map follows the text, chapter by chapter', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await openApp(page, '/zh-tw/topics/tribunal/');
+  await expect(page.locator('.wip')).toHaveCount(0);
+  await expect(page.locator('.bio-line li')).toHaveCount(10);
+  await expect(page.locator('.chap h2')).toHaveCount(10);
+  // Every person who stood in the opening's cast has their own page; the topic only links there.
+  await expect(page.locator('.topic-top img')).toHaveCount(0);
+  const [first, second] = [page.locator('.sm').first(), page.locator('.sm').nth(1)];
+  await expect(first.locator('.sm-title')).toHaveText('晨風與紅山');
+
+  await page.locator('.bio-line a', { hasText: '心臟與誓言' }).click();
+  await page.locator('[data-step="oath-0"]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(first.locator('.sm-title')).toHaveText('紅山之戰');
+  await expect(first.locator('.sm-token')).toHaveCount(1);
+  await expect(first.locator('.sm-token img')).toHaveJSProperty('complete', true);
+  await expect(page.locator('[data-step="oath-0"]')).toHaveClass(/on/);
+  await expect(first.locator('.sm-event')).toHaveAttribute('href', /\/zh-tw\/events\/battle-of-red-mountain\/$/);
+
+  // The comparison breaks the map in two; the second goes on from there. The Clockwork City is in a frame, not at sea.
+  await expect(page.locator('.sides thead th')).toHaveCount(4);
+  await page.locator('[data-step="nation-0"]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(second.locator('.sm-title')).toHaveText('三位神，三個地方');
+  await expect(second.locator('.sm-inset')).toContainText('索薩·希爾');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
+
+test('without the script a written topic is whole, its map the continent standing still', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('/en/topics/tribunal/');
+  await expect(page.locator('.chap h2')).toHaveCount(10);
+  await expect(page.locator('.sm').first().locator('.sm-world img').first()).toBeVisible();
+  await expect(page.locator('.sm-card').first()).toBeHidden();
+  await context.close();
+});
+
 const topicIds = () => readdirSync('src/content/topics/en').map((f) => f.replace(/\.md$/, ''));
 
 test('both topics indexes are the covers alone: a row a topic, each opening it; no shelf, no view buttons, no view script', async ({ page, request }) => {

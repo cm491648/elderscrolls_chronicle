@@ -107,6 +107,8 @@
   "topicsIntro": "Longer stories that follow one theme through several events.",
   "topicEvents": "Events",
   "topicPeople": "People",
+  "topicChapters": "Chapters",
+  "storyMap": "Map that follows the text",
   "eventCount": "{n} events",
   "biographiesIntro": "People whose lives deserve the full story, each with a biography.",
   "otherPeopleInGlossary": "Everyone else is in the Glossary.",
