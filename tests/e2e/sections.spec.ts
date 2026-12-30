@@ -266,12 +266,13 @@ test('the topics and biographies indexes never scroll sideways, in either langua
   }
 });
 
-test('topics sit where their story ends: by last event, as the story lists them', async ({ page }) => {
+test('topics sit in the order they begin: by first event, as the story lists them', async ({ page }) => {
   for (const path of ['/en/topics/', '/zh-tw/topics/']) {
     await openApp(page, path);
     const order = await page.locator('.cover-list > li').evaluateAll((lis) => lis.map((li) => li.getAttribute('data-topic')));
-    // The Rise and Fall of the Tribunal starts in the Merethic Era but ends in the Fourth, long after the Second Empire.
-    expect(order.indexOf('tribunal'), path).toBeGreaterThan(order.indexOf('second-empire'));
+    // Merethic Era → 1E 143 → 1E 242 → 1E 2703 → 2E 852 → 3E 389 → 3E 433 → 4E 171, however late each one ends.
+    const chain = ['tribunal', 'first-nordic-empire', 'first-empire', 'second-empire', 'third-empire', 'imperial-simulacrum', 'oblivion-crisis', 'great-war'];
+    expect(order.filter((id) => chain.includes(id!)), path).toEqual(chain);
   }
 });
 

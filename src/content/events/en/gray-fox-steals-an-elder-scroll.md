@@ -2,6 +2,7 @@
 title: The Gray Fox Steals an Elder Scroll
 era: 3E
 year: 433
+order: 10
 mapLayer: cyrodiil
 locations: [imperial-city, anvil]
 categories: [heroes, divine]

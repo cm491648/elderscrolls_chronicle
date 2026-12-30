@@ -2,6 +2,7 @@
 title: The Eye of Magnus at the College of Winterhold
 era: 4E
 year: 201
+order: 10
 mapLayer: skyrim
 locations: [winterhold, saarthal]
 categories: [heroes, disaster]

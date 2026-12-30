@@ -2,6 +2,7 @@
 title: Umaril the Unfeathered Returns
 era: 3E
 year: 433
+order: 15
 mapLayer: cyrodiil
 locations: [anvil, priory-of-the-nine, garlas-malatar]
 categories: [heroes, religion]

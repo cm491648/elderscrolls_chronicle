@@ -2,6 +2,7 @@
 title: The Mages Guild Defeats Mannimarco
 era: 3E
 year: 433
+order: 5
 mapLayer: cyrodiil
 locations: [imperial-city, bruma, echo-cave]
 categories: [war, heroes]

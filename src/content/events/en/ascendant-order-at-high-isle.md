@@ -2,6 +2,7 @@
 title: The Ascendant Order and the High Isle Peace Talks
 era: 2E
 year: 582
+order: 70
 mapLayer: tamriel
 locations: [high-isle]
 regions: [high-rock]

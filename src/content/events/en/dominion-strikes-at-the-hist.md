@@ -2,6 +2,7 @@
 title: The Dominion Strikes at the Hist
 era: 2E
 year: 582
+order: -10
 mapLayer: black-marsh
 locations: [hatching-pools, ten-maur-wolk, loriasel]
 categories: [war, heroes]

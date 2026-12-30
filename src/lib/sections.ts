@@ -64,14 +64,15 @@ export function glossaryTopics<T extends { id: string; status: 'planned' | 'publ
 }
 
 /**
- * Topics ordered by where their last event falls on the timeline (`order`: event id → position), so a story sits
- * where it ends; topics with no event the timeline knows go last. Ties keep their given order. A sorted copy.
+ * Topics in the order they begin: by where their first event falls on the timeline (`order`: event id → position), and
+ * of two that begin with the same event the one that ends sooner first; topics with no event the timeline knows go
+ * last. Ties keep their given order. A sorted copy.
  */
-export function byLastEvent<T extends { events: string[] }>(topics: T[], order: Map<string, number>): T[] {
-  const lastAt = (t: T) =>
-    t.events.reduce((max, e) => (order.has(e) ? Math.max(max, order.get(e)!) : max), -1);
-  const at = (t: T) => (lastAt(t) < 0 ? Number.MAX_SAFE_INTEGER : lastAt(t));
-  return topics.toSorted((a, b) => at(a) - at(b));
+export function byFirstEvent<T extends { events: string[] }>(topics: T[], order: Map<string, number>): T[] {
+  const at = (t: T) => t.events.filter((e) => order.has(e)).map((e) => order.get(e)!);
+  const first = (t: T) => Math.min(Number.MAX_SAFE_INTEGER, ...at(t));
+  const last = (t: T) => Math.max(-1, ...at(t));
+  return topics.toSorted((a, b) => first(a) - first(b) || last(a) - last(b));
 }
 
 /**

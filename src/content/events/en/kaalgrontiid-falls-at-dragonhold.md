@@ -2,6 +2,7 @@
 title: Kaalgrontiid Falls at Dragonhold
 era: 2E
 year: 582
+order: 50
 mapLayer: elsweyr
 locations: [dragonhold, senchal, tideholm]
 categories: [war, religion, heroes]

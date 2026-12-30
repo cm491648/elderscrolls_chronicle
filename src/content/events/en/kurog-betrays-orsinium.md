@@ -2,6 +2,7 @@
 title: King Kurog's Betrayal in Orsinium
 era: 2E
 year: 582
+order: 20
 mapLayer: high-rock
 locations: [orsinium, wrothgar, frostbreak-fortress]
 categories: [war, religion]

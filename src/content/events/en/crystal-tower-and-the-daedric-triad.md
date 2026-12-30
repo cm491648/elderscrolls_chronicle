@@ -2,6 +2,7 @@
 title: The Crystal Tower and the Daedric Triad
 era: 2E
 year: 582
+order: 30
 mapLayer: tamriel
 locations: [crystal-tower, artaeum]
 regions: [summerset]

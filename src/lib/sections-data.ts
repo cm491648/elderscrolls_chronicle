@@ -15,7 +15,7 @@ import { createTimescale } from './timescale';
 import { eraSpan, formatSpan, originalTitle } from './format';
 import { nameTerms, termIds } from './terms';
 import {
-  bindingOf, byFirstMainEvent, byLastEvent, glossaryEntries, glossaryTopics, personEvents, personTopics, sortByTimeline,
+  bindingOf, byFirstEvent, byFirstMainEvent, glossaryEntries, glossaryTopics, personEvents, personTopics, sortByTimeline,
   termEventIndex,
 } from './sections';
 import type { EntryStatus, EventSummary, GlossaryCategory, Lang, PersonName, Source } from './types';
@@ -115,7 +115,7 @@ export interface GlossaryView {
 }
 
 export interface SectionsData {
-  /** Ordered by their last event (sections.ts byLastEvent); topics with no events last. */
+  /** Ordered by their first event (sections.ts byFirstEvent); topics with no events last. */
   topics: TopicView[];
   /** The people with a biography (everyone else is in the glossary), by their first main event (sections.ts byFirstMainEvent). */
   people: PersonView[];
@@ -154,8 +154,8 @@ async function build(lang: Lang): Promise<SectionsData> {
 
   const topicText = new Map((lang === 'en' ? topicsEn : topicsZh).map((t) => [t.id, t]));
   const enTitles = new Map(topicsEn.map((t) => [t.id, t.data.title]));
-  // Each topic sits where its story ends.
-  const ordered = byLastEvent(topicsEn.map(({ id, data }) => ({ id, data, events: data.events })), order);
+  // Each topic sits where its story begins.
+  const ordered = byFirstEvent(topicsEn.map(({ id, data }) => ({ id, data, events: data.events })), order);
   const plates = new Map((illustrationData as IllustrationEntry[]).map((e) => [e.id, e]));
   const glossaryIds = new Set(gloss.map((g) => g.id));
   /** Where a term leads from a biography or a topic; nowhere from the biography of the same person. */

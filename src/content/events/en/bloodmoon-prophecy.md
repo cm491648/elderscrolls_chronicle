@@ -2,6 +2,7 @@
 title: The Bloodmoon Prophecy Fulfilled
 era: 3E
 year: 427
+order: 20
 mapLayer: morrowind
 locations: [solstheim, mortrag-glacier]
 categories: [divine, heroes]

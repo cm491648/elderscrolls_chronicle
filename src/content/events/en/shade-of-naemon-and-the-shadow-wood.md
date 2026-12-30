@@ -2,6 +2,7 @@
 title: The Shade of Naemon and the Shadow Wood
 era: 2E
 year: 582
+order: -30
 mapLayer: valenwood
 locations: [elden-root, marbruk, hectahame]
 categories: [war, religion]

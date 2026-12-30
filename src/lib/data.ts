@@ -7,7 +7,7 @@ import { illustrationFor, type IllustrationEntry } from './illustrations';
 import illustrationData from '../content/illustrations.json';
 import { plainText, renderTerms, splitNotes, termIds, type TermHref } from './terms';
 import { primaryTermHref } from './term-links';
-import { byLastEvent, eventTopics } from './sections';
+import { byFirstEvent, eventTopics } from './sections';
 import type { EventMeta, EventStory, EventSummary, Lang, Location, Person, PersonName, TermInfo, TopicLink } from './types';
 
 export interface ChronicleData {
@@ -121,8 +121,8 @@ async function build(lang: Lang): Promise<ChronicleData> {
   const topicTitles = new Map((lang === 'en' ? topicsEn : topicsZh).map((t) => [t.id, t.data.title]));
   const timeline = createTimescale(metas).ordered;
   const timelineAt = new Map(timeline.map((id, i) => [id, i]));
-  // Ordered by each topic's last event on the timeline, as the topics index is; topics with no events last.
-  const topicList = byLastEvent(topicsEn.map(({ id, data }) => ({ id, events: data.events })), timelineAt);
+  // Ordered by each topic's first event on the timeline, as the topics index is; topics with no events last.
+  const topicList = byFirstEvent(topicsEn.map(({ id, data }) => ({ id, events: data.events })), timelineAt);
 
   const texts = new Map((lang === 'en' ? en : zhTw).map((e) => [e.id, e]));
   // English is the source language: translated pages carry its title as a subtitle, read from the English file.

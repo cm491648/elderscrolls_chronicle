@@ -2,6 +2,7 @@
 title: The Veiled Heritance Strikes on Auridon
 era: 2E
 year: 582
+order: -40
 mapLayer: summerset
 locations: [vulkhel-guard, auridon, firsthold]
 categories: [war, divine]

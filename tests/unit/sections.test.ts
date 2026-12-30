@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import {
-  BINDINGS, bindingOf, byFirstMainEvent, byLastEvent, eventTopics, glossaryEntries, glossaryTopics, personEvents,
+  BINDINGS, bindingOf, byFirstEvent, byFirstMainEvent, eventTopics, glossaryEntries, glossaryTopics, personEvents,
   personTopics, sortByName, sortByTimeline, termEventIndex,
 } from '../../src/lib/sections';
 
@@ -55,41 +55,42 @@ describe('topics', () => {
   });
 });
 
-describe('byLastEvent', () => {
+describe('byFirstEvent', () => {
   const order = new Map([['e1', 0], ['e2', 1], ['e3', 2], ['e4', 3]]);
-  test('orders topics by where their last event falls on the timeline; topics with no events go last', () => {
+  test('orders topics by where their first event falls on the timeline; topics with no events go last', () => {
     const topics = [
       { id: 'empty', events: [] },
-      { id: 'long', events: ['e1', 'e4'] }, // starts first but ends last
-      { id: 'short', events: ['e2'] },
-      { id: 'unsorted', events: ['e3', 'e1'] }, // its ids need not be in timeline order
+      { id: 'short', events: ['e3'] },
+      { id: 'unsorted', events: ['e4', 'e2'] }, // its ids need not be in timeline order
+      { id: 'long', events: ['e1', 'e4'] }, // ends last but starts first
     ];
-    expect(byLastEvent(topics, order).map((t) => t.id)).toEqual(['short', 'unsorted', 'long', 'empty']);
+    expect(byFirstEvent(topics, order).map((t) => t.id)).toEqual(['long', 'unsorted', 'short', 'empty']);
     expect(topics[0].id).toBe('empty'); // the input is left alone
   });
-  test('ties keep their given order; events the timeline does not know are ignored', () => {
+  test('two that begin together: the one that ends sooner first, then their given order; unknown events are ignored', () => {
     const topics = [
-      { id: 'b', events: ['e2'] },
-      { id: 'a', events: ['e1', 'e2'] },
       { id: 'ghost', events: ['nowhere'] },
+      { id: 'longer', events: ['e1', 'e3'] },
+      { id: 'b', events: ['e1', 'e2'] },
+      { id: 'a', events: ['e2', 'e1'] },
       { id: 'c', events: ['e1', 'nowhere'] },
     ];
-    expect(byLastEvent(topics, order).map((t) => t.id)).toEqual(['c', 'b', 'a', 'ghost']);
+    expect(byFirstEvent(topics, order).map((t) => t.id)).toEqual(['c', 'b', 'a', 'longer', 'ghost']);
   });
 });
 
 describe('eventTopics in the topics index order', () => {
-  test('an event in several topics lists them by where their last event falls, whatever order they were given in', () => {
+  test('an event in several topics lists them by where their first event falls, whatever order they were given in', () => {
     const order = new Map([['e1', 0], ['e2', 1], ['e3', 2]]);
-    const ordered = byLastEvent(
+    const ordered = byFirstEvent(
       [
-        { id: 'late', events: ['e1', 'e3'] },
-        { id: 'early', events: ['e1', 'e2'] },
-        { id: 'other', events: ['e3'] },
+        { id: 'late', events: ['e2', 'e3'] },
+        { id: 'early', events: ['e1', 'e3'] },
+        { id: 'other', events: ['e2'] },
       ],
       order,
     );
-    expect(eventTopics(ordered, 'e1').map((t) => t.id)).toEqual(['early', 'late']);
+    expect(eventTopics(ordered, 'e3').map((t) => t.id)).toEqual(['early', 'late']);
   });
 });
 
@@ -180,6 +181,19 @@ test('no glossary or person id clashes with an id the section pages use', () => 
   const ids = [...read('src/content/glossary.json'), ...people];
   expect(people.length).toBeGreaterThan(100);
   expect(ids.filter((id) => reserved.includes(id) || id.startsWith('cat-'))).toEqual([]);
+});
+
+test('events of the same year (or of an era without years) say which comes first', () => {
+  // Without it the timeline falls back to their ids, which is alphabetical and not chronological.
+  const dir = 'src/content/events/en';
+  const seen = new Map<string, string[]>();
+  for (const f of readdirSync(dir)) {
+    const head = readFileSync(`${dir}/${f}`, 'utf-8').split(/\r?\n---/)[0];
+    const field = (k: string) => head.match(new RegExp(`^${k}: *(\\S+)`, 'm'))?.[1] ?? '';
+    const key = `${field('era')} ${field('year')} order ${Number(field('order') || 0)}`;
+    seen.set(key, [...(seen.get(key) ?? []), f]);
+  }
+  expect([...seen].filter(([, files]) => files.length > 1)).toEqual([]);
 });
 
 describe('byFirstMainEvent', () => {

@@ -2,6 +2,7 @@
 title: The Waking Flame and the Battle of Fort Redmane
 era: 2E
 year: 582
+order: 60
 mapLayer: tamriel
 locations: [gideon, fort-redmane]
 categories: [divine, war, heroes]

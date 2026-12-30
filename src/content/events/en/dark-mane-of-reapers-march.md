@@ -2,6 +2,7 @@
 title: Javad Tharn and the Dark Mane
 era: 2E
 year: 582
+order: -20
 mapLayer: tamriel
 locations: [arenthia, moonmont, dune]
 categories: [war, religion, heroes]

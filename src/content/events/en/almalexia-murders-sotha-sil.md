@@ -2,6 +2,7 @@
 title: Almalexia Murders Sotha Sil
 era: 3E
 year: 427
+order: 10
 mapLayer: morrowind
 locations: [mournhold]
 categories: [divine, heroes]

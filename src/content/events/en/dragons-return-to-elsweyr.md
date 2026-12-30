@@ -2,6 +2,7 @@
 title: The Dragons Return to Elsweyr
 era: 2E
 year: 582
+order: 40
 mapLayer: elsweyr
 locations: [rimmen, halls-of-colossus, moon-gate-of-anequina]
 categories: [war, heroes]
