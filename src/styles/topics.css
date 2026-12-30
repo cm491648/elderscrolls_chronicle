@@ -1,5 +1,5 @@
-/* The topics' text cover (TopicCover.astro): leather in the topic's binding (sections.ts bindingOf), a double gilt
-   frame, the eras, the title, a rule and the years. Sized by its row in the covers list (cover-list.css); everything
+/* The topics' book covers (TopicCover.astro): leather in the topic's binding (sections.ts bindingOf) round the picture
+   drawn for the topic, or, without one, a double gilt frame with the eras, the title, a rule and the years. Sized by its row in the covers list (cover-list.css); everything
    inside scales with it. Tokens from tokens.css. */
 .cover {
   container-type: inline-size;
@@ -11,7 +11,12 @@
   border-radius: 2px 4px 4px 2px;
   box-shadow: inset 5px 0 0 rgb(0 0 0 / 0.22), inset 6px 0 0 rgb(255 255 255 / 0.06), var(--shadow);
 }
-.cover-image { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* As the people's portraits (portrait.css), on a book: a gilt line in the leather, the picture inside. */
+.cover-plate { position: relative; height: 100%; padding: 11cqi 10cqi 11cqi 13cqi; }
+.cover-plate::before { content: ''; position: absolute; inset: 5cqi 4.5cqi 5cqi 7.5cqi; border: 1px solid var(--gilt-on-leather); pointer-events: none; }
+.cover-plate img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--paper); border: 1px solid var(--gilt-on-leather); box-shadow: 0 0 0 2px rgb(0 0 0 / 0.25); }
+/* At the head of a topic, as wide as a biography's portrait. */
+.cover-large { width: clamp(13.125rem, 25vw, 18.75rem); }
 .cover-frame {
   position: relative;
   display: flex;

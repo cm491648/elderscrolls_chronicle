@@ -52,5 +52,14 @@
   "scroll-in-the-oculory": { "entries": ["oculory", "elder-scroll", "last-dragonborn"], "looks": {"oculory": "tes5", "elder-scroll": "tes5", "last-dragonborn": "tes5"} },
   "delegations-on-the-steps": { "entries": ["high-hrothgar", "general-tullius", "ulfric-stormcloak", "elisif", "greybeards", "imperial-legion", "stormcloaks"], "looks": {"high-hrothgar": "tes5", "general-tullius": "tes5", "ulfric-stormcloak": "tes5", "elisif": "tes5", "greybeards": "tes5", "imperial-legion": "tes5", "stormcloaks": "tes5"} },
   "reading-the-scroll": { "entries": ["elder-scroll", "last-dragonborn", "throat-of-the-world", "ancient-nord-heroes"], "looks": {"elder-scroll": "tes5", "last-dragonborn": "tes5", "throat-of-the-world": "tes5", "ancient-nord-heroes": "tes5"} },
-  "forelhost-siege": { "entries": ["dragon-cult", "nordic-ruins", "nords"], "looks": {"dragon-cult": "lore", "nordic-ruins": "tes5", "nords": "tes5"} }
+  "forelhost-siege": { "entries": ["dragon-cult", "nordic-ruins", "nords"], "looks": {"dragon-cult": "lore", "nordic-ruins": "tes5", "nords": "tes5"} },
+  "ayrenn-returns": { "entries": ["ayrenn", "altmer", "summerset-architecture", "elven-ships"], "looks": {"altmer": "tes5"} },
+  "elden-accord": { "entries": ["ayrenn", "valenwood-forest", "bosmer", "khajiit"], "looks": {"bosmer": "eso", "khajiit": "eso"} },
+  "night-of-green-fire": { "entries": ["imperial-legion", "redguards"], "looks": {"imperial-legion": "tes5", "redguards": "tes5"} },
+  "talos-shrine-arrest": { "entries": ["thalmor", "shrine-of-talos", "nords"], "looks": {"thalmor": "tes5", "shrine-of-talos": "tes5", "nords": "tes5"} },
+  "spirit-sword": { "entries": ["sword-singers"], "looks": {"sword-singers": "eso"} },
+  "rourken-march": { "entries": ["dwemer", "dwarven-armor", "dwarven-horse"], "looks": {"dwemer": "tes3", "dwarven-armor": "tes3", "dwarven-horse": "tes5"} },
+  "bangkorai-stand": { "entries": ["sword-singers"], "looks": {"sword-singers": "eso"} },
+  "dragonstar-wall": { "entries": ["nords", "redguards"], "looks": {"nords": "tes5", "redguards": "tes5"} },
+  "hegathe-relief": { "entries": ["redguards"], "looks": {"redguards": "tes5"} }
 }

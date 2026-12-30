@@ -1,0 +1,5 @@
+SCENE: The Amulet of Kings hangs by its thin gold chain from the top of the picture, seen large and straight from the front, the great faceted red gem in the middle of the picture. Background, far behind it and very pale: the White-Gold Tower and the round walls of the Imperial City.
+REFS: amulet-of-kings-tes4-1.jpg, white-gold-tower-tes4-1.jpg
+AVOID:
+- Exactly one amulet with one large red gem. No hand, no neck, no people.
+- The gem does not shine or throw rays.

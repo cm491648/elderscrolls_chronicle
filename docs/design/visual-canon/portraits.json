@@ -257,5 +257,7 @@
     "looks": {
       "miraak": "tes5"
     }
-  }
+  },
+  "ayrenn": { "entries": ["ayrenn"], "looks": {"ayrenn": "eso"} },
+  "cyrus": { "entries": ["cyrus"], "looks": {"cyrus": "lore"} }
 }

@@ -1,0 +1,5 @@
+SCENE: One curved Yokudan sword stands upright, its point sunk into the crest of a sand dune, a long strip of plain blue-grey cloth tied to its grip and moving in the wind. Background: a pale desert coast with three small, plain sailing ships far out on the sea.
+REFS: sword-singers-eso-1.jpg, sword-singers-eso-2.jpg, redguards-eso-1.jpg
+AVOID:
+- Exactly one sword. No people, no skulls, no writing on the blade, no glow.
+- No palm trees, no camels, no onion domes.

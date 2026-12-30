@@ -50,6 +50,26 @@
     }
   },
   {
+    "id": "ayrenn-returns",
+    "topic": "aldmeri-dominion",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Ayrenn comes ashore at Firsthold, where her brother Naemon and the court are waiting on the quay. An imagined scene after the sources.",
+      "zh-tw": "艾瑞恩在第一要塞下船，弟弟納埃蒙與宮廷眾人在碼頭上等她。依史料想像的情景。"
+    }
+  },
+  {
+    "id": "bangkorai-stand",
+    "topic": "redguards-and-hammerfell",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Her five companions fallen, Makela Leki alone holds Bangkorai Pass against the army of King Joile. An imagined scene, based on legend.",
+      "zh-tw": "五名同伴都倒下以後，瑪凱拉·蕾姬獨自在邦科萊山口擋住喬伊爾國王的大軍。依傳說想像的情景。"
+    }
+  },
+  {
     "id": "barenziah-audience",
     "topic": "imperial-simulacrum",
     "width": 1200,
@@ -180,6 +200,26 @@
     }
   },
   {
+    "id": "dragonstar-wall",
+    "topic": "redguards-and-hammerfell",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "A wall cuts Dragonstar in two: the west belongs to Hammerfell, the east to Skyrim. An imagined scene, based on the sources.",
+      "zh-tw": "龍星城被一道牆分成兩半，西邊屬於落錘，東邊屬於天際。依史料想像的情景。"
+    }
+  },
+  {
+    "id": "elden-accord",
+    "topic": "aldmeri-dominion",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Queen Ayrenn, the king of Valenwood and the Khajiit lord who spoke for Elsweyr sign the accord at Elden Root. An imagined scene after the sources.",
+      "zh-tw": "女王艾瑞恩、威木國王與代表艾斯維爾的貓人領主，在艾爾登之根簽訂協定。依史料想像的情景。"
+    }
+  },
+  {
     "id": "falmer-refuge",
     "topic": "nord-origins",
     "width": 1200,
@@ -237,6 +277,16 @@
     "caption": {
       "en": "A Temple funeral procession carries the bones of ancestors to the Ghostfence. Pale curtains of light hang between its pillars, with Red Mountain behind.",
       "zh-tw": "神殿的送葬行列把祖先的遺骨送往鬼牆。石柱之間垂著灰白的光幕，後面是紅山。"
+    }
+  },
+  {
+    "id": "hegathe-relief",
+    "topic": "redguards-and-hammerfell",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "A Forebear army from Sentinel breaks the siege of Hegathe, and the Crown defenders come out to meet it. An imagined scene, based on the sources.",
+      "zh-tw": "哨兵城的先祖派軍隊替赫加瑟解圍，皇冠派的守軍出城相迎。依史料想像的情景。"
     }
   },
   {
@@ -340,6 +390,16 @@
     }
   },
   {
+    "id": "night-of-green-fire",
+    "topic": "aldmeri-dominion",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "When the Imperial soldiers reached the refugee quarter of Sentinel, only smoking ruins were left. An imagined scene after Fasendil's account.",
+      "zh-tw": "帝國士兵趕到哨兵城的難民區時，那裡只剩一片冒煙的廢墟。依法森迪爾的證詞想像的情景。"
+    }
+  },
+  {
     "id": "nightingale-staff",
     "topic": "imperial-simulacrum",
     "width": 1200,
@@ -387,6 +447,16 @@
     "caption": {
       "en": "South of the capital Nord legionaries hold their shields locked together while elven soldiers in golden armor charge at them.",
       "zh-tw": "帝都南方，諾德軍團的士兵以盾牌緊緊相接，擋住迎面衝來的金甲精靈。"
+    }
+  },
+  {
+    "id": "rourken-march",
+    "topic": "redguards-and-hammerfell",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The Rourken clan follows its chieftain's thrown hammer west through the forests of Cyrodiil, with machine horses drawing the laden carts. An imagined scene, based on legend.",
+      "zh-tw": "魯爾肯氏族追隨族長擲出的戰鎚，穿過賽洛迪爾的森林往西走，機械馬拉著滿載的車。依傳說想像的情景。"
     }
   },
   {
@@ -447,6 +517,26 @@
     "caption": {
       "en": "After the Battle of the Moesring the Nord chieftains bury the enemy's Snow Prince with honor, his armor and spear set before the tomb.",
       "zh-tw": "莫瑟林山脈之戰結束後，諾德酋長們以厚禮安葬敵方的雪王子，把他的盔甲與長矛供在墓前。"
+    }
+  },
+  {
+    "id": "spirit-sword",
+    "topic": "redguards-and-hammerfell",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Before a training hall on Yokuda, a sword saint calls up a spirit sword in front of the pupils. An imagined scene, based on the sources.",
+      "zh-tw": "尤庫達的一所練武堂前，一位劍聖在弟子面前喚出靈魂之劍。依史料想像的情景。"
+    }
+  },
+  {
+    "id": "talos-shrine-arrest",
+    "topic": "aldmeri-dominion",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "In the mountains of Skyrim a Thalmor Justiciar comes to arrest three Nords at a statue of Talos. They take up arms and refuse to go. An imagined scene.",
+      "zh-tw": "天際的深山裡，梭默執法官來到塔洛斯神像前抓人，三名諾德信徒拿起武器，不肯就範。想像的情景。"
     }
   },
   {

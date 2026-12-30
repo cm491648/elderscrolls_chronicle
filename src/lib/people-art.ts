@@ -1,12 +1,17 @@
-// Pictures of the people with a biography (decisions/portraits-1, portraits-samples): a half-length portrait for the
-// biographies index frame and the head of the biography, and, for a few biographies only, one plate of a scene the
-// events never drew. Written by scripts/import-people-art.py.
+// Pictures drawn for the sections, not for an event: a half-length portrait of each person with a biography
+// (decisions/portraits-1, portraits-samples), for the biographies index and the head of the biography; the picture on
+// each topic's book cover, in the same two places; and plates of scenes the events never drew.
+// Written by scripts/import-people-art.py.
 import portraitData from '../content/portraits.json';
+import coverData from '../content/topic-covers.json';
 import bioPlateData from '../content/bio-plates.json';
 import { illustrationFor, type Illustration, type IllustrationEntry } from './illustrations';
 import type { Lang } from './types';
 
-/** One entry of src/content/portraits.json: files public/portraits/<id>-320.webp and <id>-640.webp. */
+/**
+ * One entry of src/content/portraits.json or topic-covers.json: files <id>-320.webp and <id>-640.webp in
+ * public/portraits or public/topic-covers.
+ */
 export interface PortraitEntry {
   id: string;
   /** Pixel size of the larger file (the smaller has the same aspect ratio). */
@@ -31,12 +36,17 @@ export interface Portrait {
 export const PORTRAIT_WIDTHS = [320, 640] as const;
 
 const portraits = new Map((portraitData as PortraitEntry[]).map((p) => [p.id, p]));
+const covers = new Map((coverData as PortraitEntry[]).map((p) => [p.id, p]));
 const plates = bioPlateData as BioPlateEntry[];
 
-export function portraitFor(id: string): Portrait | null {
-  const p = portraits.get(id);
+export const portraitFor = (id: string): Portrait | null => upright(portraits.get(id), 'portraits');
+
+/** The picture on a topic's book cover; null while it has none (the cover then carries its title). */
+export const coverFor = (topic: string): Portrait | null => upright(covers.get(topic), 'topic-covers');
+
+function upright(p: PortraitEntry | undefined, folder: string): Portrait | null {
   if (!p) return null;
-  const srcset = PORTRAIT_WIDTHS.map((width) => ({ href: `/portraits/${id}-${width}.webp`, width }));
+  const srcset = PORTRAIT_WIDTHS.map((width) => ({ href: `/${folder}/${p.id}-${width}.webp`, width }));
   return { src: srcset[0].href, srcset, width: p.width, height: p.height };
 }
 

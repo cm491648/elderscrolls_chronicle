@@ -103,10 +103,13 @@ test('the biographies index: a row a person, in the order they take the stage, e
   await expect(page).toHaveURL(/\/zh-tw\/biographies\/tiber-septim\/$/);
 });
 
+// Every topic is written at the moment; the page of a planned one is tested again as soon as there is one.
+const planned = readdirSync('src/content/topics/en').find((f) => /^status: planned$/m.test(readFileSync(`src/content/topics/en/${f}`, 'utf-8')))?.replace(/\.md$/, '');
 test('a planned topic lists its events in timeline order', async ({ page }) => {
-  await openApp(page, '/zh-tw/topics/aldmeri-dominion/');
+  test.skip(!planned, 'no topic is planned');
+  await openApp(page, `/zh-tw/topics/${planned}/`);
   await expect(page.locator('.wip')).toContainText('施工中');
-  const listed = readFileSync('src/content/topics/en/aldmeri-dominion.md', 'utf-8').match(/^events: \[(.*)\]$/m)![1].split(', ');
+  const listed = readFileSync(`src/content/topics/en/${planned}.md`, 'utf-8').match(/^events: \[(.*)\]$/m)![1].split(', ');
   await expect(page.locator('.event-list li')).toHaveCount(listed.length);
   await expect(page.locator('.event-list li a').first()).toHaveText(eventTitle('zh-tw', listed[0]));
 });
@@ -118,8 +121,9 @@ test('a written topic: its map follows the text, chapter by chapter', async ({ p
   await expect(page.locator('.wip')).toHaveCount(0);
   await expect(page.locator('.bio-line li')).toHaveCount(10);
   await expect(page.locator('.chap h2')).toHaveCount(10);
-  // Every person who stood in the opening's cast has their own page; the topic only links there.
-  await expect(page.locator('.topic-top img')).toHaveCount(0);
+  // Its book cover alone: the people have their own pages; the topic only links there.
+  await expect(page.locator('.bio-top img')).toHaveCount(1);
+  await expect(page.locator('.bio-top .cover img')).toHaveJSProperty('complete', true);
   const [first, second] = [page.locator('.sm').first(), page.locator('.sm').nth(1)];
   await expect(first.locator('.sm-title')).toHaveText('晨風與紅山');
 
@@ -206,6 +210,7 @@ test('both topics indexes are the covers alone: a row a topic, each opening it; 
     await openApp(page, `/${lang}/topics/`);
     const rows = page.locator('.cover-list > li');
     await expect(rows).toHaveCount(topicIds().length);
+    await expect(page.locator('.cover-row .cover img')).toHaveCount(topicIds().length);
     const listed = await rows.evaluateAll((lis) => lis.map((li) => li.getAttribute('data-topic')!));
     expect([...listed].sort(), lang).toEqual(topicIds().sort());
     for (const id of listed) {

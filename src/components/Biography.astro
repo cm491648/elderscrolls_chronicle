@@ -1,12 +1,12 @@
 ---
 // A written biography (docs/superpowers/specs/2026-12-28-biography-chapters-design.md, decisions/bio-layout-1 to 3):
-// the person's name, facts and portrait, a line of chapter links, an opening, then the chapters. Styles in biography.css.
-// With steps in src/story-maps/lives/<person>.ts a map beside the text follows the person instead of the chapters' own layout.
+// the person's name, facts and portrait, a line of chapter links, then an opening and the chapters with a map beside them
+// that follows the person (src/story-maps/lives/<person>.ts). Styles in biography.css and story.css.
 import PersonPortrait from './PersonPortrait.astro';
 import Story from './Story.astro';
 import StoryData from './StoryData.astro';
 import { portraitFor } from '../lib/people-art';
-import { eventUrl, glossaryUrl, topicUrl, withBase } from '../lib/paths';
+import { eventUrl, glossaryUrl, topicUrl } from '../lib/paths';
 import type { BiographyView, PersonView } from '../lib/sections-data';
 import type { Lang } from '../lib/types';
 import { t } from '../i18n';
@@ -39,61 +39,7 @@ const { lang, person: p, bio } = Astro.props;
       {bio.chapters.map((c) => <li><a href={`#${c.id}`}><span>{c.when}</span>{c.title}</a></li>)}
     </ol>
   </nav>
-  {bio.map ? <Story lang={lang} chapters={bio.chapters} opening={bio.opening} map={bio.map} /> : <Fragment>
-  <div class="bio-in bio-opening" set:html={bio.opening} />
-  {bio.chapters.map((c) => {
-    const notes = c.notesHtml && (
-      <aside class="ch-notes" aria-label={`${t(lang, 'notes')}: ${c.title}`}>
-        <h3>{t(lang, 'notes')}</h3>
-        <Fragment set:html={c.notesHtml} />
-      </aside>
-    );
-    const links = (c.event || c.more.length > 0) && (
-      <div class="ch-links">
-        {c.event && <p class="ch-event"><a href={eventUrl(lang, c.event.id)}>{t(lang, 'seeEvent', { title: c.event.title })}</a></p>}
-        {c.more.length > 0 && (
-          <p class="ch-more"><span>{t(lang, 'lifeEvents')}</span>{c.more.map((e) => <a href={eventUrl(lang, e.id)}>{e.title}</a>)}</p>
-        )}
-      </div>
-    );
-    return (
-      <section class:list={['ch', `ch-${c.look}`, { 'ch-plain': !c.plate }]} id={c.id}>
-        <div class="bio-in">
-          <div class="ch-text">
-            <p class="ch-when">{c.when}</p>
-            <h2>{c.title}</h2>
-            <div class="ch-body" set:html={c.html} />
-            {!c.plate && links}
-            {c.notesAt === 'text' && notes}
-          </div>
-          {c.plate && (
-            <div class="ch-side">
-              <div class="ch-plate">
-                {/* As the story plates: the caption names the figure, so the picture itself is alt="". */}
-                <figure>
-                  <img
-                    src={withBase(c.plate.src)}
-                    srcset={c.plate.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
-                    sizes="(max-width: 53.75em) calc(100vw - 32px), min(44vw, 40rem)"
-                    width={c.plate.width}
-                    height={c.plate.height}
-                    loading="lazy"
-                    decoding="async"
-                    alt=""
-                  />
-                  <figcaption>{c.plate.caption}</figcaption>
-                </figure>
-                {links}
-              </div>
-              {c.notesAt === 'plate' && notes}
-            </div>
-          )}
-          {c.notesAt === 'below' && notes}
-        </div>
-      </section>
-    );
-  })}
-  </Fragment>}
+  <Story lang={lang} chapters={bio.chapters} opening={bio.opening} map={bio.map} />
   <footer class="bio-in bio-end">
     <details class="bio-sources">
       <summary>{t(lang, 'sourcesCount', { n: bio.sources.length })}</summary>
@@ -120,4 +66,4 @@ const { lang, person: p, bio } = Astro.props;
     </div>
   </footer>
 </article>
-{bio.map && <StoryData map={bio.map} />}
+<StoryData map={bio.map} />

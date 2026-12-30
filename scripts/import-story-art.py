@@ -25,7 +25,7 @@ FACES = {
     'wulfharth': (.45, .07, .42), 'ysgramor': (.53, .13, .40), 'dumac': (.385, -.05, .55), 'alduin': (.45, -.01, .74),
     'mannimarco': (.5, .09, .45), 'tiber-septim': (.41, -.06, .5), 'uriel-septim-vii': (.43, .01, .56), 'jagar-tharn': (.49, .083, .5),
     'mankar-camoran': (.44, .02, .48), 'martin-septim': (.55, .035, .46), 'mehrunes-dagon': (.52, .118, .46), 'titus-mede-ii': (.40, .09, .42),
-    'ulfric-stormcloak': (.485, .07, .42), 'last-dragonborn': (.485, .115, .43),
+    'ulfric-stormcloak': (.485, .07, .42), 'last-dragonborn': (.485, .115, .43), 'ayrenn': (.425, .015, .46), 'cyrus': (.49, .035, .42),
 }
 
 

@@ -3,7 +3,7 @@
 import { getCollection } from 'astro:content';
 import { marked } from 'marked';
 import { loadChronicle, renderChapter } from './data';
-import { chapterLooks, markSteps, notesPlace, splitChapters, type ChapterLook, type ChapterMeta, type NotesPlace } from './chapters';
+import { markSteps, splitChapters, type ChapterMeta } from './chapters';
 import { illustrationFor, type Illustration, type IllustrationEntry } from './illustrations';
 import { bioPlateFor, plateById } from './people-art';
 import { biographyUrl, eventUrl, glossaryUrl } from './paths';
@@ -13,7 +13,7 @@ import { t } from '../i18n';
 import illustrationData from '../content/illustrations.json';
 import { createTimescale } from './timescale';
 import { eraSpan, formatSpan, originalTitle } from './format';
-import { nameTerms, plainText, termIds } from './terms';
+import { nameTerms, termIds } from './terms';
 import {
   bindingOf, byFirstMainEvent, byLastEvent, glossaryEntries, glossaryTopics, personEvents, personTopics, sortByTimeline,
   termEventIndex,
@@ -47,6 +47,7 @@ export interface Comparison {
   rows: { label: string; cells: string[] }[];
 }
 
+/** A chapter of a topic or of a biography. */
 export interface TopicChapter {
   id: string;
   title: string;
@@ -77,26 +78,11 @@ export interface SectionTopicLink {
   status: EntryStatus;
 }
 
-export interface ChapterView {
-  id: string;
-  title: string;
-  when: string;
-  html: string;
-  notesHtml: string | null;
-  look: ChapterLook;
-  plate: Illustration | null;
-  notesAt: NotesPlace;
-  /** The event it tells of, and others of the same time. */
-  event: EventSummary | null;
-  more: EventSummary[];
-}
-
 export interface BiographyView {
   facts: { label: string; value: string; basis?: string }[];
   opening: string;
-  chapters: ChapterView[];
-  /** The map that follows them; null where the chapters stand alone. */
-  map: ClientStory | null;
+  chapters: TopicChapter[];
+  map: ClientStory;
   /** The person's events that no chapter links to. */
   otherEvents: EventSummary[];
   sources: Source[];
@@ -196,8 +182,8 @@ async function build(lang: Lang): Promise<SectionsData> {
       sketch: t(lang, 'storySketch'),
     });
   /** A chapter's paragraphs, those with a step on the map carrying its key. */
-  const stepped = (html: string, story: StoryMap | null, chapter: string) =>
-    story ? markSteps(html, (n) => (story[chapter]?.[n] ? stepKey(chapter, n) : null)) : html;
+  const stepped = (html: string, story: StoryMap, chapter: string) =>
+    markSteps(html, (n) => (story[chapter]?.[n] ? stepKey(chapter, n) : null));
 
   /** A written topic: chapters beside its map (docs/superpowers/specs/2026-12-29-topic-story-map-design.md). */
   const articleOf = (id: string, evs: EventSummary[]): TopicArticle => {
@@ -289,22 +275,20 @@ async function build(lang: Lang): Promise<SectionsData> {
     const event = eventOf(`biography ${id}`);
     const href = termHref(id);
     const story = lifeMapOf(id);
+    if (!story) throw new Error(`biography ${id}: no map in src/story-maps/lives/${id}.ts`);
     const pictures = list.map((c) => (c.plate ? bioPlateFor(id, lang) : eventPlate(c.event)));
-    const looks = chapterLooks(pictures.map((p) => p !== null));
     const linked = new Set(list.flatMap((c) => [c.event, ...(c.more ?? [])]));
     return {
       facts: text.data.facts ?? [],
       opening: stepped(renderChapter(opening, lang, chronicle.terms, href), story, 'opening'),
-      map: story && mapOf(story, event),
+      map: mapOf(story, event),
       chapters: chapters.map(({ title, when, body, notes }, i) => ({
         id: list[i].id,
         title,
         when,
         html: stepped(renderChapter(body, lang, chronicle.terms, href), story, list[i].id),
         notesHtml: notesOf(notes),
-        look: looks[i],
         plate: pictures[i],
-        notesAt: notesPlace(pictures[i] !== null, plainText(body, lang, chronicle.terms), plainText(notes ?? '', lang, chronicle.terms)),
         event: list[i].event ? event(list[i].event!) : null,
         more: (list[i].more ?? []).map(event),
       })),

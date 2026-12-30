@@ -42,39 +42,3 @@ export function markSteps(html: string, key: (paragraph: number) => string | nul
     return step ? `<p data-step="${step}">` : '<p>';
   });
 }
-
-/** How long a text reads: Chinese characters, a word of a spaced script counting as 1.6 of them. */
-export function readingLength(text: string): number {
-  const han = text.match(/\p{Script=Han}/gu)?.length ?? 0;
-  const words = text.match(/[\p{Script=Latin}\d’']+/gu)?.length ?? 0;
-  return han + words * 1.6;
-}
-
-/** Where a chapter's notes stand: under its text, under its picture, or below both across the page. */
-export type NotesPlace = 'text' | 'plate' | 'below';
-
-/**
- * The place that leaves the least empty: beside a long text the room is under the picture. Long notes would make either
- * column much the taller, so they go below, as do those of a chapter with no picture.
- */
-export function notesPlace(pictured: boolean, body: string, notes: string): NotesPlace {
-  if (!pictured || readingLength(notes) > 200) return 'below';
-  return readingLength(body) > 300 ? 'plate' : 'text';
-}
-
-/** `text-left` and `text-right` have a picture; `leather` and `paper` do not. */
-export type ChapterLook = 'text-left' | 'text-right' | 'leather' | 'paper';
-
-/**
- * How each chapter is set. Pictures change sides from one chapter to the next, starting again on the right after a
- * chapter without one. Those lie on leather across the page, or on the paper if the chapter before is on leather.
- */
-export function chapterLooks(pictured: boolean[]): ChapterLook[] {
-  const looks: ChapterLook[] = [];
-  for (const picture of pictured) {
-    const before = looks.at(-1);
-    if (picture) looks.push(before === 'text-left' ? 'text-right' : 'text-left');
-    else looks.push(before === 'leather' ? 'paper' : 'leather');
-  }
-  return looks;
-}

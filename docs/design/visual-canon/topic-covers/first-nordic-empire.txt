@@ -1,0 +1,4 @@
+SCENE: The front of the Palace of the Kings at Windhelm, seen from the foot of its broad snow-covered stone stairway: the tiered hall rises straight up, its steep layered shingle roofs one above the other with carved dragon-head finials. Background: pale jagged snowy mountains.
+REFS: windhelm-eso-1.jpg, windhelm-tes5-1.jpg
+AVOID:
+- No banners, no emblems, no people, no lamps lit with bright colour.

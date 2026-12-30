@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
-import { chapterLooks, notesPlace, readingLength, splitChapters, type ChapterMeta } from '../../src/lib/chapters';
+import { splitChapters, type ChapterMeta } from '../../src/lib/chapters';
 import plateData from '../../src/content/bio-plates.json';
 
 describe('splitChapters', () => {
@@ -20,28 +20,6 @@ describe('splitChapters', () => {
   test('a heading without a date is an error', () => {
     expect(() => splitChapters('a\n\n## No date\n\nb')).toThrow(/No date/);
     expect(() => splitChapters('a\n\n## A | b | c\n\nb')).toThrow(/Title \| when/);
-  });
-});
-
-test('readingLength counts Chinese characters, and a spaced word as 1.6 of them', () => {
-  expect(readingLength('尼瑞瓦，王。')).toBe(4);
-  expect(readingLength('the king of 416')).toBeCloseTo(6.4);
-});
-
-test('notesPlace: under a short text, under the picture beside a long one, below when long or with no picture', () => {
-  expect(notesPlace(true, '文'.repeat(200), '註')).toBe('text');
-  expect(notesPlace(true, '文'.repeat(400), '註')).toBe('plate');
-  expect(notesPlace(true, '文'.repeat(400), '註'.repeat(250))).toBe('below');
-  expect(notesPlace(false, '文', '註')).toBe('below');
-});
-
-describe('chapterLooks', () => {
-  test('pictures change sides, starting again after a chapter without one', () => {
-    expect(chapterLooks([true, true, true])).toEqual(['text-left', 'text-right', 'text-left']);
-    expect(chapterLooks([true, false, true])).toEqual(['text-left', 'leather', 'text-left']);
-  });
-  test('two chapters in a row without a picture are not both on leather', () => {
-    expect(chapterLooks([false, false, false])).toEqual(['leather', 'paper', 'leather']);
   });
 });
 

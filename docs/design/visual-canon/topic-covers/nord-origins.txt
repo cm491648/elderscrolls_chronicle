@@ -1,0 +1,5 @@
+SCENE: The great double-bladed battle axe Wuuthrad stands upright, head up, its haft planted deep in wind-blown snow on a rocky shore. Background: a grey northern sea with one small, plain wooden longship drawn up on the ice, and pale snowy mountains.
+REFS: wuuthrad-tes5-1.jpg
+AVOID:
+- Do not turn the axe into a single-bladed axe or a hammer.
+- No second weapon, no helmet, no skulls.

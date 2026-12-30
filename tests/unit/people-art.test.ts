@@ -1,23 +1,27 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { bioPlateFor, plateById, PORTRAIT_WIDTHS, portraitFor, type BioPlateEntry, type PortraitEntry } from '../../src/lib/people-art';
+import { bioPlateFor, coverFor, plateById, PORTRAIT_WIDTHS, portraitFor, type BioPlateEntry, type PortraitEntry } from '../../src/lib/people-art';
 import portraitData from '../../src/content/portraits.json';
+import coverData from '../../src/content/topic-covers.json';
 import plateData from '../../src/content/bio-plates.json';
 import { webpSize } from './helpers/webp';
 
-const portraits = portraitData as PortraitEntry[];
 const plates = plateData as BioPlateEntry[];
-const bios = readdirSync('src/content/biographies/en').map((f) => f.replace(/\.md$/, ''));
 
-describe('portraits', () => {
-  test('every person with a biography has one, and only they do', () => {
-    expect(portraits.map((p) => p.id).sort()).toEqual([...bios].sort());
+const slugs = (dir: string) => readdirSync(`src/content/${dir}/en`).map((f) => f.replace(/\.md$/, ''));
+
+describe.each([
+  { what: 'portraits', entries: portraitData as PortraitEntry[], owners: slugs('biographies'), pictureOf: portraitFor },
+  { what: 'topic covers', entries: coverData as PortraitEntry[], owners: slugs('topics'), pictureOf: coverFor },
+])('$what', ({ entries, owners, pictureOf }) => {
+  test('every biography or topic has one, and nothing else does', () => {
+    expect(entries.map((p) => p.id).sort()).toEqual([...owners].sort());
   });
 
   test('each comes in 320 and 640 wide WebP within budget, upright', () => {
     const budget: Record<number, number> = { 320: 40, 640: 120 };
-    for (const e of portraits) {
-      const portrait = portraitFor(e.id)!;
+    for (const e of entries) {
+      const portrait = pictureOf(e.id)!;
       expect(portrait.srcset.map((s) => s.width)).toEqual([...PORTRAIT_WIDTHS]);
       expect(e.height, e.id).toBeGreaterThan(e.width);
       for (const { href, width } of portrait.srcset) {

@@ -1,0 +1,5 @@
+SCENE: One open Oblivion Gate stands on scorched ground, seen straight from the front, its tall arch and curved black horn spires filling the picture. Background: the pale, small outline of a walled hill town far behind it.
+REFS: oblivion-gate-tes4-1.jpg, oblivion-gate-tes4-2.jpg
+AVOID:
+- Exactly one gate. No people, no demons coming out of it.
+- The fire keeps to the opening of the gate and stays muted: brick red and ochre, no glare.

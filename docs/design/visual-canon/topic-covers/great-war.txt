@@ -1,0 +1,5 @@
+SCENE: A legionary’s straight steel sword stands upright, its point driven between two broken paving stones; the legionary’s empty, dented steel helmet lies at its foot on a fold of torn, plain dark red cloth. Background, pale and far away: the White-Gold Tower of the Imperial City with thin grey smoke rising around it.
+REFS: imperial-legion-tes5-1.jpg, white-gold-tower-tes4-1.jpg
+AVOID:
+- Exactly one sword and one helmet. The red cloth carries no emblem. No people, no bodies, no blood.
+- The tower stands undamaged.

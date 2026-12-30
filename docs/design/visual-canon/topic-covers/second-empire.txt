@@ -1,0 +1,5 @@
+SCENE: An Akaviri helmet of dark blue-grey lacquered steel with a gold dragon crest, cheek guards and a flared neck guard rests on a plain, waist-high stone block, empty, nobody wearing it; one bare Akaviri curved sword leans upright against the front of the block, point down. Background: a pale mountain pass, only sketched.
+REFS: akaviri-katana-tes4-1.jpg, akaviri-tes5-1.jpg
+AVOID:
+- Exactly one helmet and one sword. No armour stand, no body, no shield, no people.
+- Do not draw a Japanese samurai mask or paper lanterns.

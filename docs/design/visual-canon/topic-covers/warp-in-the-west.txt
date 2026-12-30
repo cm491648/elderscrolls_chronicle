@@ -1,0 +1,5 @@
+SCENE: Numidium, the colossal brass god-machine, stands upright and still, seen from the front from the knees up, towering out of low mist; its horned crown nearly touches the top of the picture. At the very bottom, tiny beside it, the roofs and towers of a small castle on the shore of a bay show how large it is.
+REFS: numidium-lore-2.jpg, numidium-parts.png
+AVOID:
+- One machine only, no explosion, no beams, no lightning, no people.
+- It must not look like a modern robot: no screens, no lamps, no smooth panels.

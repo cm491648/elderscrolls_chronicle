@@ -1,0 +1,8 @@
+SCENE: ONE Thalmor Justiciar, a tall, lean, golden-skinned High Elf man, seen straight from the front from the top of the hood down to the knees, where the drawing fades into white paper. He wears the long, fitted BLACK robe of the Thalmor exactly as in the reference pictures: thin gold trim down the front, broad shoulder pieces edged with gold, a high stiff collar, gold-edged straps buckled across the chest, a pointed belt clasp shaped like spread wings, dark gauntlets with gold-edged plates. The deep black hood is up; it throws a hard shadow over the brow and eyes, and only the long, sharp, golden lower half of the face is lit: narrow nose, thin closed mouth, pointed chin. His gauntleted hands rest one over the other at the belt. He stands perfectly still and looks straight at us, cold and sure of himself.
+Natural proportions: the head in its hood is about one seventh of the full body height, shoulders about two and a half head-widths, the elbows at the waist.
+Background, very pale and only sketched: the slender towers of the elven city of Alinor.
+REFS: thalmor-tes5-1.jpg, thalmor-tes5-2.jpg, summerset-architecture-eso-1.jpg
+AVOID:
+- Exactly one figure with two hands of five fingers each. No weapon, no magic, no lightning, no glow in the eyes.
+- The robe is black with thin gold trim: no other colours, no fur, no gemstones, no emblem on the chest.
+- Do not make him a monk, a grim reaper or a skull-faced figure; the elven face is alive and golden-skinned.

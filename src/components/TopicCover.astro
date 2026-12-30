@@ -1,6 +1,10 @@
 ---
-// A topic's book cover: leather in the topic's binding (sections.ts bindingOf), a gilt frame, the title,
-// its eras and its years. Text only for now; `image` takes the illustrated cover when one is drawn (a later batch).
+// A topic's book cover: leather in the topic's binding (sections.ts bindingOf) and a gilt frame. Inside, the picture
+// drawn for it (people-art.ts coverFor) in a gilt line; a topic without one carries its title, its eras and its years.
+// Used on the topics index and, larger, at the head of a topic. Styles in topics.css.
+import { withBase } from '../lib/paths';
+import type { Portrait } from '../lib/people-art';
+
 interface Props {
   title: string;
   /** `第一至第四紀元` (format.ts eraSpan); null for a topic with no events yet. */
@@ -9,27 +13,29 @@ interface Props {
   span: string | null;
   /** sections.ts bindingOf. */
   binding: string;
-  /**
-   * The illustrated cover; it is decorative beside the title, so it needs no alt text. Its width and height reserve
-   * its box before it loads (no layout shift); `srcset` offers its sizes for the cover's small width.
-   */
-  image?: { src: string; width: number; height: number; srcset?: string };
+  /** people-art.ts coverFor; decorative beside the title, so it needs no alt text. */
+  image: Portrait | null;
+  /** The cover's rendered width, for picking a file: `sizes`. */
+  sizes: string;
+  /** The larger cover at the head of a topic. */
+  large?: boolean;
 }
-const { title, eras, span, binding, image } = Astro.props;
+const { title, eras, span, binding, image, sizes, large = false } = Astro.props;
 ---
-<div class="cover" style={`--binding: ${binding}`} aria-hidden="true">
+<div class:list={['cover', { 'cover-large': large }]} style={`--binding: ${binding}`} aria-hidden="true">
   {image ? (
-    <img
-      class="cover-image"
-      src={image.src}
-      srcset={image.srcset}
-      sizes={image.srcset ? '12rem' : undefined}
-      width={image.width}
-      height={image.height}
-      alt=""
-      loading="lazy"
-      decoding="async"
-    />
+    <div class="cover-plate">
+      <img
+        src={withBase(image.src)}
+        srcset={image.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
+        sizes={sizes}
+        width={image.width}
+        height={image.height}
+        alt=""
+        loading={large ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    </div>
   ) : (
     <div class="cover-frame">
       {eras && <span class="cover-eras">{eras}</span>}

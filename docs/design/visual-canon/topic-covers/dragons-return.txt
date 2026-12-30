@@ -1,0 +1,7 @@
+SCENE: In the foreground stands ONE living dragon priest of ancient Skyrim, seen exactly from the front from the hood down to the waist, where the drawing fades into the white paper. He WEARS the dragon priest's mask of dull, tarnished bronze over his face: it is exactly as big as his face and fits inside his plain dark cloth hood. Natural proportions: shoulders about three mask-widths across, a neck, arms of natural length, both hands folded one over the other in the wide sleeves at the waist. He wears a dark red-brown robe with a collar of overlapping gold dragon-scale plates. He stands still; the closed eyes of the mask are well lit against the shadow of the hood.
+Far behind him, high above his head and clearly separate from him, stands the massive ancient Nord stone arch, and on it perches the black dragon Alduin, whole, wings folded, his horned head lowered, watching the priest. He is far away and yet much bigger than the man.
+The air is clear and pale.
+REFS: dragon-cult-lore-2.jpg, dragon-cult-lore-1.jpg, dragon-cult-tes5-1.jpg, alduin-tes5-1.jpg
+AVOID:
+- Exactly one dragon with one head, one pair of wings and two hind legs; no separate front legs. No fire.
+- Exactly one person, alive, with a normal human body. Exactly one mask, worn by him, no bigger than his face; no open eyes, no glow, no horns, no crown, no grin, no beak.

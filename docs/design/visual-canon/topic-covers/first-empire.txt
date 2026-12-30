@@ -1,0 +1,5 @@
+SCENE: The White-Gold Tower rises immensely tall and slender from its round domed base and fills the height of the picture. In the foreground, small at the foot of the picture, a pair of broken iron slave shackles lies on a pale stone step. Background: a very pale sky and low hills.
+REFS: white-gold-tower-tes4-1.jpg
+AVOID:
+- No banners, no people, no other towers of the same height.
+- The tower stands upright and undamaged.

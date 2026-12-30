@@ -19,6 +19,8 @@ export const STORY_LAYERS: readonly StoryLayer[] = [
   { id: 'cyrodiil', box: [940, 560, 2140, 1360], fade: REGION },
   { id: 'high-rock', box: [330, 110, 1350, 790], fade: REGION },
   { id: 'skyrim', box: [880, -60, 2080, 740], fade: REGION },
+  { id: 'hammerfell', box: [240, 380, 1440, 1180], fade: REGION },
+  { id: 'summerset', box: [260, 1060, 1460, 1860], fade: REGION },
   { id: 'morrowind', box: [1560, 90, 2790, 910], fade: REGION },
   { id: 'vvardenfell', box: [1760, 220, 2510, 720], fade: [820, 1080] },
 ];

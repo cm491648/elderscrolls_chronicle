@@ -1,8 +1,6 @@
-/* A written topic (Topic.astro; approved as decisions/topic-layout-1 and 2). On top of biography.css: the head without a
-   portrait, the text with its map beside it, the comparison of the sources. Tokens from tokens.css; the map's own
-   colours stay literal, as they are matched to the painted maps. */
-.topic-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px clamp(28px, 5vw, 72px); align-items: end; padding-block: 40px 30px; }
-.topic-top .section-lede { max-width: 32em; margin: 0; font-size: 1.12rem; }
+/* The story of a written topic or biography (Topic.astro, Biography.astro; approved as decisions/topic-layout-1 and 2),
+   on top of biography.css: the text with its map beside it, the comparison of the sources. Tokens from tokens.css; the
+   map's own colours stay literal, as they are matched to the painted maps. */
 .topic-people { display: flex; flex-wrap: wrap; gap: 0 18px; }
 
 /* The story: the text on the left, the map beside it for as long as the text runs; on a phone the map stays on top. */
@@ -151,7 +149,6 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
 .sides tr > :first-child { width: 9em; }
 .sides tbody th { color: var(--accent-2); }
 @media (max-width: 53.75em) {
-  .topic-top { grid-template-columns: minmax(0, 1fr); padding-block: 24px 20px; }
   .sides thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .sides :is(table, tbody, tr, th, td), .sides tr > :first-child { display: block; width: auto; }
   .sides tbody th { padding-bottom: 0; font-size: 1.1rem; border-top: 1px solid var(--gilt); }

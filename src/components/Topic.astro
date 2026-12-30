@@ -4,11 +4,14 @@
 // (src/scripts/story-map.ts). Where the chapters break for a comparison, a second map goes on below it.
 import Story from './Story.astro';
 import StoryData from './StoryData.astro';
+import TopicCover from './TopicCover.astro';
+import { coverFor } from '../lib/people-art';
 import { biographyUrl, eventUrl, glossaryUrl } from '../lib/paths';
 import type { TopicArticle, TopicView } from '../lib/sections-data';
 import type { Lang } from '../lib/types';
 import { t } from '../i18n';
 import '../styles/biography.css';
+import '../styles/topics.css';
 
 interface Props {
   lang: Lang;
@@ -20,13 +23,11 @@ const chapters = a.runs.flat();
 const perRow = chapters.length > 7 ? Math.ceil(chapters.length / 2) : chapters.length;
 ---
 <article class="bio topic">
-  <header class="bio-in topic-top">
+  <header class="bio-in bio-top">
     <div>
       <p class="section-kicker">{t(lang, 'navTopics')}</p>
       <h1>{topic.title}</h1>
       {topic.titleEn && <p class="section-en" lang="en">{topic.titleEn}</p>}
-    </div>
-    <div>
       <p class="section-lede">{topic.summary}</p>
       {a.facts.length > 0 && (
         <dl class="bio-facts">
@@ -34,6 +35,10 @@ const perRow = chapters.length > 7 ? Math.ceil(chapters.length / 2) : chapters.l
         </dl>
       )}
     </div>
+    <TopicCover
+      title={topic.title} eras={topic.eras} span={topic.span} binding={topic.binding} image={coverFor(topic.id)}
+      sizes="(max-width: 37.4375em) 13.125rem, 18.75rem" large
+    />
   </header>
   <nav class="bio-line" aria-label={t(lang, 'topicChapters')}>
     <ol class="bio-in" style={`--n: ${perRow}`}>

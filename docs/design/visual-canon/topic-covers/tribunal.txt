@@ -1,0 +1,5 @@
+SCENE: The Heart of Lorkhan hangs from the bronze Dwemer valves and pipework above, dark red and as large as a house door; below it, on a low block of dark stone, lie the dagger Keening and the hammer Sunder. Background: the pale, rough wall of a cave, only sketched.
+REFS: heart-of-lorkhan-tes3-1.jpg, kagrenacs-tools-tes3-2.jpg, kagrenacs-tools-tes3-3.jpg
+AVOID:
+- Exactly one heart, one dagger, one hammer. No people, no blood, nothing dripping.
+- The heart looks like ridged red rock more than like an organ.

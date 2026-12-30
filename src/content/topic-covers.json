@@ -1,0 +1,67 @@
+[
+  {
+    "id": "aldmeri-dominion",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "dragons-return",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "first-empire",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "first-nordic-empire",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "great-war",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "imperial-simulacrum",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "nord-origins",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "oblivion-crisis",
+    "width": 640,
+    "height": 853
+  },
+  {
+    "id": "redguards-and-hammerfell",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "second-empire",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "third-empire",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "tribunal",
+    "width": 640,
+    "height": 960
+  },
+  {
+    "id": "warp-in-the-west",
+    "width": 640,
+    "height": 960
+  }
+]

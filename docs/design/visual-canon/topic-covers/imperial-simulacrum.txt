@@ -1,0 +1,5 @@
+SCENE: The Staff of Chaos, whole and unbroken, stands upright, its crown-like golden claw with the pale blue orb at the top and its point resting on a worn stone floor. Background: the pale, empty throne of a great hall between two tall columns, only sketched.
+REFS: shards-of-the-staff.png
+AVOID:
+- Exactly one staff, in one piece. No wizard, no hand, no people.
+- The reference picture shows pieces of the staff: take only the design of the pieces.
