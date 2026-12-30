@@ -1,4 +1,5 @@
 import type { ClientStep, ClientStory, Mark, Point, Tone } from '../lib/story-marks';
+import { settle, spread, type Rect, type Tag } from '../lib/story-settle';
 
 // The story map. Three painted maps lie on one another in world units (lib/story-marks.ts); a camera flies between the
 // steps' views, and each step's marks are placed in screen pixels on top, so lines and names keep their size.
@@ -134,9 +135,9 @@ class Stage {
     const cam = this.cam!;
     const k = this.W / cam.w;
     const w = Math.max(cam.w, ((cam.w * this.H) / this.W) * 0.8);
-    this.data.layers.forEach(({ box }, i) => {
+    this.data.layers.forEach(({ box, fade }, i) => {
       const e = this.world[i];
-      const shown = i === 0 ? 1 : 1 - smooth(...(this.data.fades[i - 1] as [number, number]), w);
+      const shown = fade ? 1 - smooth(fade[0], fade[1], w) : 1;
       const [x, y] = this.at([box[0], box[1]]);
       e.style.opacity = String(shown);
       e.style.visibility = shown ? 'visible' : 'hidden';
@@ -213,6 +214,8 @@ class Stage {
       this.card.append(el('ul', '', ...s.key.map((k) => el('li', '', el('b', `num ${k.tone}`, k.n), el('i', '', k.when), link(k.href, k.text)))));
     }
     if (s.event) this.card.append(link(s.event.href, s.event.text, 'sm-event'));
+    // Where the text itself speaks of its arrows the note only stands in for it on narrow screens, which leave the text out.
+    if (s.marks.some((m) => m.t === 'route' || m.t === 'army')) this.card.append(el('div', /箭頭|路線|\barrows?\b|\broutes?\b/.test(s.text) ? 'sm-sketch told' : 'sm-sketch', this.data.sketch));
   }
 
   private mark(step: ClientStep) {
@@ -226,6 +229,7 @@ class Stage {
       }
     });
     this.draw();
+    this.arrange(step);
     const left = this.root.getBoundingClientRect().left;
     this.tags = step.marks.flatMap((m, i) => {
       if (m.t !== 'label' && m.t !== 'token' && m.t !== 'name') return [];
@@ -236,6 +240,51 @@ class Stage {
       });
     });
     this.keepIn();
+  }
+
+  /** Moves the names and faces that would cover one another where the camera has come to rest (lib/story-settle.ts). */
+  private arrange(step: ClientStep) {
+    const box: Rect = [0, 0, this.W, this.card.offsetTop];
+    const own = (i: number) => this.marks[i].els[0] as HTMLElement;
+    const all = step.marks.map((m, i) => ({ m, i }));
+    const tokens = all.filter(({ m }) => m.t === 'token');
+    const faces = tokens.map(({ m, i }) => {
+      const [x, y] = this.at((m as Of<'token'>).at);
+      return { x, y, r: own(i).querySelector('img')!.offsetWidth / 2 };
+    });
+    spread(faces, box).forEach(([dx, dy], k) => {
+      if (!dx && !dy) return;
+      faces[k].x += dx;
+      faces[k].y += dy;
+      own(tokens[k].i).style.translate = `${dx}px ${dy}px`;
+    });
+    const named: { i: number; tag: Tag; span: HTMLElement }[] = [];
+    for (const { m, i } of all) {
+      if (m.t !== 'label' && m.t !== 'token' && m.t !== 'name') continue;
+      const span = own(i).querySelector('span');
+      if (!span) continue;
+      const face = m.t === 'token' ? tokens.findIndex((t) => t.i === i) : undefined;
+      const [x, y] = face === undefined ? this.at(m.at) : [faces[face].x, faces[face].y];
+      const side = m.t === 'name' ? 'c' : m.side ?? 'c';
+      const css = getComputedStyle(span);
+      const gap = side === 'c' ? 0 : parseFloat({ n: css.bottom, s: css.top, e: css.left, w: css.right }[side]) || 0;
+      named.push({ i, span, tag: { x, y, w: span.offsetWidth, h: span.offsetHeight, gap, side, face } });
+    }
+    const solid = all.filter(({ m }) => m.t === 'inset').map(({ i }): Rect => {
+      const e = own(i);
+      return [e.offsetLeft, e.offsetTop, e.offsetLeft + e.offsetWidth, e.offsetTop + e.offsetHeight];
+    });
+    const soft = all.flatMap(({ m }): Rect[] => {
+      const r = m.t === 'heart' ? 17 : m.t === 'cross' ? 10 : m.t === 'label' && m.side ? 6 : 0;
+      if (!r) return [];
+      const [x, y] = this.at((m as Of<'label'>).at);
+      return [[x - r, y - r, x + r, y + r]];
+    });
+    settle(named.map((n) => n.tag), faces, solid, soft, box).forEach(({ side, dx, dy }, k) => {
+      const { i, tag, span } = named[k];
+      if (side !== tag.side) own(i).classList.replace(tag.side, side);
+      if (dx || dy) span.style.transform = `translate(${dx}px, ${dy}px)`;
+    });
   }
 
   private put<E extends HTMLElement | SVGElement>(e: E): E {

@@ -1,0 +1,13 @@
+---
+// What the story maps of the page show, and the script that draws them. Once a page, after its last Story.astro.
+import type { ClientStory } from '../lib/story-marks';
+
+const { map } = Astro.props as { map: ClientStory };
+// "<" would let a text close the script element.
+const data = JSON.stringify(map).replace(/</g, '\\u003c');
+---
+<script type="application/json" id="story-data" set:html={data} />
+<script>
+  import { startStories } from '../scripts/story-map';
+  startStories();
+</script>

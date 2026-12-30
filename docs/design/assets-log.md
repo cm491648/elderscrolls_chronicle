@@ -20,6 +20,9 @@
 | `.superpowers/image-samples/portraits/sotha-sil/sotha-sil.png`（1024 × 1536 PNG，不進 git） | 專題〈審判席的崛起與殞落〉的人物表需要六位主要人物的肖像，只有索薩·希爾還沒有 | Codex 生圖（gpt-6.1-sol，未後製） | 2026-12-29 | 場景檔 `docs/design/visual-canon/portraits/sotha-sil.txt`，條目 sotha-sil（ESO 造型）與 clockwork-city | 主控檢視通過，等使用者審閱（decisions/topic-layout-1）；未匯入網站 |
 | `.superpowers/sdd/2026-12-29-topics/map/{tamriel,morrowind2,vvardenfell}/out.png`（1536 × 1024 PNG，不進 git） | 專題頁敘事地圖的三張無字底圖。海岸線描自官方《選集》地圖（`public/maps/official/tamriel-anthology.webp`），範圍依序為該圖的 (0,70)–(2880,1990)、(1560,90)–(2790,910)、(1760,220)–(2510,720)；`morrowind` 第一版把紅山畫到索瑟海姆，不用 | Codex 生圖（gpt-6.1-sol）；審閱頁上另把三張的海色調成一致 | 2026-12-29 | 各資料夾的 `task.txt`；調色在 `build.py` | 主控檢視通過，等使用者審閱（decisions/topic-layout-2），未匯入網站 |
 | `.superpowers/image-samples/bio-plates/ghostfence-procession/ghostfence-procession.png`（1536 × 1024 PNG，不進 git） | 專題〈審判席的崛起與殞落〉第六章插圖：神殿的送葬行列把祖先遺骨送往鬼牆 | Codex 生圖（gpt-6.1-sol，未後製） | 2026-12-29 | 場景 `docs/design/visual-canon/bio-plates/ghostfence-procession.txt`，條目 `places/ghostfence.md` | 與 `red-year` 並排檢查通過，使用者通過（decisions/topic-layout-2），已匯入分支 topics-1 |
+| `.superpowers/image-samples/bio-plates/<plate-id>/<plate-id>.png`（15 張，1536 × 1024 PNG，不進 git）：saarthal-building、jorrvaskr-skyforge、snow-prince-burial、falmer-refuge、tongues-at-the-gate、jarl-over-resdayn、borgas-wild-hunt、ayleid-slaves、alessia-eight-divines、marukhite-iconoclasts、colovian-refusal、dragonguard-hunt、alduins-wall-carving、four-score-war、versidue-shaie-council | 第一批古代四篇專題的章節插圖 | Codex 生圖（gpt-6.1-sol，未後製） | 2026-12-29 | 場景檔 `docs/design/visual-canon/bio-plates/<plate-id>.txt`；新條目 `places/skyforge.md`、`places/alduins-wall.md` | 主控逐張檢視。marukhite-iconoclasts 第一版的雕像像自由女神，重畫；alduins-wall-carving 第一版是寬幅、刀沒有刀鞘，重畫（舊版在各自的 `v1/`） |
+| `.superpowers/image-samples/portraits/{alessia,pelinal-whitestrake,harald,olaf-one-eye,jurgen-windcaller,wulfharth,reman}/`（7 張，1024 × 1536 PNG，不進 git） | 古代四篇專題地圖上的人物頭像原圖 | Codex 生圖（gpt-6.1-sol，未後製） | 2026-12-29 | 場景檔 `docs/design/visual-canon/portraits/<person-id>.txt` | 主控檢視通過；肖像本身未匯入網站，只用頭像 |
+| `.superpowers/sdd/2026-12-29-topics-ancient/map/{skyrim,high-rock,cyrodiil}/`（1536 × 1024 PNG，不進 git） | 專題地圖的三張新細部底圖，無字。海岸線描自官方《選集》地圖，範圍見 `src/lib/story-marks.ts` 的 `STORY_LAYERS` | Codex 生圖（gpt-6.1-sol） | 2026-12-29 | 同 morrowind 底圖的提示詞做法 | 主控檢視通過 |
 
 # 網站上的自製素材（public/）
 
@@ -123,7 +126,9 @@
 | `public/bio-plates/<plate-id>.webp`、`-960.webp`、`-640.webp`（第二批 6 張，plate-id 同上表 2026-12-28 列） | 第二批六篇傳記的章節插圖（圖說在 `src/content/bio-plates.json`） | Codex `gpt-6.1-sol` 依 visual canon 產生 | 2026-12-28 | `scripts/import-people-art.py plates`：同上列 |
 | `public/bio-plates/ghostfence-procession.webp`、`-960.webp`、`-640.webp` | 專題〈審判席的崛起與殞落〉第六章插圖（圖說在 `src/content/bio-plates.json`，`topic` 欄） | Codex `gpt-6.1-sol` 依 visual canon 產生（見上表 2026-12-29 列） | 2026-12-29 | `scripts/import-people-art.py plates`：同上列 |
 | `public/story-maps/{tamriel,morrowind,vvardenfell}.webp`（1536 × 1024，每張 ≤ 500 KB） | 專題頁敘事地圖的三張無字底圖 | Codex `gpt-6.1-sol` 產生，輪廓以 `tamriel-anthology.webp` 為準 | 2026-12-29 | `scripts/import-story-art.py maps`：統一三張的海色，WebP |
-| `public/story-maps/faces/<person-id>.webp`（6 張，176 × 176） | 敘事地圖上的人物頭像 | 裁自各人肖像（索薩·希爾的肖像見上表 2026-12-29 列，肖像本身未匯入） | 2026-12-29 | `scripts/import-story-art.py faces`：依裁切表，頭飾完整留在圓框內 |
+| `public/story-maps/{skyrim,high-rock,cyrodiil}.webp`（1536 × 1024，每張 < 490 KB） | 專題地圖的細部底圖 | Codex `gpt-6.1-sol` 產生（見上表 2026-12-29 列） | 2026-12-29 | `scripts/import-story-art.py maps`：統一海色，WebP，依大小調整品質 |
+| `public/bio-plates/<plate-id>.webp`、`-960.webp`、`-640.webp`（15 組，plate-id 同上表 2026-12-29 列） | 古代四篇專題的章節插圖（圖說在 `src/content/bio-plates.json`，`topic` 欄） | Codex `gpt-6.1-sol` 依 visual canon 產生 | 2026-12-29 | `scripts/import-people-art.py plates` |
+| `public/story-maps/faces/<person-id>.webp`（14 張，176 × 176） | 敘事地圖上的人物頭像 | 裁自各人肖像（索薩·希爾的肖像見上表 2026-12-29 列，肖像本身未匯入；古代四篇新增艾萊西亞、裴倫納爾、哈拉爾德、奧拉夫、約根、武夫哈斯、雷曼、伊斯格拉謨） | 2026-12-29 | `scripts/import-story-art.py faces`：依裁切表，頭飾完整留在圓框內 |
 
 # 介面材質（書封與紙頁，2026-10-24）
 

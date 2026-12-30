@@ -65,7 +65,7 @@ test('a person page lists their events and opens them', async ({ page }) => {
 
 test('every biography is written: none says it is being written', async ({ page }) => {
   await openApp(page, '/zh-tw/biographies/tiber-septim/');
-  await expect(page.locator('.ch').first()).toBeVisible();
+  await expect(page.locator('.chap').first()).toBeVisible();
   await expect(page.locator('.wip')).toHaveCount(0);
   await openApp(page, '/zh-tw/biographies/');
   await expect(page.locator('#people-list')).not.toContainText('施工中');
@@ -104,11 +104,11 @@ test('the biographies index: a row a person, in the order they take the stage, e
 });
 
 test('a planned topic lists its events in timeline order', async ({ page }) => {
-  await openApp(page, '/zh-tw/topics/great-war/');
+  await openApp(page, '/zh-tw/topics/aldmeri-dominion/');
   await expect(page.locator('.wip')).toContainText('施工中');
-  const listed = readFileSync('src/content/topics/en/great-war.md', 'utf-8').match(/^events: \[(.*)\]$/m)![1].split(', ');
+  const listed = readFileSync('src/content/topics/en/aldmeri-dominion.md', 'utf-8').match(/^events: \[(.*)\]$/m)![1].split(', ');
   await expect(page.locator('.event-list li')).toHaveCount(listed.length);
-  await expect(page.locator('.event-list li a').first()).toHaveText(eventTitle('zh-tw', 'great-war'));
+  await expect(page.locator('.event-list li a').first()).toHaveText(eventTitle('zh-tw', listed[0]));
 });
 
 test('a written topic: its map follows the text, chapter by chapter', async ({ page }) => {
@@ -138,6 +138,55 @@ test('a written topic: its map follows the text, chapter by chapter', async ({ p
   await expect(second.locator('.sm-inset')).toContainText('索薩·希爾');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
+});
+
+test('a biography with a map: the portrait and facts stay at the head, the map follows the person', async ({ page }) => {
+  await openApp(page, '/zh-tw/biographies/nerevarine/');
+  await expect(page.locator('.bio-top .bio-facts')).toBeVisible();
+  await expect(page.locator('.chap h2')).toHaveCount(8);
+  await expect(page.locator('.sm')).toHaveCount(1);
+  await page.locator('[data-step="houses-3"]').evaluate((e) => e.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect(page.locator('.sm-title')).toHaveText('去見維威克');
+  await expect(page.locator('.sm-token')).toHaveCount(2);
+});
+
+test('every biography has its map', async ({ request }) => {
+  for (const f of readdirSync('src/content/biographies/en')) {
+    const html = await (await request.get(`/en/biographies/${f.replace(/\.md$/, '')}/`)).text();
+    expect(html, f).toContain('id="story-data"');
+    expect(html, f).toContain('class="sm"');
+  }
+});
+
+test('where people crowd on the map, no name covers another name or a face', async ({ page }) => {
+  await openApp(page, '/zh-tw/biographies/nerevar/');
+  // Four people stand about Red Mountain, three of them side by side.
+  const step = page.locator('[data-step]').nth(8);
+  await step.evaluate((e) => {
+    const map = e.closest('.story')!.querySelector<HTMLElement>('.sm')!;
+    const line = map.offsetHeight > innerHeight * 0.7 ? innerHeight * 0.5 : map.offsetHeight + (innerHeight - map.offsetHeight) * 0.3;
+    scrollTo({ top: e.getBoundingClientRect().top + scrollY - line, behavior: 'instant' });
+  });
+  await expect(page.locator('.sm-token:not(.leave)')).toHaveCount(5);
+  const covered = await page.evaluate(() => {
+    const live = (sel: string) => [...document.querySelectorAll<HTMLElement>(sel)].filter((e) => !e.closest('.leave'));
+    const names = live('.sm-names span').map((e) => ({ of: e.parentElement, text: e.textContent, r: e.getBoundingClientRect() }));
+    const out: string[] = [];
+    names.forEach((a, i) => {
+      for (const b of names.slice(i + 1)) {
+        if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 2 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 2) out.push(`${a.text} / ${b.text}`);
+      }
+      for (const img of live('.sm-token > img')) {
+        if (img.parentElement === a.of) continue;
+        const q = img.getBoundingClientRect();
+        const [x, y] = [q.left + q.width / 2, q.top + q.height / 2];
+        const d = Math.hypot(x - Math.max(a.r.left, Math.min(a.r.right, x)), y - Math.max(a.r.top, Math.min(a.r.bottom, y)));
+        if (d < q.width / 2 - 4) out.push(`${a.text} on ${img.parentElement!.textContent}`);
+      }
+    });
+    return out;
+  });
+  expect(covered).toEqual([]);
 });
 
 test('without the script a written topic is whole, its map the continent standing still', async ({ browser }) => {
@@ -216,8 +265,8 @@ test('topics sit where their story ends: by last event, as the story lists them'
   for (const path of ['/en/topics/', '/zh-tw/topics/']) {
     await openApp(page, path);
     const order = await page.locator('.cover-list > li').evaluateAll((lis) => lis.map((li) => li.getAttribute('data-topic')));
-    // The Rise and Fall of the Tribunal starts in the Merethic Era but ends in the Fourth, after the Third Empire.
-    expect(order.indexOf('tribunal'), path).toBeGreaterThan(order.indexOf('third-empire'));
+    // The Rise and Fall of the Tribunal starts in the Merethic Era but ends in the Fourth, long after the Second Empire.
+    expect(order.indexOf('tribunal'), path).toBeGreaterThan(order.indexOf('second-empire'));
   }
 });
 
@@ -323,14 +372,16 @@ test.describe('wide screens', () => {
     }
   });
 
-  test('a biography sets text and picture side by side, changing sides, and in one column on narrow screens', async ({ page }) => {
+  test('a biography sets its text beside the map, pictures in the text, and in one column on narrow screens', async ({ page }) => {
     const x = async (sel: string) => (await page.locator(sel).boundingBox())!;
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/zh-tw/biographies/vivec/');
-    expect((await x('#oath .ch-plate')).x).toBeGreaterThan((await x('#oath .ch-body')).x + 300);
-    expect((await x('#god .ch-body')).x).toBeGreaterThan((await x('#god .ch-plate')).x + 300);
+    const [text, map] = [await x('.story-text'), await x('.sm')];
+    expect(map.x).toBeGreaterThanOrEqual(text.x + text.width - 1);
+    expect((await x('#god .ch-plate')).x + (await x('#god .ch-plate')).width).toBeLessThanOrEqual(map.x);
     await page.setViewportSize({ width: 600, height: 900 });
-    const [title, plate, body, notes] = [await x('#god h2'), await x('#god .ch-plate'), await x('#god .ch-body'), await x('#god .ch-notes')];
+    expect((await x('.sm')).width).toBe(600);
+    const [title, plate, body, notes] = [await x('#god h2'), await x('#god .ch-plate'), await x('#god .chap-body'), await x('#god .ch-notes')];
     expect(plate.y).toBeGreaterThanOrEqual(title.y + title.height);
     expect(body.y).toBeGreaterThanOrEqual(plate.y + plate.height);
     expect(notes.y).toBeGreaterThanOrEqual(body.y + body.height);
@@ -354,10 +405,10 @@ test('a biography: portrait and facts, an opening, then chapters with their date
   await expect(img).toHaveAttribute('src', /\/portraits\/almalexia-320\.webp$/);
   await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.bio-facts')).toContainText('希望之火');
-  await expect(page.locator('.bio-opening')).toContainText('慈悲夫人');
+  await expect(page.locator('.story-open')).toContainText('慈悲夫人');
   // The line of chapters leads to each of them, in order.
   const links = page.locator('.bio-line a');
-  const chapters = page.locator('.ch');
+  const chapters = page.locator('.chap:not(.story-open)');
   await expect(chapters).toHaveCount(await links.count());
   expect(await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')))).toEqual(await chapters.evaluateAll((cs) => cs.map((c) => `#${c.id}`)));
   await links.filter({ hasText: '背誓成神' }).click();
@@ -365,12 +416,12 @@ test('a biography: portrait and facts, an opening, then chapters with their date
   // A chapter shows its event's picture and links to it; her own plate stands in the chapter about her mercy.
   await expect(page.locator('#goddess .ch-event a')).toHaveAttribute('href', /tribunal-apotheosis/);
   await expect(page.locator('#mercy figcaption')).toContainText('哀傷之城');
-  await expect(page.locator('#mercy .ch-body')).toContainText('醫治病人');
-  // One without a picture lies on leather, its heading in a light colour.
-  await expect(page.locator('#waning')).toHaveClass(/ch-leather/);
+  await expect(page.locator('#mercy .chap-body')).toContainText('醫治病人');
+  // One without a picture has its text and notes alone.
   await expect(page.locator('#waning img')).toHaveCount(0);
+  await expect(page.locator('#waning .chap-body')).toBeVisible();
   // A term is linked where a chapter first names it, once.
-  await expect(page.locator('#goddess .ch-body a.term', { hasText: '阿祖拉' })).toHaveCount(1);
+  await expect(page.locator('#goddess .chap-body a.term', { hasText: '阿祖拉' })).toHaveCount(1);
   const sources = page.locator('.bio-sources');
   await expect(sources.locator('li').first()).toBeHidden();
   await sources.locator('summary').click();

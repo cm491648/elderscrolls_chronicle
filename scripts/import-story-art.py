@@ -20,7 +20,12 @@ SEA = np.array([101, 121, 141])
 # centre x, top (share of the height) and side (share of the width) of the square around the head
 FACES = {
     'almalexia': (.44, -.03, .62), 'dagoth-ur': (.49, -.02, .55), 'nerevar': (.44, -.03, .62), 'nerevarine': (.52, 0, .45),
-    'sotha-sil': (.525, -.015, .52), 'vivec': (.485, .125, .42),
+    'sotha-sil': (.525, -.015, .52), 'vivec': (.485, .125, .42), 'alessia': (.41, .03, .42), 'harald': (.435, .07, .46),
+    'jurgen-windcaller': (.40, .07, .46), 'olaf-one-eye': (.52, .06, .42), 'pelinal-whitestrake': (.56, .04, .46), 'reman': (.5, .02, .5),
+    'wulfharth': (.45, .07, .42), 'ysgramor': (.53, .13, .40), 'dumac': (.385, -.05, .55), 'alduin': (.45, -.01, .74),
+    'mannimarco': (.5, .09, .45), 'tiber-septim': (.41, -.06, .5), 'uriel-septim-vii': (.43, .01, .56), 'jagar-tharn': (.49, .083, .5),
+    'mankar-camoran': (.44, .02, .48), 'martin-septim': (.55, .035, .46), 'mehrunes-dagon': (.52, .118, .46), 'titus-mede-ii': (.40, .09, .42),
+    'ulfric-stormcloak': (.485, .07, .42), 'last-dragonborn': (.485, .115, .43),
 }
 
 
@@ -34,7 +39,10 @@ def maps(src):
         if png.stem == 'tamriel':  # its south was painted paler than the other two
             a += (1 - sea) * np.array([-9, -14, -24]) * np.clip((np.arange(1024)[:, None, None] - 150) / 250, 0, 1)
         out = OUT / f'{png.stem}.webp'
-        Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(out, quality=84, method=6)
+        for q in (84, 80, 76):  # under the 500 KB that tests/unit/story-map.test.ts allows
+            Image.fromarray(np.clip(a, 0, 255).astype("uint8")).save(out, quality=q, method=6)
+            if out.stat().st_size < 490 * 1024:
+                break
         print(out.name, out.stat().st_size // 1024, 'KB')
 
 

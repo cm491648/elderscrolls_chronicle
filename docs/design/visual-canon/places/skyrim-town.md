@@ -21,4 +21,4 @@ sources: [https://en.uesp.net/wiki/Skyrim:Helgen, https://en.uesp.net/wiki/Skyri
 - Do not draw a sunny Mediterranean village.
 
 ## 版本差異
-- 只用天際版：溪木鎮（茅草木屋、河流與鋸木廠）與海爾根（灰石城牆、圓塔與木屋）。奧杜因歸來（第四紀元 201 年）的開場正是海爾根被奧杜因摧毀。
+- 只用天際版：河木鎮（茅草木屋、河流與鋸木廠）與海爾根（灰石城牆、圓塔與木屋）。奧杜因歸來（第四紀元 201 年）的開場正是海爾根被奧杜因摧毀。

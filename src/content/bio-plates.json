@@ -1,5 +1,25 @@
 [
   {
+    "id": "alduins-wall-carving",
+    "topic": "second-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Craftsmen carve Alduin's Wall in Sky Haven Temple, while three of the Dragonguard check it against the drawings.",
+      "zh-tw": "天佑神殿裡，工匠正在雕刻奧杜因之牆，三名神龍衛對照圖稿查看。"
+    }
+  },
+  {
+    "id": "alessia-eight-divines",
+    "topic": "first-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Alessia sets eight gods on one table. Neither her Nord allies nor her own people are wholly content.",
+      "zh-tw": "艾萊西亞把八位神擺上同一張桌子，諾德盟友與本地百姓都不完全滿意。"
+    }
+  },
+  {
     "id": "almalexia-mercy",
     "person": "almalexia",
     "width": 1200,
@@ -7,6 +27,206 @@
     "caption": {
       "en": "In a street of Mournhold, Almalexia lays a hand on a sick man's brow and gives a cloak to an old woman.",
       "zh-tw": "在哀傷之城的街上，阿瑪萊西亞把手放在病人額上，又把一件斗篷遞給老婦人。"
+    }
+  },
+  {
+    "id": "avatar-of-akatosh",
+    "topic": "oblivion-crisis",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Among the broken walls of the Temple of the One a dragon of fire falls upon Mehrunes Dagon, a red giant with four arms.",
+      "zh-tw": "至一神殿的斷牆之間，一條火焰巨龍撲向四條手臂的紅色巨人梅魯涅斯·大袞。"
+    }
+  },
+  {
+    "id": "ayleid-slaves",
+    "topic": "first-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Human slaves haul stone for the Ayleids. One young woman has stopped, and looks up at White-Gold Tower.",
+      "zh-tw": "人類奴隸為亞歷德精靈拖運石材，一名年輕女子停下腳步，抬頭望向白金塔。"
+    }
+  },
+  {
+    "id": "barenziah-audience",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Barenziah and her two children before the Emperor. She has recognized the man on the throne, and her face shows nothing.",
+      "zh-tw": "巴蘭茲雅帶著一雙兒女晉見皇帝。她認出了王座上的人，臉上不露聲色。"
+    }
+  },
+  {
+    "id": "battlespire-falls",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Daedra storm the Battlespire. A young apprentice looks out from behind a fallen arch.",
+      "zh-tw": "魔族攻進戰鬥神塔，年輕的學徒從倒塌的拱門後面探頭張望。"
+    }
+  },
+  {
+    "id": "bendr-mahk-border",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Skyrim took the eastern parts of High Rock and Hammerfell. An imagined scene: Nord soldiers move a boundary stone westward while villagers watch from the roadside.",
+      "zh-tw": "天際奪下高岩與落錘東部的土地。圖為想像的情景：諾德士兵把界碑往西搬，村民站在路旁看著。"
+    }
+  },
+  {
+    "id": "borgas-wild-hunt",
+    "topic": "first-nordic-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "On the road to Cyrodiil, the Wild Hunt called up by the Wood Elves pours out of the trees upon King Borgas.",
+      "zh-tw": "博加斯國王前往賽洛迪爾途中，木精靈召來的狂獵從林間湧出。"
+    }
+  },
+  {
+    "id": "bruma-great-gate",
+    "topic": "oblivion-crisis",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Outside Bruma the defenders fight in the snow against the Daedra that pour from the great gate. Behind it a siege engine is slowly drawing near.",
+      "zh-tw": "布魯瑪城外，守軍在雪地裡迎戰從巨門湧出的魔族。門後，一具攻城巨獸正緩緩逼近。"
+    }
+  },
+  {
+    "id": "changed-face",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Jagar Tharn puts on the Emperor's face by illusion. The empty hall and the mirror are imagined.",
+      "zh-tw": "賈加·薩恩用幻術換上皇帝的面孔。空無一人的大殿與鏡子是想像的情景。"
+    }
+  },
+  {
+    "id": "cloud-ruler-temple",
+    "topic": "oblivion-crisis",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Cloud Ruler Temple in the snowy mountains. The Blades stand in line with raised swords to greet Martin, the son whom Uriel VII had kept secret.",
+      "zh-tw": "雪山上的凌雲神殿。刀鋒衛士舉刀列隊，迎接尤利爾七世隱瞞多年的兒子馬丁。"
+    }
+  },
+  {
+    "id": "colovian-refusal",
+    "topic": "first-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "A Colovian king stops the Order's tithe collectors outside his gate.",
+      "zh-tw": "科洛文的國王把教會的收稅隊伍擋在城門外。"
+    }
+  },
+  {
+    "id": "cryngaine-fog",
+    "topic": "warp-in-the-west",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The fog lifts from Cryngaine Field. Around the body of King Lysandus the knights of Daggerfall have stopped in their tracks.",
+      "zh-tw": "克林蓋恩原野上的霧散開，國王利桑杜斯倒在地上，匕落城的騎士全都停下腳步。"
+    }
+  },
+  {
+    "id": "crystal-tower-falls",
+    "topic": "oblivion-crisis",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The Daedra storm the Summerset Isles and destroy the Crystal Tower, the great seat of High Elf learning.",
+      "zh-tw": "魔族大軍攻進夏暮島，摧毀了高精靈的學術重鎮水晶塔。"
+    }
+  },
+  {
+    "id": "delegations-on-the-steps",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The parties of the Empire and the Stormcloaks climb the same steps to talk at High Hrothgar. A Greybeard waits below the tower. The doors are at the top of the two side stairs. An imagined scene.",
+      "zh-tw": "帝國與風暴斗篷的代表走上同一道石階，前往高吼修道院談判。灰鬍子在高塔下等候，入口在左右兩道階梯上方。想像畫面。"
+    }
+  },
+  {
+    "id": "dragon-priests",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "On the steps of a temple the dragon priests, in metal masks with closed eyes, take the people's tribute. Their master looks down from the roof.",
+      "zh-tw": "神殿的石階上，龍祭司戴著閉目的金屬面具，收下百姓的貢品。他們的主人在屋脊上俯視。"
+    }
+  },
+  {
+    "id": "dragonguard-hunt",
+    "topic": "second-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The Dragonguard close in on a dragon in the mountains of Skyrim. Their captain signs to the archers to wait.",
+      "zh-tw": "神龍衛在天際的山間包圍一頭巨龍，隊長示意弓手稍候。"
+    }
+  },
+  {
+    "id": "falmer-refuge",
+    "topic": "nord-origins",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The beaten Snow Elves go down into the earth to beg shelter of the Dwemer.",
+      "zh-tw": "戰敗的雪精靈走進地底，向鍛莫求取庇護。"
+    }
+  },
+  {
+    "id": "five-signs",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Torchlight on Alduin's Wall: on the left the war of old, in the middle the lowered head of Alduin, on the right the signs of the prophecy and the Dragonborn facing the dragon.",
+      "zh-tw": "火把照亮奧杜因之牆。左邊是古代的戰爭，中央是垂下頭的奧杜因，右邊是預言中的徵兆，以及迎向巨龍的龍裔。"
+    }
+  },
+  {
+    "id": "forelhost-siege",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Harald's soldiers besiege Forelhost, a surviving stronghold of the Dragon Cult. An imagined scene.",
+      "zh-tw": "哈拉爾德的部隊圍攻佛若豪斯，那是拜龍教殘存的一處據點。圖為想像的情景。"
+    }
+  },
+  {
+    "id": "four-kingdoms",
+    "topic": "warp-in-the-west",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "After the Warp, soldiers of two kingdoms stand on either side of a burned strip that appeared overnight. No one can say how the border came to be there.",
+      "zh-tw": "扭曲過後，兩國的士兵站在一夜之間出現的焦黑地帶兩側，誰也說不出邊界是怎麼來的。"
+    }
+  },
+  {
+    "id": "four-score-war",
+    "topic": "second-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Weary soldiers of the Reman Empire march into Morrowind. Dunmer scouts on the rocks count them.",
+      "zh-tw": "雷曼帝國的軍隊拖著疲憊的腳步走進晨風，丹莫斥候在岩石上清點人數。"
     }
   },
   {
@@ -20,6 +240,36 @@
     }
   },
   {
+    "id": "jarl-over-resdayn",
+    "topic": "first-nordic-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "A Nord lord takes tribute in the land of the Chimer. One young noble will not bow.",
+      "zh-tw": "諾德領主坐在奇莫人的土地上接受貢品，一名年輕貴族不肯低頭。"
+    }
+  },
+  {
+    "id": "jorrvaskr-skyforge",
+    "topic": "nord-origins",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The crew of the Jorrvaskr break up their ship and build a hall at the foot of the ancient stone bird.",
+      "zh-tw": "月瓦斯卡號的船員拆下船木，在那尊古老的巨鳥石像腳下蓋起大廳。"
+    }
+  },
+  {
+    "id": "katariah-travels",
+    "topic": "third-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Katariah was forever on the road among the provinces. An imagined scene: the Empress gets down from her horse in a market in Hammerfell and listens to a woman who sells water.",
+      "zh-tw": "卡塔莉雅常年巡行各省。圖為想像的情景：女皇在落錘的市集下馬，聽一名賣水的婦人說話。"
+    }
+  },
+  {
     "id": "last-dragonborn-first-soul",
     "person": "last-dragonborn",
     "width": 1200,
@@ -30,6 +280,56 @@
     }
   },
   {
+    "id": "mankar-paradise",
+    "topic": "oblivion-crisis",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Mankar Camoran's Paradise seems to be all trees and flowers, but his followers suffer endless torment there.",
+      "zh-tw": "曼卡·卡莫蘭的樂園看似花木繁茂，信徒卻在這裡受盡折磨。"
+    }
+  },
+  {
+    "id": "march-of-thirst",
+    "topic": "great-war",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Imperial legionaries drag themselves through the dunes of the Alik'r Desert. One of them turns an empty waterskin upside down.",
+      "zh-tw": "帝國軍團的士兵拖著腳步走過阿利克爾沙漠，其中一人把空水袋倒過來，一滴水也沒有。"
+    }
+  },
+  {
+    "id": "marukhite-iconoclasts",
+    "topic": "first-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Priests of the Alessian Order pull down an elven god while an old Ayleid, holding a child, watches from behind a column.",
+      "zh-tw": "艾萊西亞教會的祭司拉倒精靈的神像，躲在柱後的亞歷德老人抱著孩子觀看。"
+    }
+  },
+  {
+    "id": "moons-return",
+    "topic": "great-war",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The two moons are back in the sky, and the Khajiit thank the Thalmor for it. An imagined scene: a celebration on a hill in Elsweyr, with an envoy in black and gold.",
+      "zh-tw": "雙月重現，凱季特人把這件事歸功於梭默。圖為想像的情景：艾斯維爾山丘上的慶典，前方站著一身黑金長袍的使者。"
+    }
+  },
+  {
+    "id": "morihatha-council",
+    "topic": "third-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Morihatha won the provinces back one at a time. An imagined scene: the Empress spreads a map before the Council, and the councilor from Black Marsh has lost his patience.",
+      "zh-tw": "莫里哈薩一個省一個省地收復失地。圖為想像的情景：女皇在議會上攤開地圖，黑沼來的議員早已按捺不住。"
+    }
+  },
+  {
     "id": "nerevarine-moon-and-star",
     "person": "nerevarine",
     "width": 1200,
@@ -37,6 +337,116 @@
     "caption": {
       "en": "In the Cavern of the Incarnate, the Nerevarine takes the ring Moon-and-Star from the hand of Azura's statue.",
       "zh-tw": "在化身洞窟中，尼瑞瓦因從阿祖拉石像的手中取下戒指「月與星」。"
+    }
+  },
+  {
+    "id": "nightingale-staff",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "As The Real Barenziah tells it: the stone god has crumbled, and the Nightingale lifts the Staff of Chaos from the rubble. Only now does Queen Barenziah see what he came for.",
+      "zh-tw": "《真實的巴蘭茲雅》的說法：石像崩裂，夜鶯從碎石堆裡舉起混沌之杖，女王巴蘭茲雅這才看清他要的是什麼。"
+    }
+  },
+  {
+    "id": "numidium-parts",
+    "topic": "warp-in-the-west",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "An imagined scene: the Blades gather the scattered brass parts of Numidium, to put them together again.",
+      "zh-tw": "想像的情景：刀鋒衛士蒐集努米迪安散落的黃銅零件，準備重新拼回去。"
+    }
+  },
+  {
+    "id": "paarthurnax-word-wall",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "On the summit of the Throat of the World Paarthurnax leans down from the wall of dragon words to look at his visitor. Beside them the air is bent: the wound in time.",
+      "zh-tw": "世界之喉的山頂上，帕圖納克斯從刻著龍語的石牆俯身，打量來訪的龍裔。旁邊的空氣微微扭曲，那是時間的裂縫。"
+    }
+  },
+  {
+    "id": "reading-the-scroll",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "On the summit of the Throat of the World the Dragonborn opens the Elder Scroll. In the bent air the three heroes stand before the same stone wall, thousands of years earlier.",
+      "zh-tw": "龍裔在世界之喉山頂展開上古卷軸。扭曲的空氣裡，幾千年前的三位英雄站在同一面石牆前。"
+    }
+  },
+  {
+    "id": "red-ring-shieldwall",
+    "topic": "great-war",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "South of the capital Nord legionaries hold their shields locked together while elven soldiers in golden armor charge at them.",
+      "zh-tw": "帝都南方，諾德軍團的士兵以盾牌緊緊相接，擋住迎面衝來的金甲精靈。"
+    }
+  },
+  {
+    "id": "saarthal-building",
+    "topic": "nord-origins",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Atmoran settlers build Saarthal on the northern coast while Snow Elves watch from a ridge.",
+      "zh-tw": "阿特摩拉移民在北方海岸興建薩瑟爾城，雪精靈站在山脊上望著。"
+    }
+  },
+  {
+    "id": "sack-of-the-city",
+    "topic": "great-war",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The Imperial City burns below the White-Gold Tower. Elven soldiers in golden armor carry chests out of a palace gate.",
+      "zh-tw": "白金塔下的帝都陷入火海，金甲精靈士兵從皇宮大門搬出一箱箱財物。"
+    }
+  },
+  {
+    "id": "scroll-in-the-oculory",
+    "topic": "dragons-return",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The machine in the Tower of Mzark comes to rest and shows the Elder Scroll inside it.",
+      "zh-tw": "姆扎克之塔的機關停止轉動，露出藏在裡面的上古卷軸。"
+    }
+  },
+  {
+    "id": "seven-claimants",
+    "topic": "warp-in-the-west",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The nameless agent has laid the Totem of Tiber Septim on the table. In front of it lie seven letters, each from someone who wants it.",
+      "zh-tw": "無名的探員把泰伯·賽普汀圖騰放在桌上，面前攤著七封信，每一封都來自想得到它的人。"
+    }
+  },
+  {
+    "id": "shards-of-the-staff",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "In dreams the spirit of Ria Silmane showed the way, and piece by piece the nameless prisoner recovered the Staff. An imagined scene.",
+      "zh-tw": "瑞雅·希爾曼的魂魄在夢中指路，無名的囚犯一塊一塊找回法杖。圖為想像的情景。"
+    }
+  },
+  {
+    "id": "snow-prince-burial",
+    "topic": "nord-origins",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "After the Battle of the Moesring the Nord chieftains bury the enemy's Snow Prince with honor, his armor and spear set before the tomb.",
+      "zh-tw": "莫瑟林山脈之戰結束後，諾德酋長們以厚禮安葬敵方的雪王子，把他的盔甲與長矛供在墓前。"
     }
   },
   {
@@ -60,6 +470,16 @@
     }
   },
   {
+    "id": "tongues-at-the-gate",
+    "topic": "first-nordic-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The Tongues form a wedge before the gate; the leader shouts, and it bursts.",
+      "zh-tw": "發聲者在城門前排成楔形，帶頭的人放聲一吼，城門應聲碎裂。"
+    }
+  },
+  {
     "id": "ulfric-stormcloak-throne",
     "person": "ulfric-stormcloak",
     "width": 1200,
@@ -80,6 +500,16 @@
     }
   },
   {
+    "id": "versidue-shaie-council",
+    "topic": "second-empire",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "Potentate Versidue-Shaie holds council beside the empty throne. He never sat on it.",
+      "zh-tw": "大領主貝西多·夏爾站在空著的王座旁主持議會，始終沒有坐上去。"
+    }
+  },
+  {
     "id": "vivec-pilgrims",
     "person": "vivec",
     "width": 1200,
@@ -87,6 +517,16 @@
     "caption": {
       "en": "On a temple terrace of Vivec City, Vivec speaks to pilgrims beneath the hanging rock of Baar Dau.",
       "zh-tw": "在維威克城的神殿平台上，維威克向朝聖者說話，頭頂懸著巨石巴爾道。"
+    }
+  },
+  {
+    "id": "woodhearth-blockade",
+    "topic": "imperial-simulacrum",
+    "width": 1200,
+    "height": 800,
+    "caption": {
+      "en": "The fleet of Summerset surrounds Woodhearth, hoping to starve it into surrender. An imagined scene: Wood Elves watch the harbor from the trees.",
+      "zh-tw": "夏暮島的艦隊包圍爐火之森，想讓城裡的人餓到投降。圖為想像的情景：木精靈從樹上望著海港。"
     }
   },
   {

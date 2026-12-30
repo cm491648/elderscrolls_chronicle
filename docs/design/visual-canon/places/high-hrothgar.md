@@ -5,7 +5,7 @@ name: { en: "High Hrothgar", zh-tw: "高吼修道院" }
 variants:
   default: tes5
   tes5: "Skyrim's High Hrothgar, the Greybeards' monastery high on the Throat of the World, inside: a vast, austere hall of massive grey granite blocks, thick square pillars, heavy dark timber beams, worn stone floors, plain cloth hangings without emblems, iron braziers burning low on stone bases, tall narrow openings onto snow and white sky; outside, a fortress-like monastery of grey stone with a low round tower, set on a snowy ledge of the mountain."
-refs: [high-hrothgar-tes5-1]
+refs: [high-hrothgar-tes5-1, high-hrothgar-tes5-2]
 sources: [https://en.uesp.net/wiki/Lore:High_Hrothgar, https://en.uesp.net/wiki/Skyrim:High_Hrothgar]
 ---
 

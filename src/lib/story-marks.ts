@@ -3,14 +3,25 @@
 // Tamriel map (2880 x 2057), on which the painted maps lie.
 import type { Province } from './types';
 
-/** The painted maps, coarsest first; `box` is where each lies in the world [x0, y0, x1, y1]. */
-export const STORY_LAYERS = [
+/**
+ * The painted maps, coarsest first, later ones on top. `box` is where each lies in the world [x0, y0, x1, y1]; the
+ * regions overlap along their soft edges. `fade`: it comes in as the visible world narrows from the second width to the
+ * first (the continent is always there).
+ */
+export interface StoryLayer {
+  id: string;
+  box: readonly [number, number, number, number];
+  fade?: readonly [number, number];
+}
+const REGION = [1350, 1800] as const;
+export const STORY_LAYERS: readonly StoryLayer[] = [
   { id: 'tamriel', box: [0, 70, 2880, 1990] },
-  { id: 'morrowind', box: [1560, 90, 2790, 910] },
-  { id: 'vvardenfell', box: [1760, 220, 2510, 720] },
-] as const;
-/** Each layer after the first fades in as the visible world narrows from the second width to the first. */
-export const LAYER_FADES: readonly (readonly [number, number])[] = [[1750, 2250], [820, 1080]];
+  { id: 'cyrodiil', box: [940, 560, 2140, 1360], fade: REGION },
+  { id: 'high-rock', box: [330, 110, 1350, 790], fade: REGION },
+  { id: 'skyrim', box: [880, -60, 2080, 740], fade: REGION },
+  { id: 'morrowind', box: [1560, 90, 2790, 910], fade: REGION },
+  { id: 'vvardenfell', box: [1760, 220, 2510, 720], fade: [820, 1080] },
+];
 
 /** `inset` is the frame in the map's corner, for a place no map of the world shows. */
 export type Point = readonly [number, number] | 'inset';
@@ -77,9 +88,10 @@ export interface ClientStep {
 }
 export interface ClientStory {
   steps: Record<string, ClientStep>;
-  layers: { box: readonly number[] }[];
-  fades: typeof LAYER_FADES;
+  layers: StoryLayer[];
   regions: Record<string, [number, number][][]>;
+  /** What a card says when its step draws a route or an army: no source gives the exact way. */
+  sketch: string;
   /** Portrait and name of everyone who appears. */
   people: Record<string, { src: string; name: string }>;
 }

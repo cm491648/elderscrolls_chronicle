@@ -7,8 +7,8 @@ import { chapterLooks, markSteps, notesPlace, splitChapters, type ChapterLook, t
 import { illustrationFor, type Illustration, type IllustrationEntry } from './illustrations';
 import { bioPlateFor, plateById } from './people-art';
 import { biographyUrl, eventUrl, glossaryUrl } from './paths';
-import { stepKey, storyMapFor, storyMapOf } from './story-map';
-import type { ClientStory } from './story-marks';
+import { lifeMapOf, stepKey, storyMapFor, storyMapOf } from './story-map';
+import type { ClientStory, StoryMap } from './story-marks';
 import { t } from '../i18n';
 import illustrationData from '../content/illustrations.json';
 import { createTimescale } from './timescale';
@@ -95,6 +95,8 @@ export interface BiographyView {
   facts: { label: string; value: string; basis?: string }[];
   opening: string;
   chapters: ChapterView[];
+  /** The map that follows them; null where the chapters stand alone. */
+  map: ClientStory | null;
   /** The person's events that no chapter links to. */
   otherEvents: EventSummary[];
   sources: Source[];
@@ -185,6 +187,18 @@ async function build(lang: Lang): Promise<SectionsData> {
     return entry ? illustrationFor(entry, lang) : null;
   };
 
+  const mapOf = (story: StoryMap, event: (id: string) => EventSummary) =>
+    storyMapFor(story, lang, {
+      // Someone the glossary names but people.json does not (Miraak).
+      person: (p) => personName.get(p)?.name ?? gloss.find((g) => g.id === p)!.data.name[lang],
+      event: (e) => ({ href: eventUrl(lang, e), title: event(e).title }),
+      seeEvent: (title) => t(lang, 'seeEvent', { title }),
+      sketch: t(lang, 'storySketch'),
+    });
+  /** A chapter's paragraphs, those with a step on the map carrying its key. */
+  const stepped = (html: string, story: StoryMap | null, chapter: string) =>
+    story ? markSteps(html, (n) => (story[chapter]?.[n] ? stepKey(chapter, n) : null)) : html;
+
   /** A written topic: chapters beside its map (docs/superpowers/specs/2026-12-29-topic-story-map-design.md). */
   const articleOf = (id: string, evs: EventSummary[]): TopicArticle => {
     const meta = topicsEn.find((x) => x.id === id)!.data;
@@ -196,8 +210,7 @@ async function build(lang: Lang): Promise<SectionsData> {
     if (list.length !== chapters.length) throw new Error(`${where}: ${chapters.length} chapters in ${lang}, ${list.length} in its frontmatter`);
     const story = storyMapOf(id);
     if (!story) throw new Error(`${where}: no story map (src/story-maps/${id}.ts)`);
-    const render = (md: string, chapter: string) =>
-      markSteps(renderChapter(md, lang, chronicle.terms, termHref()), (n) => (story[chapter]?.[n] ? stepKey(chapter, n) : null));
+    const render = (md: string, chapter: string) => stepped(renderChapter(md, lang, chronicle.terms, termHref()), story, chapter);
     const runs: TopicChapter[][] = [[]];
     list.forEach((c, i) => {
       const { title, when, body, notes } = chapters[i];
@@ -214,7 +227,8 @@ async function build(lang: Lang): Promise<SectionsData> {
         event: c.event ? event(c.event) : null,
         more: (c.more ?? []).map(event),
       });
-      if (c.compare && i < list.length - 1) runs.push([]);
+      if (c.compare && i === list.length - 1) throw new Error(`${where}: the comparison stands between two chapters, not after the last`);
+      if (c.compare) runs.push([]);
     });
     const linked = new Set(list.flatMap((c) => [c.event, ...(c.more ?? [])]));
     return {
@@ -222,11 +236,7 @@ async function build(lang: Lang): Promise<SectionsData> {
       opening: render(opening, 'opening'),
       runs,
       compare: text.data.compare ?? null,
-      map: storyMapFor(story, lang, {
-        person: (p) => personName.get(p)!.name,
-        event: (e) => ({ href: eventUrl(lang, e), title: event(e).title }),
-        seeEvent: (title) => t(lang, 'seeEvent', { title }),
-      }),
+      map: mapOf(story, event),
       otherEvents: evs.filter((e) => !linked.has(e.id)),
       sources: meta.sources ?? [],
     };
@@ -278,17 +288,19 @@ async function build(lang: Lang): Promise<SectionsData> {
     if (list.length !== chapters.length) throw new Error(`biography ${id}: ${chapters.length} chapters in ${lang}, ${list.length} in its frontmatter`);
     const event = eventOf(`biography ${id}`);
     const href = termHref(id);
+    const story = lifeMapOf(id);
     const pictures = list.map((c) => (c.plate ? bioPlateFor(id, lang) : eventPlate(c.event)));
     const looks = chapterLooks(pictures.map((p) => p !== null));
     const linked = new Set(list.flatMap((c) => [c.event, ...(c.more ?? [])]));
     return {
       facts: text.data.facts ?? [],
-      opening: renderChapter(opening, lang, chronicle.terms, href),
+      opening: stepped(renderChapter(opening, lang, chronicle.terms, href), story, 'opening'),
+      map: story && mapOf(story, event),
       chapters: chapters.map(({ title, when, body, notes }, i) => ({
         id: list[i].id,
         title,
         when,
-        html: renderChapter(body, lang, chronicle.terms, href),
+        html: stepped(renderChapter(body, lang, chronicle.terms, href), story, list[i].id),
         notesHtml: notesOf(notes),
         look: looks[i],
         plate: pictures[i],

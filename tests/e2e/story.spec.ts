@@ -955,7 +955,7 @@ test.describe('stories load on demand', () => {
     const ids = readdirSync('src/content/events/en').map((f) => f.replace(/\.md$/, ''));
     const sizes: [string, number][] = [];
     for (const lang of ['en', 'zh-tw']) {
-      const sections = [`/${lang}/topics/`, `/${lang}/topics/great-war/`, `/${lang}/topics/tribunal/`, `/${lang}/biographies/`, `/${lang}/biographies/tiber-septim/`, `/${lang}/glossary/`, `/${lang}/about/`];
+      const sections = [`/${lang}/topics/`, `/${lang}/topics/great-war/`, `/${lang}/topics/tribunal/`, `/${lang}/biographies/`, `/${lang}/biographies/tiber-septim/`, `/${lang}/biographies/nerevarine/`, `/${lang}/glossary/`, `/${lang}/about/`];
       for (const path of [`/${lang}/`, ...ids.map((id) => `/${lang}/events/${id}/`), ...sections]) {
         const res = await request.get(path);
         expect(res.ok(), path).toBe(true);

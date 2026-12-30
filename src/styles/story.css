@@ -28,6 +28,9 @@
 .chap [data-step].on::before { opacity: 1; }
 .story-open { font: 1.24rem/1.65 var(--font-title); }
 html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
+/* A prologue told as a legend, before the text proper begins. */
+.story-open blockquote { margin: 0 0 2.2em; padding: 4px 0 4px 1.3em; border-left: 1px solid var(--gilt); font-size: 1.06em; color: var(--ink-soft); }
+.story-open blockquote p + p { margin-top: 1em; }
 .story .ch-links { margin-top: 14px; }
 
 /* The card: what the map is showing. */
@@ -35,6 +38,8 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
 .sm-when { font-size: 0.92rem; font-weight: 700; color: var(--accent-2); }
 .sm-title { font: 700 1.32rem/1.35 var(--font-title); }
 .sm-text { margin-top: 3px; font-size: 0.98rem; }
+.sm-sketch { font-size: 0.84rem; color: var(--ink-soft); }
+.sm-sketch.told { display: none; }
 .sm-card ul { margin: 7px 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
 .sm-card li { display: flex; gap: 9px; align-items: center; padding-block: 2px; }
 .sm-card li i { flex: none; font-style: normal; color: var(--ink-soft); }
@@ -43,6 +48,7 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
 
 /* Marks: an anchor of no size stands on the place; what it shows hangs from it. */
 .sm-label > span, .sm-who, .sm-name > span { margin-left: var(--nudge, 0px); }
+:is(.sm-label, .sm-token).w > span { margin: 0 calc(-1 * var(--nudge, 0px)) 0 0; }
 .sm-label > span { position: absolute; padding: 2px 9px 3px; font: 700 0.98rem/1.4 var(--font-title); white-space: nowrap; background: var(--paper); border: 1px solid var(--gilt); }
 .sm-label.c > span { translate: -50% -50%; }
 .sm-label.e > span { left: 11px; translate: 0 -50%; }
@@ -118,6 +124,7 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
   .sm-card { inset: auto 0 0 0; max-width: none; padding: 6px 16px 7px; border-width: 1px 0 0; outline: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
   .sm-title { font-size: 1.1rem; } .sm-when { font-size: 0.875rem; }
   .sm-card :is(.sm-text, .sm-event) { display: none; }
+  .sm-sketch, .sm-sketch.told { display: block; font-size: 0.8125rem; }
   .sm-card ul { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; font-size: 0.875rem; } .sm-card li a { display: none; }
 }
 @media (max-width: 37.4375em) {

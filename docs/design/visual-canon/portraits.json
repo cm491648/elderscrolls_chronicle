@@ -140,5 +140,122 @@
       "sotha-sil": "eso",
       "clockwork-city": "tes3"
     }
+  },
+  "alessia": {
+    "entries": [
+      "alessia",
+      "amulet-of-kings",
+      "white-gold-tower"
+    ],
+    "looks": {
+      "alessia": "tes4",
+      "amulet-of-kings": "tes4",
+      "white-gold-tower": "tes4"
+    }
+  },
+  "pelinal-whitestrake": {
+    "entries": [
+      "pelinal-whitestrake"
+    ],
+    "looks": {
+      "pelinal-whitestrake": "tes4"
+    }
+  },
+  "harald": {
+    "entries": [
+      "harald",
+      "windhelm"
+    ],
+    "looks": {
+      "harald": "eso",
+      "windhelm": "tes5"
+    }
+  },
+  "olaf-one-eye": {
+    "entries": [
+      "olaf-one-eye",
+      "skyrim-landscape"
+    ],
+    "looks": {
+      "olaf-one-eye": "tes5",
+      "skyrim-landscape": "tes5"
+    }
+  },
+  "jurgen-windcaller": {
+    "entries": [
+      "jurgen-windcaller",
+      "throat-of-the-world"
+    ],
+    "looks": {
+      "jurgen-windcaller": "tes5"
+    }
+  },
+  "wulfharth": {
+    "entries": [
+      "wulfharth",
+      "skyrim-landscape"
+    ],
+    "looks": {
+      "wulfharth": "lore",
+      "skyrim-landscape": "tes5"
+    }
+  },
+  "reman": {
+    "entries": [
+      "reman",
+      "amulet-of-kings"
+    ],
+    "looks": {
+      "reman": "tes5",
+      "amulet-of-kings": "tes4"
+    }
+  },
+  "jagar-tharn": {
+    "entries": [
+      "jagar-tharn"
+    ],
+    "looks": {
+      "jagar-tharn": "lore"
+    }
+  },
+  "mehrunes-dagon": {
+    "entries": [
+      "mehrunes-dagon"
+    ],
+    "looks": {
+      "mehrunes-dagon": "tes4"
+    }
+  },
+  "martin-septim": {
+    "entries": [
+      "martin-septim"
+    ],
+    "looks": {
+      "martin-septim": "lore"
+    }
+  },
+  "mankar-camoran": {
+    "entries": [
+      "mankar-camoran"
+    ],
+    "looks": {
+      "mankar-camoran": "tes4"
+    }
+  },
+  "alduin": {
+    "entries": [
+      "alduin"
+    ],
+    "looks": {
+      "alduin": "tes5"
+    }
+  },
+  "miraak": {
+    "entries": [
+      "miraak"
+    ],
+    "looks": {
+      "miraak": "tes5"
+    }
   }
 }

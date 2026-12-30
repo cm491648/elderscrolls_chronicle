@@ -2,13 +2,13 @@
 // A written topic (docs/superpowers/specs/2026-12-29-topic-story-map-design.md, decisions/topic-layout-1 and 2): the
 // head, a line of chapter links, then the chapters with a map beside them that follows the text
 // (src/scripts/story-map.ts). Where the chapters break for a comparison, a second map goes on below it.
-import { biographyUrl, eventUrl, glossaryUrl, withBase } from '../lib/paths';
-import { STORY_LAYERS } from '../lib/story-marks';
+import Story from './Story.astro';
+import StoryData from './StoryData.astro';
+import { biographyUrl, eventUrl, glossaryUrl } from '../lib/paths';
 import type { TopicArticle, TopicView } from '../lib/sections-data';
 import type { Lang } from '../lib/types';
 import { t } from '../i18n';
 import '../styles/biography.css';
-import '../styles/story.css';
 
 interface Props {
   lang: Lang;
@@ -18,8 +18,6 @@ interface Props {
 const { lang, topic, article: a } = Astro.props;
 const chapters = a.runs.flat();
 const perRow = chapters.length > 7 ? Math.ceil(chapters.length / 2) : chapters.length;
-// "<" would let a text close the script element.
-const data = JSON.stringify(a.map).replace(/</g, '\\u003c');
 ---
 <article class="bio topic">
   <header class="bio-in topic-top">
@@ -68,60 +66,7 @@ const data = JSON.stringify(a.map).replace(/</g, '\\u003c');
           </div>
         </section>
       )}
-      <div class="story">
-        <div class="story-text">
-          {i === 0 && <section class="chap story-open" id="opening" set:html={a.opening} />}
-          {run.map((c) => (
-            <section class="chap" id={c.id}>
-              <p class="ch-when">{c.when}</p>
-              <h2>{c.title}</h2>
-              {c.plate && (
-                <div class="ch-plate">
-                  {/* As the story plates: the caption names what is shown, so the picture itself is alt="". */}
-                  <figure>
-                    <img
-                      src={withBase(c.plate.src)}
-                      srcset={c.plate.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
-                      sizes="(max-width: 53.75em) calc(100vw - 44px), 36vw"
-                      width={c.plate.width}
-                      height={c.plate.height}
-                      loading="lazy"
-                      decoding="async"
-                      alt=""
-                    />
-                    <figcaption>{c.plate.caption}</figcaption>
-                  </figure>
-                </div>
-              )}
-              <div class="chap-body" set:html={c.html} />
-              {(c.event || c.more.length > 0) && (
-                <div class="ch-links">
-                  {c.event && <p class="ch-event"><a href={eventUrl(lang, c.event.id)}>{t(lang, 'seeEvent', { title: c.event.title })}</a></p>}
-                  {c.more.length > 0 && (
-                    <p class="ch-more"><span>{t(lang, 'lifeEvents')}</span>{c.more.map((e) => <a href={eventUrl(lang, e.id)}>{e.title}</a>)}</p>
-                  )}
-                </div>
-              )}
-              {c.notesHtml && (
-                <aside class="ch-notes" aria-label={`${t(lang, 'notes')}: ${c.title}`}>
-                  <h3>{t(lang, 'notes')}</h3>
-                  <Fragment set:html={c.notesHtml} />
-                </aside>
-              )}
-            </section>
-          ))}
-        </div>
-        {/* The pictures and marks repeat what the text and the card say, so only the card is read out. Without the
-            script the whole continent stands still. */}
-        <aside class="sm" aria-label={t(lang, 'storyMap')}>
-          <div class="sm-world" aria-hidden="true">
-            {STORY_LAYERS.map((l, n) => <img src={withBase(`/story-maps/${l.id}.webp`)} width="1536" height="1024" alt="" decoding="async" loading={i + n === 0 ? 'eager' : 'lazy'} />)}
-          </div>
-          <svg aria-hidden="true"></svg>
-          <div class="sm-names" aria-hidden="true"></div>
-          <div class="sm-card"></div>
-        </aside>
-      </div>
+      <Story lang={lang} chapters={run} opening={i === 0 ? a.opening : null} map={a.map} />
     </Fragment>
   ))}
   <footer class="bio-in bio-end">
@@ -149,8 +94,4 @@ const data = JSON.stringify(a.map).replace(/</g, '\\u003c');
     </div>
   </footer>
 </article>
-<script type="application/json" id="story-data" set:html={data} />
-<script>
-  import { startStories } from '../scripts/story-map';
-  startStories();
-</script>
+<StoryData map={a.map} />

@@ -96,6 +96,12 @@ export function biographyTitles(text) {
   };
 }
 
+/** A file's text for the title face: a story map's `text:` lines are its card's running text, in the body face. */
+function titlesOf(path) {
+  const text = readFileSync(path, 'utf-8');
+  return /[\\/]story-maps[\\/]/.test(path) ? text.replace(/^\s*text: \[.*$/gm, '') : text;
+}
+
 /**
  * Every code point the serif title face (Noto Serif TC 700) can be asked for: it sets names, never running text.
  * Event titles, glossary, people and place names (the term tooltip, map labels and the events-here popup), plus every
@@ -133,7 +139,7 @@ export function titleCodepoints(srcDir, { openings = true } = {}) {
       const p = join(d, entry.name);
       if (entry.isDirectory()) {
         if (p !== content) walk(p);
-      } else if (TEXT_FILES.has(extname(entry.name))) add(readFileSync(p, 'utf-8'));
+      } else if (TEXT_FILES.has(extname(entry.name))) add(titlesOf(p));
     }
   };
   walk(srcDir);

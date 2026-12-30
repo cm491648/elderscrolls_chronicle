@@ -1,7 +1,10 @@
 ---
 // A written biography (docs/superpowers/specs/2026-12-28-biography-chapters-design.md, decisions/bio-layout-1 to 3):
 // the person's name, facts and portrait, a line of chapter links, an opening, then the chapters. Styles in biography.css.
+// With steps in src/story-maps/lives/<person>.ts a map beside the text follows the person instead of the chapters' own layout.
 import PersonPortrait from './PersonPortrait.astro';
+import Story from './Story.astro';
+import StoryData from './StoryData.astro';
 import { portraitFor } from '../lib/people-art';
 import { eventUrl, glossaryUrl, topicUrl, withBase } from '../lib/paths';
 import type { BiographyView, PersonView } from '../lib/sections-data';
@@ -36,6 +39,7 @@ const { lang, person: p, bio } = Astro.props;
       {bio.chapters.map((c) => <li><a href={`#${c.id}`}><span>{c.when}</span>{c.title}</a></li>)}
     </ol>
   </nav>
+  {bio.map ? <Story lang={lang} chapters={bio.chapters} opening={bio.opening} map={bio.map} /> : <Fragment>
   <div class="bio-in bio-opening" set:html={bio.opening} />
   {bio.chapters.map((c) => {
     const notes = c.notesHtml && (
@@ -89,6 +93,7 @@ const { lang, person: p, bio } = Astro.props;
       </section>
     );
   })}
+  </Fragment>}
   <footer class="bio-in bio-end">
     <details class="bio-sources">
       <summary>{t(lang, 'sourcesCount', { n: bio.sources.length })}</summary>
@@ -115,3 +120,4 @@ const { lang, person: p, bio } = Astro.props;
     </div>
   </footer>
 </article>
+{bio.map && <StoryData map={bio.map} />}

@@ -220,7 +220,7 @@ const story: Record<string, Record<number, Step>> = {
       view: VVARDENFELL,
       when: ['第三紀元 417 年', '3E 417'],
       title: ['失去兩件工具', 'Two tools lost'],
-      text: ['阿瑪萊西亞與索薩·希爾丟了破碎之錘與哀鳴之刃。三神從此很少露面，灰燼風暴與疫病越過鬼牆。', 'Almalexia and Sotha Sil lost Sunder and Keening. From then on the three were rarely seen, and ash storms and sickness spread past the Ghostfence.'],
+      text: ['阿瑪萊西亞與索薩·希爾丟了錘子「離散」與短刃「哀慟」。三神從此很少露面，灰燼風暴與疫病越過鬼牆。', 'Almalexia and Sotha Sil lost Sunder and Keening. From then on the three were rarely seen, and ash storms and sickness spread past the Ghostfence.'],
       marks: [
         { t: 'haze', at: RED, r: 250 },
         { ...FENCE, still: true },
@@ -274,7 +274,7 @@ const story: Record<string, Record<number, Step>> = {
       view: [1880, 280, 2340, 720],
       when: ['第三紀元 427 年', '3E 427'],
       title: ['尼瑞瓦因擊敗達格斯·烏爾', 'The Nerevarine defeats Dagoth Ur'],
-      text: ['英雄帶著幽魂護手穿過鬼牆，奪回錘與刃，解開束縛心臟的魔法。達格斯·烏爾死去，三神也失去力量的來源。', 'With Wraithguard in hand the hero passed the Ghostfence, won back the hammer and the blade, and undid the enchantments that bound the Heart. Dagoth Ur died, and the three lost the source of their power.'],
+      text: ['英雄帶著護手「怨靈守衛」穿過鬼牆，奪回錘與刃，解開束縛心臟的魔法。達格斯·烏爾死去，三神也失去力量的來源。', 'With Wraithguard in hand the hero passed the Ghostfence, won back the hammer and the blade, and undid the enchantments that bound the Heart. Dagoth Ur died, and the three lost the source of their power.'],
       event: 'nerevarine-defeats-dagoth-ur',
       marks: [
         { ...FENCE, still: true },

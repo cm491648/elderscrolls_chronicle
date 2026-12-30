@@ -112,8 +112,22 @@ describe('font-subset', () => {
       }
     }
     // The title face takes every UI string (zh-tw.json), so it grows with the footer too: 826 of 2,062 after the
-    // analytics note (decisions/analytics), 1,051 of 2,167 with the openings of 7 biographies. The bound only catches a title face that has become the body's.
-    expect(title.size).toBeLessThan(body.length * 0.55);
+    // analytics note (decisions/analytics), 1,051 of 2,167 with the openings of 7 biographies, 1,374 of 2,318
+    // (289 KB against 366 KB) with 13 biographies and 5 topics. The bound only catches a title face that has become the body's.
+    expect(title.size).toBeLessThan(body.length * 0.65);
+  });
+
+  test("a story map's titles and names are in the title face, its cards' running text only in the body face", () => {
+    const title = new Set(chineseFaceText(titleCodepoints('src')));
+    const body = new Set(chineseFaceText(collectCodepoints('src')));
+    const maps = readdirSync('src/story-maps', { recursive: true, encoding: 'utf-8' }).filter((f) => f.endsWith('.ts'));
+    expect(maps.length).toBeGreaterThan(1);
+    for (const f of maps) {
+      for (const line of readFileSync(`src/story-maps/${f}`, 'utf-8').split('\n')) {
+        const held = /^\s*text: \[/.test(line) ? body : title;
+        for (const ch of line) if (ch.codePointAt(0)! >= 0xa0) expect(held.has(ch.codePointAt(0)!), `${f}: ${ch}`).toBe(true);
+      }
+    }
   });
 
   test('bold sans holds every term and note heading the stories set in bold, and far fewer characters than the body', () => {
@@ -132,8 +146,8 @@ describe('font-subset', () => {
       }
     }
     expect(checked).toBeGreaterThan(300);
-    // 1,121 of 2,221 with the facts and note labels of 13 biographies. The bound only catches a bold face that has become the body's.
-    expect(bold.size).toBeLessThan(chineseFaceText(collectCodepoints('src')).length * 0.55);
+    // 1,121 of 2,221 with the facts and note labels of 13 biographies, 1,358 of 2,318 (218 KB) with 5 topics. The bound only catches a bold face that has become the body's.
+    expect(bold.size).toBeLessThan(chineseFaceText(collectCodepoints('src')).length * 0.65);
   });
 
   test("a biography's opening and headings are in the title face, its facts in bold sans", () => {

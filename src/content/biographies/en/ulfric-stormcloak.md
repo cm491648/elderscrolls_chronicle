@@ -22,6 +22,18 @@ sources:
   - title: "Skyrim: Ulfric Stormcloak (dialogue)"
     kind: game
     url: https://en.uesp.net/wiki/Skyrim:Ulfric_Stormcloak
+  - title: "Lore: Battle of the Red Ring"
+    kind: web
+    url: https://en.uesp.net/wiki/Lore:Battle_of_the_Red_Ring
+  - title: "Lore: Stormcloak Rebellion"
+    kind: web
+    url: https://en.uesp.net/wiki/Lore:Stormcloak_Rebellion
+  - title: "Skyrim: Galmar Stone-Fist (dialogue)"
+    kind: game
+    url: https://en.uesp.net/wiki/Skyrim:Galmar_Stone-Fist
+  - title: "Skyrim: Legate Rikke (dialogue)"
+    kind: game
+    url: https://en.uesp.net/wiki/Skyrim:Legate_Rikke
   - title: "Pocket Guide to the Empire, 1st Edition: Cyrodiil"
     kind: book
     url: https://en.uesp.net/wiki/Lore:Pocket_Guide_to_the_Empire,_1st_Edition/Cyrodiil
@@ -41,7 +53,7 @@ chapters:
   - { id: block, event: return-of-alduin }
   - { id: unwritten }
 ---
-{{skyrim}} is the northernmost province of the continent of {{tamriel}}, a cold land of mountains, home of the tall and warlike {{nords}}. It is divided into nine holds, each with its own jarl. The jarls met in the {{moot}} to choose a High King over them all, and the High King owed loyalty to the emperor in the {{imperial-city}}. The god the Nords loved best was {{talos}}. As the *Pocket Guide to the Empire* tells it, he had grown up in Skyrim and learned war there. He founded the Empire, and after his death he was worshipped as a god.
+{{skyrim}} is the northernmost province of the continent of {{tamriel}}, a cold land of mountains, home of the tall and warlike {{nords}}. It is divided into nine holds, each with its own jarl. The jarls met in the {{moot}} to choose a High King over them all, and the High King owed loyalty to the emperor in the {{imperial-city}}. {{talos}} was a god especially dear to many Nords. As the *Pocket Guide to the Empire* tells it, he had grown up in Skyrim and learned war there. He founded the Empire, and after his death he was worshipped as a god.
 
 By the {{era-fourth}} the Empire was not what it had been. In the southwest the {{thalmor}}, the government of the high elves, grew stronger year by year. They held that no mortal could become a god, and they would not tolerate Talos. {{ulfric-stormcloak}} was born in this age, the son of Hoag, jarl of the old eastern city of {{windhelm}}. He would lead half of Skyrim against the Empire. Some honored him as a hero, and others called him nothing but ambitious.
 
@@ -59,12 +71,19 @@ In 171 the elves invaded the Empire and the {{great-war}} broke out. When the ne
 
 It was a lie. The city had been lost before he broke. The Thalmor's own file on him is plain about it: they wanted him to believe that he had caused its fall, and then they let him escape, because he would be of use to them later.
 
-Ulfric did not know this. He went back to the army and fought in the {{battle-of-the-red-ring}}, which won the capital back in 175. At the end of that year the emperor, {{titus-mede-ii}}, signed the {{white-gold-concordat}} and agreed to forbid the worship of {{talos}} throughout the Empire. Many Nords who had fought for him felt betrayed.
+Ulfric did not know this. He went back to the army. In the spring of 175 the Empire struck back to retake its capital, in what came to be called the {{battle-of-the-red-ring}}. The Nords paid a terrible price for it.
+
+Skyrim had been sending its legions south since long before the city fell. In 173 they came to strengthen the capital. When the emperor, {{titus-mede-ii}}, gave it up the next year and broke out to the north, it was again troops from Skyrim who came to meet him. And in the counterattack the eastern army, under General Jonna, was made up mostly of Nords. They fought their way along the shore of the lake, forced the crossing of the great river within two days, and held when the elves threw troops at them from two cities. By the fifth day the elves in the capital were surrounded. When they tried to break out to the south, they found these same battered soldiers in their way. They locked their shields into a wall, and nobody got through. The city was won back, but in the whole Imperial army no legion had more than half its men fit to fight. While the Nords bled in the south, their homeland paid as well. With its garrisons gone, {{the-reach}} in the west of Skyrim fell to a rising of its native people.
+
+For all this they did not get a victor's peace. At the end of the year the emperor signed the {{white-gold-concordat}}, on almost the same terms that the elves had demanded before the war. One of them was that the worship of {{talos}} was forbidden throughout the Empire. To the Nords Talos was no distant god. He had been a mortal man, had grown up in Skyrim, had won this Empire with his own hands and become a god only after his death. He was their own hero. Now the Empire was saved, and the people who had saved it were no longer allowed to pray to their own god. They had won, and it was their faith that was handed over in exchange for peace.
+
+The Nords saw it as a betrayal. Years later Ulfric still said that Nords without number had died for the Empire, and all that came of it was that the emperor kept his throne and Skyrim was sold to the Thalmor. He spoke of holding dying comrades in his arms far from home, and hearing them whisper the names of their wives and children with their last breath. He and the few who came home, he said, had found a country grown strange to them, and a people made poor to pay the Empire's debts. His comrade Galmar Stone-Fist said that the Empire had died on the day it signed. Not every veteran thought so. Rikke, a Nord who had fought at their side, stayed with the Legion and believed that Skyrim needed the Empire. Ulfric took the other road. If the Empire would not bleed for the Nords, the Nords need not bleed for the Empire.
 
 ### Notes
 
 - **The file.** The Thalmor listed him as an "uncooperative" asset and claimed to have been in contact with him after the war. They did not want either side to win the civil war in Skyrim, the file says, only for it to go on.
-- **What he fought for.** He later said that he fought for the men he had held in his arms as they died on foreign soil.
+- **A ban with little force.** In Skyrim the Imperial officials at first mostly looked the other way. The arrests began in earnest after what happened at Markarth the next year.
+- **The jarls knew.** When the jarls of Skyrim learned of the terms, they were paid compensation.
 
 ## Markarth | 4E 176
 

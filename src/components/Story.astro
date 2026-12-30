@@ -1,0 +1,73 @@
+---
+// Chapters with a map beside them that follows the text (src/scripts/story-map.ts): a topic's (Topic.astro), or a life's
+// (Biography.astro). The page also needs one StoryData.astro.
+import { eventUrl, withBase } from '../lib/paths';
+import type { TopicChapter } from '../lib/sections-data';
+import type { ClientStory } from '../lib/story-marks';
+import type { Lang } from '../lib/types';
+import { t } from '../i18n';
+import '../styles/story.css';
+
+interface Props {
+  lang: Lang;
+  chapters: TopicChapter[];
+  /** Null where the story goes on after a break. */
+  opening: string | null;
+  map: ClientStory;
+}
+const { lang, chapters, opening, map } = Astro.props;
+---
+<div class="story">
+  <div class="story-text">
+    {opening !== null && <section class="chap story-open" id="opening" set:html={opening} />}
+    {chapters.map((c) => (
+      <section class="chap" id={c.id}>
+        <p class="ch-when">{c.when}</p>
+        <h2>{c.title}</h2>
+        {c.plate && (
+          <div class="ch-plate">
+            {/* As the story plates: the caption names what is shown, so the picture itself is alt="". */}
+            <figure>
+              <img
+                src={withBase(c.plate.src)}
+                srcset={c.plate.srcset.map((s) => `${withBase(s.href)} ${s.width}w`).join(', ')}
+                sizes="(max-width: 53.75em) calc(100vw - 44px), 36vw"
+                width={c.plate.width}
+                height={c.plate.height}
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <figcaption>{c.plate.caption}</figcaption>
+            </figure>
+          </div>
+        )}
+        <div class="chap-body" set:html={c.html} />
+        {(c.event || c.more.length > 0) && (
+          <div class="ch-links">
+            {c.event && <p class="ch-event"><a href={eventUrl(lang, c.event.id)}>{t(lang, 'seeEvent', { title: c.event.title })}</a></p>}
+            {c.more.length > 0 && (
+              <p class="ch-more"><span>{t(lang, 'lifeEvents')}</span>{c.more.map((e) => <a href={eventUrl(lang, e.id)}>{e.title}</a>)}</p>
+            )}
+          </div>
+        )}
+        {c.notesHtml && (
+          <aside class="ch-notes" aria-label={`${t(lang, 'notes')}: ${c.title}`}>
+            <h3>{t(lang, 'notes')}</h3>
+            <Fragment set:html={c.notesHtml} />
+          </aside>
+        )}
+      </section>
+    ))}
+  </div>
+  {/* The pictures and marks repeat what the text and the card say, so only the card is read out. Without the
+      script the whole continent stands still. */}
+  <aside class="sm" aria-label={t(lang, 'storyMap')}>
+    <div class="sm-world" aria-hidden="true">
+      {map.layers.map((l, n) => <img src={withBase(`/story-maps/${l.id}.webp`)} width="1536" height="1024" alt="" decoding="async" loading={opening !== null && n === 0 ? 'eager' : 'lazy'} />)}
+    </div>
+    <svg aria-hidden="true"></svg>
+    <div class="sm-names" aria-hidden="true"></div>
+    <div class="sm-card"></div>
+  </aside>
+</div>

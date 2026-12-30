@@ -2,14 +2,24 @@
 // (storyMapFor); src/scripts/story-map.ts draws it. The steps are written in src/story-maps/<topic>.ts.
 import { OFFICIAL_MAPS } from '../components/MapView/shapes';
 import { withBase } from './paths';
-import { LAYER_FADES, STORY_LAYERS, type Both, type ClientStory, type Mark, type StoryMap } from './story-marks';
+import { STORY_LAYERS, type Both, type ClientStory, type Mark, type Step, type StoryLayer, type StoryMap } from './story-marks';
 import type { Lang, Province } from './types';
 
 const stories = import.meta.glob<{ default: StoryMap }>('../story-maps/*.ts', { eager: true });
 export const storyMapOf = (topic: string): StoryMap | null => stories[`../story-maps/${topic}.ts`]?.default ?? null;
+const lives = import.meta.glob<{ default: StoryMap }>('../story-maps/lives/*.ts', { eager: true });
+/** The map that follows a person through their biography, if it has one. */
+export const lifeMapOf = (person: string): StoryMap | null => lives[`../story-maps/lives/${person}.ts`]?.default ?? null;
 
 /** The key of a paragraph's step, on its `<p>` and in ClientStory.steps. */
 export const stepKey = (chapter: string, paragraph: number | string) => `${chapter}-${paragraph}`;
+
+/**
+ * The painted maps a step may be seen on: those that reach into its view, from the view's own width up to half as wide
+ * again, for a window of another shape.
+ */
+export const layersOf = ([x0, y0, x1, y1]: Step['view']): StoryLayer[] =>
+  STORY_LAYERS.filter(({ box, fade }) => !fade || (x1 - x0 < fade[1] && box[0] < x1 && box[2] > x0 && box[1] < y1 && box[3] > y0));
 
 /** A province's outlines in world units. */
 function outline(id: Province): [number, number][][] {
@@ -24,7 +34,7 @@ function outline(id: Province): [number, number][][] {
 export function storyMapFor(
   story: StoryMap,
   lang: Lang,
-  names: { person: (id: string) => string; event: (id: string) => { href: string; title: string }; seeEvent: (title: string) => string },
+  names: { person: (id: string) => string; event: (id: string) => { href: string; title: string }; seeEvent: (title: string) => string; sketch: string },
 ): ClientStory {
   const say = (b: Both) => b[lang === 'zh-tw' ? 0 : 1];
   const steps: ClientStory['steps'] = {};
@@ -52,5 +62,6 @@ export function storyMapFor(
       };
     }
   }
-  return { steps, layers: STORY_LAYERS.map(({ box }) => ({ box })), fades: LAYER_FADES, regions, people };
+  const used = new Set(Object.values(steps).flatMap((s) => layersOf(s.view)));
+  return { steps, layers: STORY_LAYERS.filter((l) => used.has(l)), regions, people, sketch: names.sketch };
 }

@@ -13,8 +13,8 @@ async function expectNoSeriousIssues(page: Page, what: string) {
 
 for (const path of [
   '/en/', '/zh-tw/', '/en/events/great-war/', '/zh-tw/events/great-war/',
-  '/zh-tw/topics/', '/en/topics/', '/en/topics/great-war/', '/zh-tw/topics/tribunal/', '/en/topics/tribunal/', '/zh-tw/biographies/', '/en/biographies/', '/en/biographies/tiber-septim/',
-  '/zh-tw/biographies/nerevar/', '/en/biographies/dagoth-ur/',
+  '/zh-tw/topics/', '/en/topics/', '/en/topics/great-war/', '/en/topics/aldmeri-dominion/', '/zh-tw/topics/tribunal/', '/en/topics/tribunal/', '/zh-tw/biographies/', '/en/biographies/', '/en/biographies/tiber-septim/',
+  '/zh-tw/biographies/nerevar/', '/zh-tw/biographies/nerevarine/', '/en/biographies/nerevarine/', '/en/biographies/dagoth-ur/',
   '/zh-tw/glossary/', '/en/glossary/', '/zh-tw/about/',
 ]) {
   test(`${path} has no serious accessibility problem`, async ({ page }) => {

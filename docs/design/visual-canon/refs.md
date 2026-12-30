@@ -128,7 +128,7 @@
 | ashlanders-tes3-1 | ashlanders | https://images.uesp.net/9/9a/MW-npc-Sinnammu_Mirpal.jpg | 晨風的灰燼人智者辛娜穆·米帕爾 |
 | ashlanders-tes3-2 | ashlanders | https://images.uesp.net/8/81/MW-concept-Ashlanders_hunting_netch.jpg | 晨風官方概念圖：灰燼人獵捕奈奇 |
 | ashlanders-eso-1 | ashlanders | https://images.uesp.net/3/3e/ON-concept-Ashlander_Armor.jpg | ESO 官方概念圖：灰燼人鎧甲 |
-| blades-tes4-1 | blades | https://images.uesp.net/9/9d/OB-npc-Jauffre-Blades_Armor.jpg | 遺忘之都雲頂神殿穿刀鋒衛士鎧甲的喬佛 |
+| blades-tes4-1 | blades | https://images.uesp.net/9/9d/OB-npc-Jauffre-Blades_Armor.jpg | 遺忘之都雲霄神殿穿刀鋒衛士鎧甲的喬佛 |
 | blades-tes4-2 | blades | https://images.uesp.net/4/44/OB-concept-Blades_Armor.jpg | 遺忘之都官方概念圖：刀鋒衛士鎧甲 |
 | blades-tes5-1 | blades | https://images.uesp.net/5/5f/SR-item-Blades_Armor_Male.jpg | 天際刀鋒衛士鎧甲（男性） |
 | daggerfall-covenant-eso-1 | daggerfall-covenant | https://images.uesp.net/1/1d/ON-concept-Daggerfall_Covenant-4500x2040.jpg | ESO 官方繪圖：匕落公約陣營 |
@@ -226,7 +226,7 @@
 | skyrim-landscape-tes5-1 | skyrim-landscape | https://images.uesp.net/1/12/SR-place-Druadach_Mountains.jpg | 天際的德魯阿達山脈 |
 | skyrim-landscape-tes5-2 | skyrim-landscape | https://images.uesp.net/a/a7/SR-place-Winterhold_%28region%29.jpg | 天際冬堡地區：雪原與海岸 |
 | skyrim-town-tes5-1 | skyrim-town | https://images.uesp.net/a/a1/SR-place-Helgen.jpg | 天際的海爾根：石牆、木屋、石塔 |
-| skyrim-town-tes5-2 | skyrim-town | https://images.uesp.net/5/5f/SR-place-Riverwood.jpg | 天際的溪木鎮：木造屋舍 |
+| skyrim-town-tes5-2 | skyrim-town | https://images.uesp.net/5/5f/SR-place-Riverwood.jpg | 天際的河木鎮：木造屋舍 |
 | solitude-tes5-1 | solitude | https://images.uesp.net/9/98/SR-place-Solitude_02.jpg | 天際的獨孤城：拱橋上的城市 |
 | solitude-tes5-2 | solitude | https://images.uesp.net/b/ba/SR-place-Blue_Palace.jpg | 天際獨孤城的藍宮 |
 | sovngarde-tes5-1 | sovngarde | https://images.uesp.net/7/76/SR-place-Sovngarde.jpg | 天際的沉睡淨土 |
@@ -405,3 +405,25 @@
 | palace-of-the-kings-tes5-1 | palace-of-the-kings | https://images.uesp.net/5/51/SR-interior-Palace_of_the_Kings.jpg | 天際風舵城諸王宮殿大廳：灰藍石牆、藍色三角旗、長桌、藍地毯、盡頭的石王座（與 nordic-hall-tes5-2 同一張圖，本地已有） |
 | palace-of-the-kings-tes5-2 | palace-of-the-kings | https://images.uesp.net/6/6e/SR-npc-Ulfric_Stormcloak.jpg | 天際的烏弗瑞克坐在石王座上：整塊石頭雕成、扶手有結繩紋方板、椅背與座面鋪藍綠色長毯（與 ulfric-stormcloak-tes5-1 同一張圖，本地已有） |
 | cavern-of-the-incarnate-tes3-1 | cavern-of-the-incarnate | https://images.uesp.net/1/18/MW-interior-Cavern_of_the_Incarnate.jpg | 晨風化身洞窟裡的阿祖拉巨像：盤坐、斜披長巾、雙手垂放在膝前；鐘乳石與發光蘑菇 |
+| skyforge-tes5-1 | skyforge | https://images.uesp.net/9/9f/SR-place-Skyforge.jpg | 天際的天空熔爐：鷹首石像與爐盆 |
+| alduins-wall-tes5-1 | alduins-wall | https://images.uesp.net/6/62/SR-quest-Alduin%27s_Wall.jpg | 天際的奧杜因之牆 |
+| alduins-wall-tes5-2 | alduins-wall | https://images.uesp.net/1/1f/SR-concept-Alduin%27s_Wall.jpg | 天際官方概念圖：奧杜因之牆的浮雕 |
+| alduins-wall-tes5-3 | alduins-wall | https://images.uesp.net/7/71/SR-place-Sky_Haven_Temple_02.jpg | 天際的天空避風港神殿外觀（畫面偏綠；內部以條目文字為準） |
+| barenziah-lore-1 | barenziah | https://images.uesp.net/2/21/LG-cardart-Queen_Barenziah_02.jpg | 上古卷軸：傳奇官方卡圖：巴倫齊亞女王 |
+| barenziah-tes3-1 | barenziah | https://images.uesp.net/b/ba/TR-npc-Barenziah.jpg | 晨風《審判席》的太后巴倫齊亞 |
+| mankar-camoran-tes4-1 | mankar-camoran | https://images.uesp.net/a/ad/OB-npc-Mankar_Camoran.jpg | 遺忘之都的曼卡·卡莫蘭 |
+| cloud-ruler-temple-tes4-1 | cloud-ruler-temple | https://images.uesp.net/9/9d/OB-place-Cloud_Ruler_Temple.jpg | 遺忘之都的雲霄神殿外觀 |
+| bruma-tes4-1 | bruma | https://images.uesp.net/e/ed/OB-place-Bruma.jpg | 遺忘之都的布魯瑪全景 |
+| general-tullius-tes5-1 | general-tullius | https://images.uesp.net/1/13/SR-npc-General_Tullius.jpg | 天際的圖留斯將軍全身照 |
+| elisif-tes5-1 | elisif | https://images.uesp.net/a/a9/SR-npc-Elisif_the_Fair.jpg | 天際的艾莉西芙全身照 |
+| odahviing-tes5-1 | odahviing | https://images.uesp.net/f/f3/SR-creature-Odahviing.jpg | 天際飛行中的傲達威英：紅鱗黑刺 |
+| odahviing-tes5-2 | odahviing | https://images.uesp.net/c/c1/SR-creature-Odahviing_02.jpg | 天際載入畫面的傲達威英，月亮前方，光線偏藍紫 |
+| dragonsreach-tes5-1 | dragonsreach | https://images.uesp.net/5/5c/SR-interior-Dragonsreach_Great_Porch.jpg | 天際龍臨堡的大露臺：木拱頂、懸在上方的捕龍木軛 |
+| dragonsreach-tes5-2 | dragonsreach | https://images.uesp.net/0/0e/SR-place-Dragonsreach.jpg | 天際龍臨堡外觀 |
+| oculory-tes5-1 | oculory | https://images.uesp.net/0/03/SR-interior-Tower_of_Mzark.jpg | 天際姆扎克之塔的穹頂機關：藍玻璃、銅環、綠色透鏡 |
+| oculory-tes5-2 | oculory | https://images.uesp.net/e/e1/SR-quest-Elder_Knowledge_07.jpg | 天際黑境裡的姆扎克之塔外觀：圓石塔、門上有金色人臉浮雕 |
+| oculory-tes5-3 | oculory | https://images.uesp.net/0/00/SR-place-Blackreach.jpg | 天際的黑境：發藍光的巨大蘑菇與矮人建築 |
+| dragon-cult-lore-1 | dragon-cult | https://images.uesp.net/f/f1/SR-item-Morokei.jpg | 天際的龍祭司面具「莫洛凱」：閉眼長臉、額頭同心弧線 |
+| dragon-cult-lore-2 | dragon-cult | https://images.uesp.net/a/a8/SR-item-Krosis.jpg | 天際的龍祭司面具「克羅西斯」：同一造型，銅綠色金屬 |
+| dragon-cult-lore-3 | dragon-cult | https://images.uesp.net/5/50/SR-item-Dukaan.jpg | 天際《龍裔》的面具「杜坎」：帶尖刺的龍臉造型，索瑟海姆三名祭司的面具 |
+| high-hrothgar-tes5-2 | high-hrothgar | https://images.uesp.net/1/16/SR-quest-Season_Unending.jpg | 天際的停戰會議：高吼修道院內的橢圓石桌、中央火盆、兩軍分坐兩側 |
