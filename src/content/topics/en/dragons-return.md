@@ -184,13 +184,14 @@ chapters:
   - { id: solstheim, event: miraak-returns }
 ---
 
-> Misrule will spread like weeds to every corner of the earth.
->
-> The giant of brass will rise to his feet, and the days will lose their order. The red mountain will roar, and three gods who are gods no more will not hold it back. The white tower will be taken in the heart of the Empire, when the throne of the dragon's blood has long stood empty.
->
-> Last comes the mountain of snow. Beneath it there will be no king, only kin against kin, and the north will run red.<br>"The World-Eater wakes, and the Wheel turns upon the Last Dragonborn."
+> When misrule takes its place at the eight corners of the world<br>
+> When the Brass Tower walks and Time is reshaped<br>
+> When the thrice-blessed fail and the Red Tower trembles<br>
+> When the Dragonborn Ruler loses his throne, and the White Tower falls<br>
+> When the Snow Tower lies sundered, kingless, bleeding<br>
+> The World-Eater wakes, and the Wheel turns upon the Last Dragonborn.
 
-This is a prophecy of the end of the world, told on the continent of {{tamriel}}. It is retold here from the verses in *The Book of the Dragonborn*. Only the last line is quoted as it stands there. The black dragon is {{alduin}}. The {{nords}}, the human people of {{skyrim}} in the far north, call him the World-Eater. At the end of each age, they believe, he comes and swallows the world. The person at the end of the story is a {{dragonborn}}, a mortal born with the soul of a dragon.
+This prophecy appears at the end of *The Book of the Dragonborn*. The black dragon is {{alduin}}. The {{nords}}, the human people of {{skyrim}} in the far north, call him the World-Eater. At the end of each age, they believe, he comes and swallows the world. The person at the end of the story is a {{dragonborn}}, a mortal born with the soul of a dragon.
 
 The forefathers of the Nords had once taken dragons for gods, and priests had governed the people for them. Then people overthrew the dragons, but two debts were left unpaid. One was Alduin, who had not died and had only been driven out of that age. The other was a priest, the first Dragonborn in history. He had not died either.
 
