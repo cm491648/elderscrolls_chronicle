@@ -29,6 +29,18 @@ const uriel: Both = ['尤利爾七世', 'Uriel VII'];
 const inOblivion: Both = ['囚禁在湮滅', 'Held in Oblivion'];
 const prisoner = { t: 'inset', who: 'uriel-septim-vii', name: uriel, where: inOblivion } as const;
 
+export const staffFragments: Step['marks'] = [
+  place(CITY, imperialCity, 's'),
+  route([[1560, 880], [1450, 600], [1350, 350]], 'grey'),
+  route([[1550, 880], [1200, 640], [880, 440]], 'grey', { d: 0.15 }),
+  route([[1540, 900], [1230, 780], [930, 720]], 'grey', { d: 0.3 }),
+  route([[1540, 940], [1100, 1100], [600, 1290]], 'grey', { d: 0.45 }),
+  route([[1550, 950], [1330, 1150], [1110, 1320]], 'grey', { d: 0.6 }),
+  route([[1580, 960], [1560, 1260], [1540, 1530]], 'grey', { d: 0.75 }),
+  route([[1615, 953], [1830, 1180], [2020, 1400]], 'grey', { d: 0.9 }),
+  route([[1612, 895], [1880, 700], [2090, 480]], 'grey', { d: 1.05 }),
+];
+
 const story: Record<string, Record<number, Step>> = {
   opening: {
     0: {
@@ -113,17 +125,7 @@ const story: Record<string, Record<number, Step>> = {
       when: ['第三紀元 389 年', '3E 389'],
       title: ['法杖拆成八塊', 'The Staff in eight pieces'],
       text: ['薩恩抽乾法杖的力量，把碎片分藏到八個省。', 'Tharn drained the Staff and hid the pieces in eight provinces.'],
-      marks: [
-        place(CITY, imperialCity, 's'),
-        route([[1560, 880], [1450, 600], [1350, 350]], 'grey'),
-        route([[1550, 880], [1200, 640], [880, 440]], 'grey', { d: 0.15 }),
-        route([[1540, 900], [1230, 780], [930, 720]], 'grey', { d: 0.3 }),
-        route([[1540, 940], [1100, 1100], [600, 1290]], 'grey', { d: 0.45 }),
-        route([[1550, 950], [1330, 1150], [1110, 1320]], 'grey', { d: 0.6 }),
-        route([[1580, 960], [1560, 1260], [1540, 1530]], 'grey', { d: 0.75 }),
-        route([[1615, 953], [1830, 1180], [2020, 1400]], 'grey', { d: 0.9 }),
-        route([[1612, 895], [1880, 700], [2090, 480]], 'grey', { d: 1.05 }),
-      ],
+      marks: staffFragments,
     },
   },
   queen: {

@@ -1,3 +1,4 @@
+import { staffFragments } from './imperial-simulacrum';
 import { army, land, note, person, place, route, type Both, type Point, type Step, type StoryMap } from '../lib/story-marks';
 
 const CITY: Point = [1580, 914];
@@ -47,13 +48,11 @@ const story: Record<string, Record<number, Step>> = {
   opening: {
     0: {
       view: TAMRIEL,
-      when: ['古老的預言', 'An old prophecy'],
-      title: ['末日之前', 'Before the end'],
-      text: ['預言說，先是昏君的惡行傳遍世界，接著是一座座的塔。', 'First comes misrule in every corner of the world, says the prophecy, and then the towers.'],
-      marks: [
-        { t: 'haze', at: [1440, 1000], r: 520 },
-        land([1440, 1000], ['泰姆瑞爾', 'Tamriel']),
-      ],
+      when: ['第三紀元 389 年', '3E 389'],
+      title: ['世界八方', 'The eight corners of the world'],
+      text: ['賈加·薩恩用混沌之杖囚禁皇帝，冒名登上王座。為了不讓人救出皇帝，他將法杖拆成八段，分藏在泰姆瑞爾的八個行省。', 'Jagar Tharn used the Staff of Chaos to imprison the Emperor and took his place on the throne. To prevent a rescue, he broke the Staff into eight pieces and hid one in each of eight provinces.'],
+      event: 'imperial-simulacrum',
+      marks: staffFragments,
     },
     1: {
       view: TAMRIEL,
@@ -259,19 +258,24 @@ const story: Record<string, Record<number, Step>> = {
     },
     1: {
       view: TAMRIEL,
-      when: ['第三紀元 389 年–約 417 年', '3E 389 – about 417'],
-      title: ['第一、二道徵兆', 'The first and second signs'],
-      text: ['法杖的八段散落各地；西方的黃銅巨人扭曲了時間。', 'The eight pieces of the staff lay all over the continent. In the west the giant of brass bent time.'],
+      when: ['第三紀元 389–399 年', '3E 389–399'],
+      title: ['第一道徵兆：亂政', 'The first sign: Misrule'],
+      text: ['假皇帝在帝都坐了十年王座。一名囚犯走遍八省，找齊八段混沌之杖，才救出了尤利爾七世。', 'For ten years an impostor sat on the throne. A prisoner crossed eight provinces to recover the pieces of the Staff of Chaos and free Uriel VII.'],
+      event: 'imperial-simulacrum',
+      marks: staffFragments,
+    },
+    2: {
+      view: TAMRIEL,
+      when: ['第三紀元約 417 年', 'Around 3E 417'],
+      title: ['第二道徵兆：黃銅之塔', 'The second sign: The Brass Tower'],
+      text: ['黃銅巨人甦醒，西方七股勢力同時號令它，彼此矛盾的結局同時成真。', 'The brass giant woke. Seven powers in the west commanded it at once, and conflicting outcomes all came to pass.'],
       event: 'warp-in-the-west',
       marks: [
-        { t: 'pulse', at: CITY, r: 90, tone: 'red' },
-        person('uriel-septim-vii', [1580, 780], 'n'),
-        place(CITY, ['帝都', 'Imperial City'], 's'),
         { t: 'haze', at: [650, 620], r: 170, d: 0.6 },
         note([700, 700], ['西方扭曲', 'Warp in the West'], { d: 0.8 }),
       ],
     },
-    2: {
+    3: {
       view: [1700, 200, 2560, 900],
       when: ['第三紀元 427 年–第四紀元 5 年', '3E 427 – 4E 5'],
       title: ['第三道徵兆', 'The third sign'],
@@ -284,7 +288,7 @@ const story: Record<string, Record<number, Step>> = {
         place([2108, 425], ['紅山', 'Red Mountain'], 'n', { d: 1.2 }),
       ],
     },
-    3: {
+    4: {
       view: TAMRIEL,
       when: ['第三紀元 433 年–第四紀元 174 年', '3E 433 – 4E 174'],
       title: ['第四道徵兆', 'The fourth sign'],
@@ -295,7 +299,7 @@ const story: Record<string, Record<number, Step>> = {
         place(CITY, ['白塔：白金塔', 'White Tower: White-Gold'], 's'),
       ],
     },
-    4: {
+    5: {
       view: SKYRIM,
       when: ['第四紀元 174 年以後', 'After 4E 174'],
       title: ['只差最後一道', 'One sign left'],

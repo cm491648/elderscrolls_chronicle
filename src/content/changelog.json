@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-01",
+    "en": "The first line of the Dragon War prophecy now traces the eight pieces of the Staff of Chaos across Tamriel and links to the Imperial Simulacrum.",
+    "zh-tw": "〈巨龍戰爭〉預言首句的地圖畫出混沌之杖八段碎片的去向，並連到賈加·薩恩冒充皇帝的事件。"
+  },
+  {
+    "date": "2027-01-01",
     "en": "Topics and biographies now highlight the opening passage when the full map comes into view.",
     "zh-tw": "專題與傳記的敘事地圖完整進入畫面後，才會標亮開頭段落。"
   },
