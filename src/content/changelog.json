@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-01",
+    "en": "Chapter links in topics and biographies now show the first map scene. On short screens the timeline leaves room for the event map and its controls.",
+    "zh-tw": "從目錄跳到專題或傳記的章節時，地圖會從第一段開始。橫向手機上也能看見事件地圖和工具列。"
+  },
+  {
+    "date": "2027-01-01",
     "en": "The first line of the Dragon War prophecy now traces the eight pieces of the Staff of Chaos across Tamriel and links to the Imperial Simulacrum.",
     "zh-tw": "〈巨龍戰爭〉預言首句的地圖畫出混沌之杖八段碎片的去向，並連到賈加·薩恩冒充皇帝的事件。"
   },

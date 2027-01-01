@@ -6,7 +6,7 @@
 /* The story: the text on the left, the map beside it for as long as the text runs; on a phone the map stays on top. */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--gilt); }
 /* Align the opening with the reading line when the map first sticks. */
-.story-text { padding: 50vh clamp(24px, 3.4vw, 56px) 20vh max(clamp(16px, 4vw, 40px), calc((100vw - 96rem) / 2)); }
+.story-text { --reading-line: 50svh; padding: 50vh clamp(24px, 3.4vw, 56px) 20vh max(clamp(16px, 4vw, 40px), calc((100vw - 96rem) / 2)); padding-top: var(--reading-line); }
 .sm { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #65798d; border-left: 1px solid var(--ink); contain: strict; }
 /* Without the script: the whole continent, standing still. */
 .sm-world img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -18,7 +18,8 @@
 .sm-names > * { position: absolute; left: 0; top: 0; width: 0; height: 0; }
 
 .chap + .chap { margin-top: clamp(72px, 12vh, 130px); }
-.chap { scroll-margin-top: 24px; }
+/* The root already adds 12px of scroll padding. */
+.story .chap { scroll-margin-top: calc(var(--reading-line) - 12px); }
 .story .chap h2 { margin: 0 0 14px; font-size: clamp(1.6rem, 3vw, 2rem); }
 .chap .ch-plate { margin: 4px 0 22px; }
 .chap-body p + p, .story-open p + p { margin-top: 1.1em; }
@@ -116,8 +117,8 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
 @media (max-width: 53.75em) {
   .story { grid-template-columns: minmax(0, 1fr); }
   .sm { order: -1; z-index: 3; height: 46vh; height: 46svh; border-left: 0; border-bottom: 2px solid var(--gilt); }
-  .story-text { padding: 21.6vh clamp(16px, 4vw, 40px) 24vh 28px; padding-top: 21.6svh; }
-  .chap { scroll-margin-top: 48svh; }
+  .story-text { --reading-line: calc(46svh + 21.6svh); padding: 21.6vh clamp(16px, 4vw, 40px) 24vh 28px; padding-top: 21.6svh; }
+  .story-text :focus { scroll-margin-top: 48svh; }
   .chap [data-step]::before { left: -14px; }
   .story-open { font-size: 1.14rem; }
   .sm-card { inset: auto 0 0 0; max-width: none; padding: 6px 16px 7px; border-width: 1px 0 0; outline: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }

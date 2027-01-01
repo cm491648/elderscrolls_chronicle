@@ -80,6 +80,7 @@ class Stage {
   private card: HTMLElement;
   private W = 0;
   private H = 0;
+  private cardHeight = 0;
   private cam: Camera | null = null;
   private step: ClientStep | null = null;
   private marks: Drawn[] = [];
@@ -96,15 +97,17 @@ class Stage {
     this.card = root.querySelector<HTMLElement>('.sm-card')!;
     root.classList.add('live');
     this.size();
-    new ResizeObserver(() => {
-      if (root.clientWidth === this.W && root.clientHeight === this.H) return;
+    const observer = new ResizeObserver(() => {
+      if (root.clientWidth === this.W && root.clientHeight === this.H && this.card.offsetHeight === this.cardHeight) return;
       this.size();
       if (!this.step) return;
       cancelAnimationFrame(this.raf);
       this.turn = {};
       this.cam = this.fit(this.step.view);
       this.mark(this.step);
-    }).observe(root);
+    });
+    observer.observe(root);
+    observer.observe(this.card);
   }
 
   private size() {
@@ -116,7 +119,8 @@ class Stage {
   /** The camera that keeps a box in the part of the plate the card leaves free. */
   private fit([x0, y0, x1, y1]: ClientStep['view']): Camera {
     const top = 14;
-    const bottom = this.card.offsetHeight + (this.W < 860 && this.H < 640 ? 18 : 30);
+    this.cardHeight = this.card.offsetHeight;
+    const bottom = this.cardHeight + (this.W < 860 && this.H < 640 ? 18 : 30);
     const k = Math.min(this.W / (x1 - x0), Math.max(60, this.H - top - bottom) / (y1 - y0));
     return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 + (bottom - top) / 2 / k, w: this.W / k };
   }
@@ -443,15 +447,20 @@ export function startStories() {
     const stage = new Stage(map, data, still);
     const steps = [...story.querySelectorAll<HTMLElement>('[data-step]')];
     let now: HTMLElement | null = null;
-    // The step being read: the last one whose top has passed the reading line (mid-screen, or below the map on a phone).
+    // Use the same reading line for chapter links and scrolling, even when mobile browser bars collapse.
+    const chapters = [...story.querySelectorAll<HTMLElement>('.chap')];
+    const starts = new Map(steps.map((step) => [step, step]));
+    for (const chapter of chapters) {
+      const first = chapter.querySelector<HTMLElement>('[data-step]');
+      if (first) starts.set(first, chapter);
+    }
     const read = () => {
       const m = map.getBoundingClientRect();
-      const under = Math.max(0, m.bottom);
-      const wide = m.height > innerHeight * 0.7;
-      const y = wide ? innerHeight * 0.5 : under + (innerHeight - under) * 0.4;
+      const y = parseFloat(getComputedStyle(chapters[0]).scrollMarginTop)
+        + parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 0.5;
       let cur = steps[0];
       for (const e of steps) {
-        if (e.getBoundingClientRect().top > y) break;
+        if (starts.get(e)!.getBoundingClientRect().top > y) break;
         cur = e;
       }
       // Prepare the first scene offscreen, but mark it only once the whole map fits.

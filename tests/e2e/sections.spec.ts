@@ -433,3 +433,19 @@ test('a biography: portrait and facts, an opening, then chapters with their date
   await sources.locator('summary').click();
   await expect(sources.locator('li').first()).toBeVisible();
 });
+
+test('chapter jumps keep the whole map and the first step in view', async ({ page }) => {
+  await openApp(page, '/zh-tw/topics/dragons-return/');
+  for (const size of [{ width: 1280, height: 720 }, { width: 390, height: 844 }]) {
+    await page.setViewportSize(size);
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    for (const id of ['opening', 'signs']) {
+      const chapter = page.locator('#' + id);
+      await chapter.evaluate((el) => el.scrollIntoView({ behavior: 'instant' }));
+      await expect(chapter.locator('[data-step]').first()).toHaveClass(/\bon\b/);
+      const map = await page.locator('.story').filter({ has: chapter }).locator('.sm').boundingBox();
+      expect(map!.y).toBeGreaterThanOrEqual(-1);
+      expect(map!.y + map!.height).toBeLessThanOrEqual(size.height + 1);
+    }
+  }
+});
