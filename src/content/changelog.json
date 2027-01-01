@@ -1,6 +1,11 @@
 [
   {
     "date": "2027-01-01",
+    "en": "Topics and biographies now highlight the opening passage when the full map comes into view.",
+    "zh-tw": "專題與傳記的敘事地圖完整進入畫面後，才會標亮開頭段落。"
+  },
+  {
+    "date": "2027-01-01",
     "en": "The Dragon War now opens with the six-line prophecy from The Book of the Dragonborn with only the book title beneath the verse, followed by the Nordic tale of the World-Eater.",
     "zh-tw": "〈巨龍戰爭〉楔子改為《龍裔之書》卷末的六行預言，詩末只列書名，詩後接續諾德人的吞世者傳說。"
   },

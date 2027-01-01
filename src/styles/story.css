@@ -5,7 +5,8 @@
 
 /* The story: the text on the left, the map beside it for as long as the text runs; on a phone the map stays on top. */
 .story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); border-top: 1px solid var(--gilt); }
-.story-text { padding: 12vh clamp(24px, 3.4vw, 56px) 20vh max(clamp(16px, 4vw, 40px), calc((100vw - 96rem) / 2)); }
+/* Align the opening with the reading line when the map first sticks. */
+.story-text { padding: 50vh clamp(24px, 3.4vw, 56px) 20vh max(clamp(16px, 4vw, 40px), calc((100vw - 96rem) / 2)); }
 .sm { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #65798d; border-left: 1px solid var(--ink); contain: strict; }
 /* Without the script: the whole continent, standing still. */
 .sm-world img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; }
@@ -115,7 +116,7 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
 @media (max-width: 53.75em) {
   .story { grid-template-columns: minmax(0, 1fr); }
   .sm { order: -1; z-index: 3; height: 46vh; height: 46svh; border-left: 0; border-bottom: 2px solid var(--gilt); }
-  .story-text { padding: 28px clamp(16px, 4vw, 40px) 24vh 28px; }
+  .story-text { padding: 21.6vh clamp(16px, 4vw, 40px) 24vh 28px; padding-top: 21.6svh; }
   .chap { scroll-margin-top: 48svh; }
   .chap [data-step]::before { left: -14px; }
   .story-open { font-size: 1.14rem; }
@@ -155,4 +156,4 @@ html[lang='zh-Hant-TW'] .story-open { line-height: 1.9; }
   .sides td { padding: 8px 0; border: 0; }
   .sides td::before { content: attr(data-side); display: block; font-weight: 700; }
 }
-@media print { .sm { display: none; } .story { display: block; } }
+@media print { .story-text { padding-block: 0; } .sm { display: none; } .story { display: block; } }

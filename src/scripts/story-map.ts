@@ -447,16 +447,22 @@ export function startStories() {
     const read = () => {
       const m = map.getBoundingClientRect();
       const under = Math.max(0, m.bottom);
-      const y = m.height > innerHeight * 0.7 ? innerHeight * 0.55 : under + (innerHeight - under) * 0.4;
+      const wide = m.height > innerHeight * 0.7;
+      const y = wide ? innerHeight * 0.5 : under + (innerHeight - under) * 0.4;
       let cur = steps[0];
       for (const e of steps) {
         if (e.getBoundingClientRect().top > y) break;
         cur = e;
       }
-      if (cur === now) return;
+      // Prepare the first scene offscreen, but mark it only once the whole map fits.
+      const reading = m.top <= 0.5;
+      if (cur === now) {
+        cur.classList.toggle('on', reading);
+        return;
+      }
       now?.classList.remove('on');
       now = cur;
-      cur.classList.add('on');
+      cur.classList.toggle('on', reading);
       stage.show(cur.dataset.step!);
     };
     let queued = false;
