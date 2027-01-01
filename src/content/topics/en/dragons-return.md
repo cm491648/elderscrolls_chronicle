@@ -191,9 +191,10 @@ chapters:
 > When the Dragonborn Ruler loses his throne, and the White Tower falls
 >
 > When the Snow Tower lies sundered, kingless, bleeding<br>
-> The World-Eater wakes, and the Wheel turns upon the Last Dragonborn.
+> The World-Eater wakes, and the Wheel turns upon the Last Dragonborn.<br>
+> — *The Book of the Dragonborn*
 
-This prophecy appears at the end of *The Book of the Dragonborn*. The black dragon is {{alduin}}. The {{nords}}, the human people of {{skyrim}} in the far north, call him the World-Eater. At the end of each age, they believe, he comes and swallows the world. The person at the end of the story is a {{dragonborn}}, a mortal born with the soul of a dragon.
+The {{nords}} of {{skyrim}} say that when an age draws to a close, the black dragon {{alduin}} opens his jaws and swallows the world. They call him the World-Eater. Yet the prophecy hangs the fate of the world on a mortal born with the soul of a dragon, the last {{dragonborn}}.
 
 The forefathers of the Nords had once taken dragons for gods, and priests had governed the people for them. Then people overthrew the dragons, but two debts were left unpaid. One was Alduin, who had not died and had only been driven out of that age. The other was a priest, the first Dragonborn in history. He had not died either.
 
